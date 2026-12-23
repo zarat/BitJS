@@ -1,0 +1,7 @@
+=== input.bjs (INPUT-0.0.4.txt) ===
+Wie heisst du? Wie alt bist du? Deine Lieblingszahl (mit Dezimalpunkt): Ein Zeichen oder Emoji: Hallo Anna 🌍! Alter: 27, Zahl: 3.125000, Zeichen: ★
+
+=== input-lines.bjs (INPUT-LINES-0.0.4.txt) ===
+1: erste Zeile
+2: 
+3: letzte Zeile 🌍

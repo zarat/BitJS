@@ -1,0 +1,39 @@
+// Functions, native integers, floating-point, control flow and UTF-8.
+function factorial(n: i32): i64 {
+    if (n <= 1) {
+        return 1;
+    } else {
+        return n * factorial(n - 1);
+    }
+}
+function say(message: string): void {
+    print(message);
+}
+function main(): i32 {
+    const name: string = "BitJS – Grüße 🌍";
+    say(name);
+    print(name.length);
+    print(name.byteLength);
+    print(name == "BitJS – Grüße 🌍");
+    let sum = 0;
+    let i = 0;
+    while (i < 10) {
+        i = i + 1;
+        if (i == 3) { continue; }
+        if (i == 6) { break; }
+        sum = sum + i;
+    }
+    print(sum);
+    print(factorial(10));
+    let bits = (1 << 5) | 3;
+    print(bits);
+    print(~bits);
+    let single: float = 1.5f * 2.0f;
+    let wide: double = cast<f64>(single) + 0.125;
+    print(single);
+    print(wide);
+    print(wide > 3.0 && true);
+    print(false && (1 / 0 == 0));
+    print(true || (1 / 0 == 0));
+    return 0;
+}

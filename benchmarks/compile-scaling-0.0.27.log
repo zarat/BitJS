@@ -1,0 +1,9 @@
+locals       500       6.439 ms       5.682 ms    1.13x
+locals      4500      40.105 ms      40.075 ms    1.00x
+locals      8500      68.782 ms      70.156 ms    0.98x
+locals     12500      98.360 ms     101.567 ms    0.97x
+locals     16000     136.453 ms     136.007 ms    1.00x
+functions    500      12.728 ms      11.857 ms    1.07x
+functions   1500      32.896 ms      34.156 ms    0.96x
+functions   3000      65.829 ms      63.261 ms    1.04x
+functions   5000     103.128 ms     107.430 ms    0.96x

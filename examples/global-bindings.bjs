@@ -1,0 +1,53 @@
+let counter: i32;
+let total: u128;
+let greeting: string;
+let numbers: i32[];
+const increment: i32 = 3;
+
+enum Mode: i8 { Idle = -1, Running = 2 }
+struct Point { x: i32; y: i32; label: string; }
+struct State { point: Point; values: Point[2]; mode: Mode; }
+let state: State;
+let matrix: i32[3][2];
+
+class Meter {
+    static initial: i32 = counter + increment;
+    static increase(): void { counter += increment; }
+}
+
+let initial: i32 = Meter.initial;
+
+function main(): i32 {
+    print(counter);
+    print(total);
+    print(greeting.length);
+    print(numbers.length);
+    print(initial);
+    print(state.mode == Mode.Idle);
+    print(state.values[1].label.length);
+    print(matrix[1][2]);
+
+    Meter.increase();
+    numbers.push(counter);
+    total += 7u128;
+    greeting += "Nadine";
+    let name: string;
+    name = greeting;
+    name += "a";
+    print(counter);
+    print(numbers[0]);
+    print(total);
+    print(name);
+
+    let counter: i32; // shadows global
+    counter++;
+    print(counter);
+
+    let values: Point[2];
+    values[0].x = 9;
+    values[0].label = "x";
+    print(values[1].x);
+    print(values[1].label.length);
+
+    return 0;
+}

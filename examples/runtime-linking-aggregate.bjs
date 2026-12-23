@@ -1,0 +1,8 @@
+struct Point { x:i32; y:i32; }
+function main(): void {
+    let a: Point[] = [Point { x:1, y:2 }];
+    let b = a;
+    b[0].x = 42;
+    print(a[0].x);
+    print(b[0].x);
+}

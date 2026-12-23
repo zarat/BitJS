@@ -1,0 +1,51 @@
+{"compiler": "BitJS 0.0.30-function-linking (standalone backend)", "cc": "gcc (Debian 14.2.0-19) 14.2.0", "system": "Linux-6.18.64-x86_64-with-glibc2.41", "cpu": "AMD EPYC 9V74 80-Core Processor", "runs": 9, "baseline": "BitJS 0.0.29-runtime-linking (standalone backend)", "second_baseline": "BitJS 0.0.19-modules (standalone backend)", "compare_o0": true, "max_regression_percent": null, "affinity": [0], "inputs": {"fib": 36, "sieve": 5000000, "matrix": 256, "sort": 300000, "mandelbrot": 512, "count": 50000000, "sum": 50000000}, "warmups": 1, "timing": "wall time, process launch + stdin/stdout, no compile", "c_flags": "-std=c17 -ffp-contract=off -O0/-O2; checked: -O2 -DCHECK_BOUNDS"}
+fib          BitJS           88.945 ms      8400 bytes  14930352
+fib          C-O0            92.917 ms     16040 bytes  14930352
+fib          C-O2            26.147 ms     16040 bytes  14930352
+fib          BitJS-baseline    93.273 ms     12496 bytes  14930352
+fib          BitJS-second-baseline   203.150 ms     69945 bytes  14930352
+fib          BitJS-O0       199.783 ms     69936 bytes  14930352
+sieve        BitJS           28.116 ms      8693 bytes  348513
+sieve        C-O0            26.879 ms     16112 bytes  348513
+sieve        C-O2            11.030 ms     16112 bytes  348513
+sieve        BitJS-baseline    28.073 ms     20981 bytes  348513
+sieve        BitJS-second-baseline   227.445 ms     70510 bytes  348513
+sieve        BitJS-O0       217.486 ms     70501 bytes  348513
+sieve        C-O2-bounds     11.238 ms     16160 bytes  348513
+matrix       BitJS           68.674 ms      9485 bytes  1660880680
+matrix       C-O0            75.390 ms     16112 bytes  1660880680
+matrix       C-O2            45.875 ms     16112 bytes  1660880680
+matrix       BitJS-baseline    65.820 ms     21773 bytes  1660880680
+matrix       BitJS-second-baseline   373.567 ms     71672 bytes  1660880680
+matrix       BitJS-O0       371.417 ms     71604 bytes  1660880680
+matrix       C-O2-bounds     45.424 ms     16112 bytes  1660880680
+sort         BitJS           77.072 ms      9813 bytes  true;29970173369751640
+sort         C-O0            37.063 ms     16064 bytes  true;29970173369751640
+sort         C-O2            26.504 ms     16064 bytes  true;29970173369751640
+sort         BitJS-baseline    73.339 ms     22101 bytes  true;29970173369751640
+sort         BitJS-second-baseline   382.320 ms     72061 bytes  true;29970173369751640
+sort         BitJS-O0       363.202 ms     72031 bytes  true;29970173369751640
+sort         C-O2-bounds     26.651 ms     16184 bytes  true;29970173369751640
+mandelbrot   BitJS           87.401 ms      9025 bytes  14873709
+mandelbrot   C-O0           150.143 ms     16016 bytes  14873709
+mandelbrot   C-O2            59.168 ms     16016 bytes  14873709
+mandelbrot   BitJS-baseline    86.984 ms     13121 bytes  14873709
+mandelbrot   BitJS-second-baseline   206.162 ms     71057 bytes  14873709
+mandelbrot   BitJS-O0       201.406 ms     70977 bytes  14873709
+count        BitJS           34.751 ms      8309 bytes  50000000
+count        C-O0            39.331 ms     16008 bytes  50000000
+count        C-O2             2.349 ms     16008 bytes  50000000
+count        BitJS-baseline    33.512 ms     12405 bytes  50000000
+count        BitJS-second-baseline    63.408 ms     69811 bytes  50000000
+count        BitJS-O0        61.663 ms     69811 bytes  50000000
+sum          BitJS           38.026 ms      8343 bytes  1249999975000000
+sum          C-O0            66.207 ms     16008 bytes  1249999975000000
+sum          C-O2            19.465 ms     16008 bytes  1249999975000000
+sum          BitJS-baseline    38.598 ms     12439 bytes  1249999975000000
+sum          BitJS-second-baseline   112.902 ms     69885 bytes  1249999975000000
+sum          BitJS-O0       124.582 ms     69885 bytes  1249999975000000
+Primary five geometric mean BitJS/C-O0: 1.020x
+Primary five geometric mean BitJS/C-O2: 2.235x
+Primary five geometric mean current/baseline: 1.010x
+Primary five geometric mean current/BitJS-second-baseline: 0.243x
+Primary five geometric mean current/BitJS-O0: 0.250x

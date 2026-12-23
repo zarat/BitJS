@@ -1,0 +1,35 @@
+enum Role:u8 { Guest=0, Admin=1 }
+struct Pos { x:f64; y:f64; }
+struct Person { pos:Pos; name:string; roles:Role[]; scores:i32[2][]; }
+function make(name:string):Person {
+ return Person {pos:Pos{x:1.0,y:2.0},name:name,roles:[],scores:[]};
+}
+function main():i32 {
+ let people:Person[]=[];
+ people.push(make("Anna"));
+ people[0].roles.push(Role.Admin);
+ people[0].scores.push([10,20]);
+ let copy=people;
+ copy[0].pos.x=99.0;
+ copy[0].scores[0][1]=42;
+ print(people[0].pos.x);
+ print(copy[0].pos.x);
+ print(people[0].scores[0][1]);
+ print(copy[0].scores[0][1]);
+ print(cast<u8>(copy[0].roles.pop()));
+ print(copy[0].roles.length);
+ print(people[0].roles.length);
+ let p=copy.pop();
+ print(p.name);
+ print(copy.length);
+ print(sizeof(Person));
+ print(alignof(Person));
+ let matrix:i32[2][2]=[[1,2],[3,4]];
+ let other=matrix;
+ other[1][0]=42;
+ print(matrix[1][0]);
+ print(other[1][0]);
+ print(sizeof(i32[2][2]));
+ print(alignof(i32[2][2]));
+ return 0;
+}

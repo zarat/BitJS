@@ -1,0 +1,14 @@
+import { User } from "./models/user.bjs";
+import { List as Collection } from "./collections/list.bjs";
+
+function normalize(value: string): string {
+    return value + "!";
+}
+function main(): void {
+    let users = new Collection<User>();
+    users.push(new User(normalize("Nadine")));
+    users.push(new User("Manuel"));
+    print(users.get(0).name());
+    print(users.get(1).name());
+    print(users.count());
+}

@@ -1,0 +1,6 @@
+BitJS-prev-O1      102.212 ms  69966 bytes
+BitJS-O1            31.763 ms  69954 bytes
+BitJS-O0           170.720 ms  70144 bytes
+C-O0                57.357 ms  16072 bytes
+C-O2                13.479 ms  16008 bytes
+All measured checksums correct: 206980196212224

@@ -1,0 +1,11 @@
+30
+4.000000
+BitJS
+Nadine: 5
+Manuel: Hallo
+Manuel: 43 (Employee)
+Manuel: 44 (Employee)
+Manuel: OK
+-3
+BitJS
+255

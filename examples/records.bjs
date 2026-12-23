@@ -1,0 +1,37 @@
+// Nominal enum values and value structs: first step toward classes.
+enum Role: u8 { Guest = 0, Member = 1, Admin = 2 }
+
+struct Person {
+    active: bool;
+    age: i32;
+    name: string;
+    role: Role;
+}
+
+function create(name: string, age: i32): Person {
+    return Person { active: true, age: age, name: name, role: Role.Member };
+}
+
+function promote(person: Person): Person {
+    person.role = Role.Admin;
+    return person;
+}
+
+function main(): i32 {
+    let original = create("Anna 🌍", 23);
+    let promoted = promote(original);
+    promoted.name = "Béla";
+    promoted.age = 24;
+    print(original.name);
+    print(original.age);
+    print(original.role == Role.Member);
+    print(promoted.name);
+    print(promoted.age);
+    print(promoted.role == Role.Admin);
+    print(cast<u8>(promoted.role));
+    print(promoted.active);
+    print(sizeof(Person));
+    print(alignof(Person));
+    print(sizeof(Role));
+    return 0;
+}

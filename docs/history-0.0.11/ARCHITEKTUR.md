@@ -1,0 +1,80 @@
+# BitJS – Compilerarchitektur 0.0.11-aggregate-types
+
+## Pipeline
+Quelldatei (.bjs) → nativer Assembly-CLI/Datei-I/O → Lexer/Parser/Typprüfung → interne ASM-IR → nativer zweipassiger Maschinenencoder → ELF-/PE-Image mit eingebetteter Runtime. Kein externer Toolprozess für BitJS-Programme. GNU as/ld nur einmaliger Compiler-Quellbootstrap. Details in NATIVE-BACKEND.md.
+
+Der Bootstrap emittiert beim Parsen und Typprüfen; er besitzt weiterhin keinen vollständigen AST, keine separate typisierte IR/SSA, keinen Registerallokator, Optimierer oder Debugger. Der Blueprint für die spätere vollständig modulare Architektur bleibt im historischen ARCHITEKTUR.md (history-0.0.1) und ROADMAP.md erhalten. Keine Mock-Implementierungen.
+
+| Datei | Aufgabe |
+|---|---|
+| src/core.s | Start, Token-/Typkonstanten, Emission, Quellposition/Diagnose |
+| src/lexer.s | UTF-8-Quelltokens, Zahlbasis/Suffix, char, Backtick-Start; Byteoffset |
+| src/symbols.s | Funktions-/Local-Tabelle, Typbreiten, sign, kompatible Typen, Literalbereich, Frame-Slots und Drop-/Assignment-Emission |
+| src/statements.s | Funktionen, kontrollflussabhängiger Cleanup, For/While/Do, Frames/Rückgabe |
+| src/expressions.s | Präzedenzparser, Literalspan, Template-Segmente und verschachtelte Ausdrücke, Cast/sizeof/alignof, toString/Index |
+| src/binary.s | gemeinsamer Integer-Typ, native Normalisierung/Arithmetik, signed/unsigned Division/Shift/Vergleich, SSE und Str-Operatoren |
+| src/string_methods.s | Tabellenbasierter Member-Parser: Name, Arität, erwartete Typen, Ergebnis, Runtime-Call |
+| src/storage.s | Statische Quell-/Ausgabe-/Symbolpuffer und Parserzustand |
+| src/native_cli.s | Direkter nativer Kommandozeilen-/Datei-Driver |
+| src/native_backend.s, native_encodings.inc | Zweipassige Instruktionskodierung, Label-/Frame-Auflösung |
+| src/native_image.s | ELF64-/PE32+-Image-Erzeugung, Templateeinbindung |
+| runtime/native_exports.inc, native_templates.inc | Runtime-Exports und nachvollziehbare Windows-Bootstrap-Template-Daten |
+| runtime/os.s | native read/write/exit, Linux-Syscalls oder Microsoft-ABI-API-Aufrufe |
+| runtime/heap.s | Linux mmap, munmap; Windows VirtualAlloc, VirtualFree, kein libc |
+| runtime/program.s | Entry, Ownership-Invariante, Print/char-Encoding, geprüfte Floatcasts, 64-Bit-Potenz |
+| runtime/input.s | Puffer/EOF, UTF-8-Skalare, Zeilen, i64-Eingabe und nativer WinAPI/Linux-Eingabepfad |
+| runtime/input_float.s | Bounded ganzzahlige Dezimal-zu-f64-Konvertierung mit exakt gerundeten Bits |
+| runtime/int128.s | Zweiwort-Multiplikation, Vergleich, Shift, Division/Modulo, Potenz, exakte Dezimalkonvertierung |
+| runtime/string.s | Header, rc, OS-Allokation, Methoden, Skalar-Decode, Unicode-Casing, Formatierung |
+| runtime/unicode15-data.s | generierte reine Unicode-15.0.0-Lookupdaten, reloc-frei |
+| runtime/data.s | RW live_strings, Prozesseingabepuffer und Float-Arbeitsbereiche (BSS) |
+| runtime/kernel32.def | Liste echter Windows-KERNEL32-Importe; GNU ld erzeugt PE-Layout |
+| tools/*.py | I/O/Binutils-Orchestrierung; Offline-Generator für Unicode-Daten, keine BitJS-Übersetzung |
+
+## Typ-/Frame-Architektur
+Alle lokalen Variablen und Parameter belegen jetzt 16-Byte-Slots. Kleinere Typen verwenden nur das niedrige Wort; i128/u128 belegen beide Wörter. Native Ausdrücke liefern RDX:RAX (high:low) bei 128 Bit, RAX bei kleineren Typen. Bei breiten binären Ausdrücken wird links erst high, dann low gepusht; die rechte Seite liegt in RDX:RAX, anschließend wird in RDX:RAX und R8:RCX umgeordnet. 64-Bit-Operanden werden vor Mehrwort-Arithmetik entsprechend ihrer ursprünglichen Signedness erweitert. Kleine Integer werden vorzeichen-/nullerweitert, bool 0/1, char 32-Bit Skalar, float bits in RAX, string owned Handle.
+
+Der Parser akkumuliert Integer-Literale per Zweiwort-Multiplikation mit Radix und Addieren der Ziffer; Carry/Overflow wird geprüft. Unsuffigierte Literale bleiben bis i64. Die Literal-Metadaten bezeichnen ausschließlich unsuffigierte einzelne Integer-Literale (ggf. Klammern/unäres +/-). Nach binären Operationen, Funktions-/Methodenaufrufen, Updates, cast und ?: wird die Markierung gelöscht.
+
+Interne **private Stack-ABI**, Caller pusht Argumente links→rechts als 16-Byte-Paar (high, low); Callee kopiert die Slots, RDX:RAX Rückgabewert bei breiten Typen, RAX bei kleinen; Caller entfernt Argumente. Der Compiler sichert bei return beide Wörter vor String-Cleanup. Frame-Größe pro Funktion = kumulative lokale Slots ×16, maximal 4096 Byte (plus temporärer Stack). .LframeN wird als GAS-Konstante wie bisher nach Funktion definiert. Keine öffentliche C-ABI; logische Ausrichtungsangaben sind noch kein Pointer-/Speicherlayoutvertrag. Runtime/Compiler-Unterprogramme sichern genutzte R12–R15/RBX/RBP; an WinAPI-Grenzen werden Stackalignment und Shadow Space separat hergestellt.
+
+128-Bit-Arithmetik: add/adc, sub/sbb, mul plus Kreuzprodukte modulo 2^128, Paar-Shifts mit Fallunterscheidung 0..63/64..127, Vergleich high signed/unsigned, low unsigned. Restoring-Division mit 128 Schritten und expliziter Prüfung auf Null bzw. signed MIN/−1. Potenzierung per wiederholtem Quadrieren, maximal 128 Iterationen. Dezimaldarstellung per Wort-Division durch 10, danach normales owned string-Handle; kein BigInt, keine Float-Näherung oder Interpreter. 128-Bit↔Float-Casts noch nicht implementiert.
+
+String-Ownership wird an Parser-Grenzen emittiert, kein gesonderter Lifetime-Pass; details in OWNERSHIP.md. Template-Segmente werden parsergesteuert roh gescannt, eingebettete Ausdrücke durch normalen Parser und statische toString-Regel; Segment-Ergebnisse werden als owned handles verkettet. Methodentabelle enthält statischen Namen/Call-Label/Arität/Typen. 
+
+## OS-Grenzen und Binärformate
+Linux: read/write/exit sowie mmap/munmap mit Linux x86-64-Syscall-ABI, keine dynamic section. ELF64 executable und -c Ganzprogrammobjekt, kein separater Link von Modulen.
+
+Windows: KERNEL32.dll-Importe GetStdHandle, ReadFile, WriteFile, ExitProcess, GetLastError, VirtualAlloc, VirtualFree, GetConsoleMode, MultiByteToWideChar, WriteConsoleW; Programme zusätzlich ReadConsoleW, WideCharToMultiByte. OS-Wrapper verwenden Microsoft x64 RCX/RDX/R8/R9 und 32 Byte Shadow Space plus Stackalignment; weitere Argumente ab [rsp+32] vor call. Direkte Console-Handles: 512-Byte-UTF-8-Block, Grenze auf Skalarstart korrigiert, UTF-16-Konvertierung mit Fehlerflag, Teilwrites; Pipe/Datei: rohe UTF-8-Bytes. Separate OS-ABI-Mock-Prüfung unter Linux bildet Argumente und Teilwrites nach.
+
+GNU ld -m i386pep erzeugt PE32+ mit standardmäßigen Sections und Importmetadaten statt manueller Header. GNU as liefert native COFF-Objekte auf Windows bzw. hier ELF-Objekte auf Linux. Linkerflags --subsystem console --entry _start --dynamicbase --nxcompat --no-insert-timestamp. PE-Strukturtest überprüft u.a. Entry in ausführbarem nicht-schreibbarem Bereich, BSS-Zero-Fill, Importdeskriptoren und NX. Kein Beweis tatsächlicher ASLR/Windows-Loader-Kompatibilität: hier RIP-relative Images ohne Base-Relocation-Verzeichnis; keine Unwind-/SEH-/TLS-Metadaten, CFG, Signierung, öffentliche COFF-Objektausgabe oder DLL/.so. Kein FFI aus BitJS; Ziel-ABI SysV/MS bleibt Roadmap.
+
+## Native Programmeingabe (0.0.4)
+
+Der bisherige Compiler-Quellleser bleibt Whole-Input-I/O. Programme verwenden input_fill (ein Read), input_peek/input_take (Byte-Read-ahead), input_scalar (strict UTF-8), input_line_span (validierte Zeile) und die fünf typisierten Builtins. read() kopiert die Zeile in ein normales owned Stringobjekt; readInt()/readFloat() arbeiten direkt auf dem temporären validierten Span. eof() schaut nur auf das nächste Byte. write() verwendet die vorhandene Formatierungs- und Ownership-Semantik; der native Stringwriter konsumiert das Handle ohne LF.
+
+Windows-Console-Pfad: ReadConsoleW liest maximal 512 UTF-16-Codeunits, ein High-Surrogat am Blockende wird bis zum nächsten Read zwischengespeichert. WideCharToMultiByte konvertiert vollständige Sequenzen in UTF-8 mit WC_ERR_INVALID_CHARS. Datei/Pipe: ReadFile in 4096-Byte-Puffer, ERROR_BROKEN_PIPE bzw. ERROR_HANDLE_EOF als EOF. Linux: read-Syscall, EINTR-Retry. Keine Eingabemodus- oder Codepage-Änderung. Der Input-Mock unter Linux überprüft die native MS-x64-Argumentbelegung (inkl. Parameter 5–8), Puffergrenzen und Surrogat-Übernahme; Windows-Ausführung noch nicht bestätigt.
+
+Exakter Float-Parser: Zähler und Nenner als je 64 u64-Limbs (4096 Bit, BSS). Ziffern werden mit mul/adc akkumuliert. Nach Dezimalordnungsprüfung werden die Zehnerpotenzen exakt in einem Operanden aufgebaut; Bitlängen und Shifts normalisieren das Verhältnis auf [1,2), danach exakte Mantissenextraktion durch Vergleich/Subtraktion. Der exakte Rest entscheidet Rundung ties-to-even. Bei Subnormals werden weniger Bits extrahiert; Exponenten-/Significand-Rundungsgrenzen und signed zero werden explizit behandelt. Die maximale Denominator-Magnitude bei 768 signifikanten Ziffern und gültiger Dezimalordnung ist 10^1091, passt in 4096 Bit. Kein libc strtod oder SSE-basierte Näherung. Python dient allein als unabhängige Testreferenz. Die öffentliche Schnittstelle bleibt f64, keine allgemeine BigInt-Bibliothek.
+
+Die Puffer sind pro Prozess statisch und nicht reentrant: 4 KiB Read-ahead, 1 MiB Line-Scratch (+4 Bytes), 1 KiB Float-Arbeitsdaten, bei Windows 1 KiB UTF-16-Scratch. Sie bleiben BSS (kein gleich großer Binärdatei-Payload). OS-Input und Owned-String-Copy sind getrennt. Kein Threading in dieser Version.
+
+## Native Toolchain
+0.0.6-Native-Driver und Encoder arbeiten im selben Prozess. Runtime-Templates werden als schreib- und ausführgeschützte Daten (read-only, NX) eingebettet, beim Kompilieren in RW-Dateipuffer kopiert und mit User-Code sowie aktualisierten Formatheadern veröffentlicht. Details, Grenzen und Bootstrap: NATIVE-BACKEND.md, TOOLCHAIN.md. Der frühere GNU-Pfad bleibt als bitjs-legacy / bitjs-legacy.cmd für -S/-c und Vergleichstests erhalten.
+
+## Nächster Architektur-Meilenstein
+Die Zweiwort-Wertdarstellung ist umgesetzt; vor weiteren Arrays/Pointer/FFI muss die Layout-/Ownership-Konvention verallgemeinert werden. AST+typisierte IR sollen Lifetime-Aktionen an CFG-Kanten verifizieren. Nächste Phasen (Toolchain-Priorität): echte Windows-Matrix, native Objekt-/Reloc-Ausgabe, dann AST/typisierte IR entkoppeln, weitere Array-/Slice-Typen, sichere Pointer, Layout- und standardisierte ABI-Konventionen. ??/?. benötigen nullable/Option-Semantik. Zielarchitektur: separater Lexer/AST/Scope/Type/Ownership → IR+Verifier → CFG/SSA → optionale Optimierung → ABI-Lowering/Registerallokation → Objekt/Relocations/Debug → Linker. Seed-Baseline bleibt regressionstestbar.
+
+## 0.0.8 – Arrays
+Typkodierung, gepacktes Arraylayout, Copy-on-Write, Array-/String-Referenztransfer und ABI der neuen Runtime-Helfer siehe ARRAYS.md. src/arrays.s und runtime/array.s erweitern bestehende direkte Emission, kein AST-Umbau. Nutzerbestätigung 0.0.7 Linux/Windows dokumentiert, neue 0.0.8 real Windows noch offen.
+
+## 0.0.9 – Dynamische Arrays und Split
+T[]-Typkodierung, []-Typkontext, Kapazitätsheader, COW-Resize, Push/Pop-Ownership und Split-Lifetime: DYNAMIC-ARRAYS.md. Kein AST-Umbau. 0.0.8-Funktion durch Anwender bestätigt; erneute reale Windows-Ausführung 0.0.9 offen.
+
+## 0.0.10 – Nominale Typen und Record-Layout
+
+src/records.s ergänzt die globale Typ-/Membertabelle, Structliteral/Feld-Parser, Enum-Konstanten und natürlich ausgerichtete Payloads. runtime/record.s implementiert RC/COW-Structwerte mit 16-Byte-Header und read-only Compilerdescriptor; Stringfelder besitzen jeweils eine Referenz. 64 Typen, 32 Member, flache Felder. Fünf neue Exporte. Alle Details, Layout und ABI: RECORDS-ENUMS.md. Die kommende Klasse benötigt bewusst andere Referenzsemantik als der Wertstruct; dynamischer Dispatch und this sind noch nicht implementiert.
+
+## 0.0.11 – rekursive Typen und Pfadmutationen
+
+Internierte Arraytyp-Tabelle, logisches vs. physisches Recordlayout, verwaltete Tags für Struct-/Array-Unterwerte und rekursive COW-Pfadtraversierung. Details AGGREGATES.md.

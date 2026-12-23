@@ -1,0 +1,30 @@
+test_default_name_and_spaces (__main__.NativeBackend.test_default_name_and_spaces) ... ok
+test_error_preserves_output (__main__.NativeBackend.test_error_preserves_output) ... ok
+test_float_literal_exact_f32_rounding (__main__.NativeBackend.test_float_literal_exact_f32_rounding) ... ok
+test_ir_and_cli_flags (__main__.NativeBackend.test_ir_and_cli_flags) ... ok
+test_isolated_aggregates_both_targets (__main__.NativeBackend.test_isolated_aggregates_both_targets) ... ok
+test_isolated_arrays_both_targets (__main__.NativeBackend.test_isolated_arrays_both_targets) ... ok
+test_isolated_both_targets (__main__.NativeBackend.test_isolated_both_targets) ... ok
+test_isolated_classes_both_targets (__main__.NativeBackend.test_isolated_classes_both_targets) ... ok
+test_isolated_dynamic_arrays_both_targets (__main__.NativeBackend.test_isolated_dynamic_arrays_both_targets) ... ok
+test_isolated_generics_both_targets (__main__.NativeBackend.test_isolated_generics_both_targets) ... ok
+test_isolated_global_bindings_both_targets (__main__.NativeBackend.test_isolated_global_bindings_both_targets) ... ok
+test_isolated_interfaces_both_targets (__main__.NativeBackend.test_isolated_interfaces_both_targets) ... ok
+test_isolated_modules_both_targets (__main__.NativeBackend.test_isolated_modules_both_targets) ... ok
+test_isolated_oop_access_static_both_targets (__main__.NativeBackend.test_isolated_oop_access_static_both_targets) ... ok
+test_isolated_oop_inheritance_both_targets (__main__.NativeBackend.test_isolated_oop_inheritance_both_targets) ... ok
+test_isolated_records_both_targets (__main__.NativeBackend.test_isolated_records_both_targets) ... ok
+test_o1_bounds_fail_equally_before_store (__main__.NativeBackend.test_o1_bounds_fail_equally_before_store) ... ok
+test_o1_fastpath_codegen_and_o0_reference (__main__.NativeBackend.test_o1_fastpath_codegen_and_o0_reference) ... ok
+test_o1_peephole_immediates_preserve_wide_and_flags (__main__.NativeBackend.test_o1_peephole_immediates_preserve_wide_and_flags) ... ok
+test_o1_primitives_cow_snapshots_both_targets (__main__.NativeBackend.test_o1_primitives_cow_snapshots_both_targets) ... ok
+test_o1_random_primitive_cow_differential (__main__.NativeBackend.test_o1_random_primitive_cow_differential) ... ok
+test_output_failure_preserves_directory (__main__.NativeBackend.test_output_failure_preserves_directory) ... ok
+test_pe_expands_past_page_boundary (__main__.NativeBackend.test_pe_expands_past_page_boundary) ... ok
+test_result_is_deterministic (__main__.NativeBackend.test_result_is_deterministic) ... ok
+test_same_file_and_hardlink_rejected (__main__.NativeBackend.test_same_file_and_hardlink_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.199s
+
+OK

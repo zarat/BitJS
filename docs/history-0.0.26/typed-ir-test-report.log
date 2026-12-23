@@ -1,0 +1,14 @@
+test_binary_flags_and_wide_lanes (__main__.TypedIR.test_binary_flags_and_wide_lanes) ... ok
+test_differential_integer_operations (__main__.TypedIR.test_differential_integer_operations) ... ok
+test_exact_contextual_f32_rewrite (__main__.TypedIR.test_exact_contextual_f32_rewrite) ... ok
+test_invalid_operation_preserves_existing_destination (__main__.TypedIR.test_invalid_operation_preserves_existing_destination) ... ok
+test_mixed_ownership_and_array_effect_proof (__main__.TypedIR.test_mixed_ownership_and_array_effect_proof) ... ok
+test_typed_dump_and_legacy_asm_dump_distinct (__main__.TypedIR.test_typed_dump_and_legacy_asm_dump_distinct) ... ok
+test_zero_records (__main__.TypedIR.test_zero_records) ... ok
+test_malformed_records_and_stream (__main__.VerifierMutation.test_malformed_records_and_stream) ... ok
+test_valid_records (__main__.VerifierMutation.test_valid_records) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.081s
+
+OK

@@ -1,0 +1,8 @@
+function normalize(value: string): string {
+    return value;
+}
+export class User {
+    private userName: string;
+    constructor(name: string) { this.userName = normalize(name); }
+    name(): string { return this.userName; }
+}

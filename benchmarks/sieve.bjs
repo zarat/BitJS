@@ -1,0 +1,22 @@
+function main(): void {
+    let n: i64 = readInt();
+    let composite: u8[5000001];
+    let p: i64 = 2;
+    while (p*p <= n) {
+        if (composite[p] == 0u8) {
+            let j: i64 = p*p;
+            while (j <= n) {
+                composite[j] = 1u8;
+                j += p;
+            }
+        }
+        p++;
+    }
+    let count: i64 = 0;
+    let i: i64 = 2;
+    while (i <= n) {
+        if (composite[i] == 0u8) { count++; }
+        i++;
+    }
+    print(count);
+}

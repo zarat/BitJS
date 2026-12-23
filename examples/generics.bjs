@@ -1,0 +1,39 @@
+interface Value<T> {
+    get(): T;
+}
+class Box<T> implements Value<T> {
+    private value: T;
+    constructor(value: T) { this.value = value; }
+    get(): T { return this.value; }
+    set(value: T): void { this.value = value; }
+}
+struct Pair<K,V> {
+    key: K;
+    value: V;
+}
+function identity<T>(value: T): T {
+    return value;
+}
+class List<T> {
+    private items: T[] = [];
+    push(value: T): void { this.items.push(value); }
+    get(index: i64): T { return this.items[index]; }
+    count(): i64 { return this.items.length; }
+}
+function main(): void {
+    let a = new Box<i32>(42);
+    let b = new Box<string>("Nadine");
+    let v: Value<string> = b;
+    print(a.get());
+    print(v.get());
+    b.set("Manuel");
+    print(v.get());
+    let p = Pair<string,i32>{ key: "points", value: 3 };
+    print(`${p.key}: ${p.value}`);
+    let list = new List<Box<string>>();
+    list.push(b);
+    print(list.get(0).get());
+    print(list.count());
+    print(identity<i32>(7));
+    print(identity<string>("BitJS"));
+}

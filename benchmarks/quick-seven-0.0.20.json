@@ -1,0 +1,361 @@
+{
+  "metadata": {
+    "compiler": "BitJS 0.0.20-quality (standalone backend)",
+    "cc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "runs": 1,
+    "affinity": [
+      0
+    ],
+    "inputs": {
+      "fib": 20,
+      "sieve": 10000,
+      "matrix": 16,
+      "sort": 1000,
+      "mandelbrot": 32,
+      "count": 10000,
+      "sum": 10000
+    },
+    "warmups": 1,
+    "timing": "wall time, process launch + stdin/stdout, no compile",
+    "c_flags": "-std=c17 -ffp-contract=off -O0/-O2; checked: -O2 -DCHECK_BOUNDS"
+  },
+  "rows": [
+    {
+      "case": "fib",
+      "variant": "BitJS",
+      "input": 20,
+      "median_ms": 1.479154,
+      "min_ms": 1.479154,
+      "max_ms": 1.479154,
+      "compile_ms": 1.700495,
+      "bytes": 69945,
+      "expected": "6765",
+      "samples_ms": [
+        1.479154
+      ]
+    },
+    {
+      "case": "fib",
+      "variant": "C-O0",
+      "input": 20,
+      "median_ms": 1.845622,
+      "min_ms": 1.845622,
+      "max_ms": 1.845622,
+      "compile_ms": 31.230793,
+      "bytes": 16040,
+      "expected": "6765",
+      "samples_ms": [
+        1.845622
+      ]
+    },
+    {
+      "case": "fib",
+      "variant": "C-O2",
+      "input": 20,
+      "median_ms": 0.729962,
+      "min_ms": 0.729962,
+      "max_ms": 0.729962,
+      "compile_ms": 60.037968,
+      "bytes": 16040,
+      "expected": "6765",
+      "samples_ms": [
+        0.729962
+      ]
+    },
+    {
+      "case": "sieve",
+      "variant": "BitJS",
+      "input": 10000,
+      "median_ms": 2.027014,
+      "min_ms": 2.027014,
+      "max_ms": 2.027014,
+      "compile_ms": 1.875837,
+      "bytes": 70510,
+      "expected": "1229",
+      "samples_ms": [
+        2.027014
+      ]
+    },
+    {
+      "case": "sieve",
+      "variant": "C-O0",
+      "input": 10000,
+      "median_ms": 2.013613,
+      "min_ms": 2.013613,
+      "max_ms": 2.013613,
+      "compile_ms": 34.410963,
+      "bytes": 16112,
+      "expected": "1229",
+      "samples_ms": [
+        2.013613
+      ]
+    },
+    {
+      "case": "sieve",
+      "variant": "C-O2",
+      "input": 10000,
+      "median_ms": 2.339592,
+      "min_ms": 2.339592,
+      "max_ms": 2.339592,
+      "compile_ms": 42.157596,
+      "bytes": 16112,
+      "expected": "1229",
+      "samples_ms": [
+        2.339592
+      ]
+    },
+    {
+      "case": "sieve",
+      "variant": "C-O2-bounds",
+      "input": 10000,
+      "median_ms": 2.233743,
+      "min_ms": 2.233743,
+      "max_ms": 2.233743,
+      "compile_ms": 43.835858,
+      "bytes": 16160,
+      "expected": "1229",
+      "samples_ms": [
+        2.233743
+      ]
+    },
+    {
+      "case": "matrix",
+      "variant": "BitJS",
+      "input": 16,
+      "median_ms": 1.71724,
+      "min_ms": 1.71724,
+      "max_ms": 1.71724,
+      "compile_ms": 1.224062,
+      "bytes": 71622,
+      "expected": "404573",
+      "samples_ms": [
+        1.71724
+      ]
+    },
+    {
+      "case": "matrix",
+      "variant": "C-O0",
+      "input": 16,
+      "median_ms": 0.731125,
+      "min_ms": 0.731125,
+      "max_ms": 0.731125,
+      "compile_ms": 33.573309,
+      "bytes": 16112,
+      "expected": "404573",
+      "samples_ms": [
+        0.731125
+      ]
+    },
+    {
+      "case": "matrix",
+      "variant": "C-O2",
+      "input": 16,
+      "median_ms": 1.952182,
+      "min_ms": 1.952182,
+      "max_ms": 1.952182,
+      "compile_ms": 48.158999,
+      "bytes": 16112,
+      "expected": "404573",
+      "samples_ms": [
+        1.952182
+      ]
+    },
+    {
+      "case": "matrix",
+      "variant": "C-O2-bounds",
+      "input": 16,
+      "median_ms": 1.933834,
+      "min_ms": 1.933834,
+      "max_ms": 1.933834,
+      "compile_ms": 48.834731,
+      "bytes": 16112,
+      "expected": "404573",
+      "samples_ms": [
+        1.933834
+      ]
+    },
+    {
+      "case": "sort",
+      "variant": "BitJS",
+      "input": 1000,
+      "median_ms": 2.023769,
+      "min_ms": 2.023769,
+      "max_ms": 2.023769,
+      "compile_ms": 3.1006,
+      "bytes": 72061,
+      "expected": "true;330305241912",
+      "samples_ms": [
+        2.023769
+      ]
+    },
+    {
+      "case": "sort",
+      "variant": "C-O0",
+      "input": 1000,
+      "median_ms": 1.891691,
+      "min_ms": 1.891691,
+      "max_ms": 1.891691,
+      "compile_ms": 32.930677,
+      "bytes": 16064,
+      "expected": "true;330305241912",
+      "samples_ms": [
+        1.891691
+      ]
+    },
+    {
+      "case": "sort",
+      "variant": "C-O2",
+      "input": 1000,
+      "median_ms": 1.959252,
+      "min_ms": 1.959252,
+      "max_ms": 1.959252,
+      "compile_ms": 45.226,
+      "bytes": 16064,
+      "expected": "true;330305241912",
+      "samples_ms": [
+        1.959252
+      ]
+    },
+    {
+      "case": "sort",
+      "variant": "C-O2-bounds",
+      "input": 1000,
+      "median_ms": 0.804664,
+      "min_ms": 0.804664,
+      "max_ms": 0.804664,
+      "compile_ms": 48.621562,
+      "bytes": 16184,
+      "expected": "true;330305241912",
+      "samples_ms": [
+        0.804664
+      ]
+    },
+    {
+      "case": "mandelbrot",
+      "variant": "BitJS",
+      "input": 32,
+      "median_ms": 1.155689,
+      "min_ms": 1.155689,
+      "max_ms": 1.155689,
+      "compile_ms": 1.114358,
+      "bytes": 70977,
+      "expected": "59391",
+      "samples_ms": [
+        1.155689
+      ]
+    },
+    {
+      "case": "mandelbrot",
+      "variant": "C-O0",
+      "input": 32,
+      "median_ms": 2.492229,
+      "min_ms": 2.492229,
+      "max_ms": 2.492229,
+      "compile_ms": 31.038485,
+      "bytes": 16016,
+      "expected": "59391",
+      "samples_ms": [
+        2.492229
+      ]
+    },
+    {
+      "case": "mandelbrot",
+      "variant": "C-O2",
+      "input": 32,
+      "median_ms": 2.07127,
+      "min_ms": 2.07127,
+      "max_ms": 2.07127,
+      "compile_ms": 38.644519,
+      "bytes": 16016,
+      "expected": "59391",
+      "samples_ms": [
+        2.07127
+      ]
+    },
+    {
+      "case": "count",
+      "variant": "BitJS",
+      "input": 10000,
+      "median_ms": 1.441022,
+      "min_ms": 1.441022,
+      "max_ms": 1.441022,
+      "compile_ms": 1.882197,
+      "bytes": 69811,
+      "expected": "10000",
+      "samples_ms": [
+        1.441022
+      ]
+    },
+    {
+      "case": "count",
+      "variant": "C-O0",
+      "input": 10000,
+      "median_ms": 0.786477,
+      "min_ms": 0.786477,
+      "max_ms": 0.786477,
+      "compile_ms": 30.76104,
+      "bytes": 16008,
+      "expected": "10000",
+      "samples_ms": [
+        0.786477
+      ]
+    },
+    {
+      "case": "count",
+      "variant": "C-O2",
+      "input": 10000,
+      "median_ms": 0.720117,
+      "min_ms": 0.720117,
+      "max_ms": 0.720117,
+      "compile_ms": 31.373967,
+      "bytes": 16008,
+      "expected": "10000",
+      "samples_ms": [
+        0.720117
+      ]
+    },
+    {
+      "case": "sum",
+      "variant": "BitJS",
+      "input": 10000,
+      "median_ms": 1.370662,
+      "min_ms": 1.370662,
+      "max_ms": 1.370662,
+      "compile_ms": 1.820945,
+      "bytes": 69885,
+      "expected": "49995000",
+      "samples_ms": [
+        1.370662
+      ]
+    },
+    {
+      "case": "sum",
+      "variant": "C-O0",
+      "input": 10000,
+      "median_ms": 0.750634,
+      "min_ms": 0.750634,
+      "max_ms": 0.750634,
+      "compile_ms": 34.115345,
+      "bytes": 16008,
+      "expected": "49995000",
+      "samples_ms": [
+        0.750634
+      ]
+    },
+    {
+      "case": "sum",
+      "variant": "C-O2",
+      "input": 10000,
+      "median_ms": 0.687799,
+      "min_ms": 0.687799,
+      "max_ms": 0.687799,
+      "compile_ms": 38.338181,
+      "bytes": 16008,
+      "expected": "49995000",
+      "samples_ms": [
+        0.687799
+      ]
+    }
+  ]
+}

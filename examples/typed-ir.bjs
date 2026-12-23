@@ -1,0 +1,14 @@
+// The compiler stores scalar constants and typed binary instructions
+// before emitting target assembly. --emit-typed-ir shows those records.
+function main(): void {
+    print(1 + 2 * 3);
+    let small: i8 = 5i8;
+    let large: i64 = 7i64;
+    print(small + large);
+    let wide: u128 = 18446744073709551616u128;
+    print(wide + 1u128);
+    let f: f32 = -1.25;
+    print(f + 2.5f);
+    print('a' < 'b');
+    print(true == false);
+}

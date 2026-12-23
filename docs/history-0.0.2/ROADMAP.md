@@ -1,0 +1,99 @@
+# BitJS – Ziel-Spezifikation und Implementierungsplan
+
+Dies ist der verbindliche Entwicklungsrahmen für das Gesamtprojekt. Die Sprachreferenz 0.0.2-ownership (SPEZIFIKATION.md) ist die ausführbare normative Baseline. Die nachfolgenden Zielentscheidungen sind designseitig festgelegt, aber **nicht** als aktuelle Implementierung zu verstehen. Detail-ABIs neuer Features werden vor deren Implementierung jeweils spezifiziert, getestet und versioniert. Die Nummern sind Meilensteine, keine Zeitversprechen.
+
+## A. Sprachentscheidungen
+
+### Typen, Layout, Werte
+BitJS ist statisch typisiert, Typinferenz wo eindeutig, keine implizite Konvertierung mit Informationsverlust.
+
+| Typ | Nominelle Breite | Ziel-Alias |
+|---|---:|---|
+| i8 / u8 | 8 | byte = u8 |
+| i16 / u16 | 16 | short = i16 |
+| i32 / u32 | 32 | int = i32, uint = u32 |
+| i64 / u64 | 64 | long = i64, ulong = u64 |
+| i128 / u128 | 128 | – |
+| usize / isize | Pointerbreite (x64: 64) | architekturabhängig, nicht OS-abhängig |
+| f32 / f64 | IEEE binary32 / binary64 | float / double |
+| bool | 8 (0 oder 1 gespeichert) | – |
+| char | Unicode-Skalarwert | 32 |
+| string | UTF-8, verwalteter unveränderlicher Wert | keine C-String-Identität |
+
+Integer: signed Zweierkomplement; Addition/Subtraktion/Multiplikation/Bitoperationen behalten die definierte Wrapping-Semantik des Seeds. Division durch Null/MIN÷−1 ist Laufzeitfehler. Explizite checked-Varianten sollen zusätzlich angeboten werden. Sichere implizite Konvertierung ist nur bei vollständiger Darstellbarkeit aller Quellwerte erlaubt; signed/unsigned-Regeln und Literal-Typisierung sind vor Erweiterung der Integer-Palette zu testen. IEEE-754-Arithmetik bleibt nativ; f32/f64 sind verschiedene Typen. `sizeof(T)` und `alignof(T)` liefern usize; void ist nicht speicherbar.
+
+`null` nur bei ausdrücklich nullable Typen (`T?` oder Option), nicht als allgemeiner impliziter Nullwert. Tuples, structs und Arrays besitzen Wertsemantik; Klasseninstanzen sind referenzartige, besitzende Objekte. Typ-Aliase sind keine neuen nominalen Typen; enums sind nominal mit explizitem underlying Integer. Interfaces geben Verträge statt konkreter Speicherlayouts vor. Generics werden statisch monomorphisiert, soweit möglich; Einschränkungen über Interfaces. Keine unbeabsichtigte Änderung vorhandener Operator- und Typregeln.
+
+Normale structs: Reihenfolge wie deklariert, natürliche Ausrichtung; Padding nach Layoutberechnung, Gesamtgröße wird auf maximale Ausrichtung gerundet; packed opt-in. Unions teilen Speicher; Lesen eines nicht aktiven Members in unsafe. Bitfelder definieren Reihenfolge, Speichereinheit und Endianness ausdrücklich. Statische Arrays T[N] sind aufeinanderfolgende T-Elemente. Slices enthalten Pointer und Elementzahl, nicht Besitz. `repr(C)`-Layout für kompatible Typen wird als gesonderter ABI-Vertrag spezifiziert und gegen beide Plattformen getestet.
+
+### Gültigkeit, Variablen und Funktionen
+let veränderliche, const unveränderliche Bindung; readonly kontrolliert Schreibbarkeit von Feldern/Referenzzugriffen, static statische Lebensdauer; globale Deklarationen mit deterministischer Initialisierungsordnung. Destrukturierung von Tupeln/Records. Lexikalische Scopes. Alle sicheren Pfade prüfen definite assignment.
+Funktionen: statische Parametertypen, Aufrufargumente von links nach rechts; Überladung nach Parametertypen, nicht ausschließlich Rückgabetyp; Generics, Default-/optionale Parameter, Variadics (typisiert; C-varargs nur explizites FFI), lambdas und closures mit festgelegten capture-/ownership-Regeln. Externe Aufrufe deklariert und ABI-konform. Standardwerte dürfen keine uninitialisierten Ressourcen erzeugen.
+
+### Operatoren und Kontrollfluss
+Seed-Präzedenz und Assoziativität bleiben. Ergänzungen: ** (rechtsassoziativ), ++/-- (einmalige Lvalue-Auswertung), += -= *= /= %= &= |= ^= <<= >>= >>>= (Lvalue einmal auswerten), ternär ?: (rechtsassoziativ), ?? (nullable coalescing), ?. (optionaler Zugriff). && || ?? ?. werten bedingt aus. Vergleich liefert bool, keine JavaScript-Truthiness. switch/case/default erhält kontrollierten, dokumentierten Fallthrough (kein impliziter Fallthrough als bevorzugtes Design); for-of basiert auf statisch typisierter Iteration; match prüft erschöpfbare Fälle bei enums/Option/Result. Alle Scope-Exits führen erforderliche Drops aus.
+
+### Objektorientierung und Ressourcen
+Klassen mit public/private/protected/internal, static/readonly, abstract/final, virtual/override, extends/implements; eine Basisklasse, mehrere Interfaces. Klassenobjekte besitzen Header (finales ABI festzulegen), Basisanteil, Felder, virtuelle Methodentabelle; Interfaces: Objekt- und Dispatch-Referenz. Keine Mehrfach-Klassenvererbung. Überschreiben erfordert kompatible Signatur und explizites override. Abstract nicht instanzierbar, final nicht ableit-/überschreibbar. Konstruktor initialisiert Basis vor eigenen Feldern; Destruktor in umgekehrter Reihenfolge. Getter/Setter sind typisierte Accessoren; this/super statisch aufgelöst.
+new erzeugt besitzenden Heap-Wert. delete konsumiert Besitz, ist nicht idempotent; im sicheren Modus ist danach Zugriff verboten. RAII für Ressourcen, deterministische Destruktoren und Drop auf normalen/exceptionalen Abgängen. Vor v1 wird Move-/Borrow-Regel formalisiert; keine verpflichtende tracing GC. Explizite shared/weak Referenzen für geteilte Objekte, Zyklen dürfen nicht unbemerkt als garantiert automatisch freigebbar angegeben werden.
+
+### Strings und Collections
+Zielrepräsentation string: unveränderlicher UTF-8-Buffer mit Bytezahl, optional gecachter Skalarzahl, atomarer oder thread-lokaler deterministischer Referenzzählung (je nach definierter Thread-Übergabe), statische Literale als immortal. Bei Ownership-Übergabe, Zuweisung, temporären Werten, Rückgabe und Scope-Ende sorgen Compiler-Lifetime-Aktionen für retain/release; kein manuelles free für normale Strings. move kann überflüssige Referenzzählung eliminieren.
+length = Unicode-Skalarzahl, byteLength / size() = Bytezahl (ohne NUL), charAt/Indexzugriff nach Skalarindex mit Bounds-Checking. substring/slice schneiden an Skalargrenzen. Vergleich bytegenau; Unicode-Normalisierung optional explizit (kein stiller Fold). String-Interpolation und + erzeugen normalen verwalteten String. c_str() liefert einen lifetime-gebundenen Pointer auf NUL-terminierte Daten; eingebettetes NUL darf nicht still als vollständiger C-String behandelt werden. Konversion aus C-String erfordert validierte UTF-8-Daten/definierte Länge.
+Methoden-Ziel: length, byteLength, size(), charAt(), substring(), slice(), includes()/contains(), startsWith(), endsWith(), indexOf(), lastIndexOf(), replace(), replaceAll(), split(), trim(), trimStart(), trimEnd(), toLowerCase(), toUpperCase(), repeat(), padStart(), padEnd(), c_str(), toString(). Unicode-Casing und Whitespace verwenden versionierte Unicode-Daten, keine naive ASCII-Behandlung als vollständiges Unicode ausgeben.
+T[] ist dynamisches Array mit Länge/Kapazität, typisiert; T[N] statisch. Mehrdimensionale Arrays, slices und bounds checks im sicheren Modus. Unchecked Zugriff nur innerhalb unsafe. push/pop/insert/remove/clear/find/map/filter/reduce/sort/reverse/length; Listen, Maps, Sets, Queues, Stacks. Reserven/Kapazität deterministisch und Overflow geprüft; Element-Drops, Copy/Move, Iterator-Invalidierung dokumentieren.
+
+### Systemsprache und FFI
+Sicherer Default-Modus erzwingt Typen, Lebensdauer, Bounds und Initialisierung; unsafe erlaubt rohe Pointer-Dereferenzierung/arithmetic, packed/union-Reinterpretation, manuelle Speicheroperation, inline asm und MMIO. `*T`, `&value`, `*ptr`, Pointer-auf-Pointer, typisierte Referenzen, Funktionspointer; `alloc` und `free` explizit und unsafe. Pointerarithmetik skaliert mit sizeof(T), Alignment explizit, volatile ist keine Synchronisierung. Atomare Ordnung relaxed/acquire/release/acq_rel/seq_cst; Fence- und DatRace-Regeln. Inline Assembly mit Input-/Output-/Clobber-Verträgen; keine automatisch sichere beliebige Assembly.
+ABI: System V AMD64 (Linux) und Microsoft x64 (Windows) für `extern` mit annotierter Calling Convention, einschließlich Aggregat/Float-Klassifikation, Shadow Space, Stackausrichtung, nonvolatile Register, Callback und Symbolimport/-export. Freestanding-Modus ohne automatische OS-Runtime, eigener Einstieg des Anwendungsprogramms, kein OS/Kern-Projekt. DLL/SO sowie statische Bibliotheken und Objektdateien, getrennte Compilation. Keine Pflicht zu libc.
+
+### Module und Fehlerbehandlung
+`import { Name } from "std.io"`, relative/absolute Pfade, Modul-Aliase, export, package, namespace; Sichtbarkeit pro Modul/Paket, standardmäßig intern. Auflösung in spezifizierter Reihenfolge (Projekt, Include-/Library-Pfade, std); Include als textuelle opt-in Erweiterung mit include-once/Guards und Zyklusdiagnosen. Module erhalten separate Signatur-/Objektdateien; Import von Typen kann Zyklen erlauben, Initialisierungszyklen nicht ohne klaren Mechanismus. Include und Import sind unterschiedliche Mechanismen.
+Exceptions: try/catch/finally/throw, typisierte Exception-Hierarchie, Unwind mit korrekten Destruktoren und Stacktrace, plattformspezifische Unwindinfos. Result<T,E> / Option<T> für explizite Fehler ohne Exception, auch Freestanding. Result/Option mit match. Null, Fehler, Exceptions nicht verwechseln.
+
+### Nebenläufigkeit
+Native OS-Threads, Mutex, Semaphore, TLS, Threadpool, Tasks/Futures, async/await (Compiler-State-Machine). Ownership-Transfer zwischen Threads muss statisch kontrolliert werden; gesicherte atomare Referenzzählung für geteilte Strings. Datenrennen in sicherem Code verhindern; unsafe ermöglicht bewusst systemnahe Operationen. Cancellation/Drop von Futures, definierte Synchronisationspunkte und Speicherordnungen werden vor async-Freigabe festgelegt.
+
+### Standardbibliothek
+Einheitliche Signaturen, plattformabhängiger Backendadapter. Geplante Module:
+- std.io, std.fs, std.console: Streams, Dateien, Pfade, Terminal; Binär/Text getrennt.
+- std.math: IEEE-754-Funktionen, definierte Domainfehler.
+- std.string, std.collections: String- und Containeroperationen.
+- std.memory: Allokation/Alignment/Allocator, Pointeroperationen.
+- std.process, std.system: Prozesse, Umgebung und Plattforminformationen.
+- std.thread, std.time: Threads, Synchronisation, monotone/Wallclock-Zeit.
+- std.random, std.crypto: getrennt nichtkryptografisch/kryptografische Zufallsquellen; geprüfte native Kryptobibliotheken/System-APIs statt selbst erfundener Algorithmen.
+- std.net, std.http: Socket/TLS/HTTP; TLS via geprüfte Bibliothek.
+- std.json, std.regex: Parser, Serializer, Regex mit Ressourcenlimits.
+Keine Bibliothek wird als vorhanden bezeichnet, bevor ihre öffentliche API und Tests existieren.
+
+## B. Implementierungsphasen und Abnahmekriterien
+
+| Phase | Ergebnis | Verbindliches Abnahme-Gate |
+|---|---|---|
+| 0 – 0.0.1-seed (erreicht) | Assembly-Bootstrap, native Programme, Grundsyntax, ausgewählte Zahlen, bool, statische Strings, Funktionen, Kontrollfluss, Linux ELF und Windows PE Aufbau | Linux Laufzeittests, Negativtests, real erzeugte und strukturell geprüfte PE-Dateien. Windows-Laufzeit noch offen. |
+| 0.0.2-ownership (jetzt) | signed/unsigned Integer bis 64 Bit, char, Casts und sizeof/alignof; dynamische UTF-8-Strings mit RC, zahlreiche Methoden, Unicode 15.0.0, Templates und dynamische Frames | Linux-Tests, PE32+-Cross-Build und Strukturprüfung; Windows-Laufzeit bleibt offenes Gate. |
+| 0.0.3 | Echter Windows-Host/Target-Test (falls verfügbar), weitere Operatoren, i128/u128-Mehrwortrepräsentation, AST-Entkopplung vorbereiten | Regressionen, echte Windows- und Linux-Ausführung, Cross-Tests in beide Richtungen. |
+| 0.1 – erste vollständige Nutzversion | Vollständige primitive Integer-/Float-/bool-/char-Typen und Aliase, sizeof/alignof, volle Kernoperatoren, Kontrollstrukturen; native Strings mit dynamischer RC, concat/interpolation und allen vereinbarten Methoden | Unicode-Testvektoren inkl. Mehrbyte/NUL/Fehler; Ownership-, Leak-, Lifetime-, Overflow- und ABI-Tests; Linux/Windows CI. |
+| 0.2 | AST, separate Symbol- und Typprüfung, typisierte IR/CFG, robuste Namen und Funktionssignaturen | AST-/IR-Snapshot/Verifier, Diffs zu Seed-Ergebnissen, reproduzierbare Compiler-Builds. |
+| 0.3 | Pointer, Referenzen, Arrays/slices, unsafe, structs/unions/enums, Layout/Alignment, Freestanding, Atomics, Inline ASM | Layout-Tests gegen dokumentiertes SysV/MS-ABI, Bounds-/Alignment-/Safety-Tests, keine Runtime in freestanding. |
+| 0.4 | Objektdateien, FFI und Module/Includes, COFF/ELF, shared/static libs, C-kompatible Calls und Callbacks | Linux und Windows native Bibliotheken von und nach BitJS, Cross-Builds, Linking, Symbol- und Relocation-Tests. |
+| 0.5 | Klassen/OOP, Interfaces, Polymorphismus, Generics, Closures, RAII | Konstruktor-/Destruktor-/Dispatch- und Ownership-Regressionen, generische Instanziierungen, keine Leaks in definierten Lebensdauern. |
+| 0.6 | Result/Option, match, exceptions, unwinding, sichere Collections | Unwind auf beiden ABIs, Drop-Reihenfolge, negative exhaustiveness- und Bounds-Tests. |
+| 0.7 | Standardbibliothek, native Threads, atomare Speicherordnungen, Futures/async | OS-Tests, Race-/Stress-Tests, IO-Fehler, Cancellation, geprüfte Crypto-Abhängigkeiten. |
+| 0.8 | Optimierung O1–O3, Registerallokation, Debug/Release, DWARF/CodeView | Vergleich O0/O1/O2/O3, Debugger-Smoke-Tests, Codegen/ABI-Regressionsprüfungen. |
+| 0.9 | Compiler in BitJS, stage1–stage3, eigenes Objekt-Backend als Option | BitJS-Compiler durch Seed-Nachfolger kompiliert, stage2/3 reproduzierbar, kompletter Testkorpus; keine C/C++-Compilerimplementierung. |
+| 1.0 | Stabilisierung, API/ABI-Versionierung und Werkzeuge | Formatter/Linter/LSP/VS-Code, Paket-/Build-/Projektmanager, Releasepolitik, Dokumentation und vollständige reproduzierbare Archive. |
+
+Phasen schränken die Ziel-Spezifikation nicht ein; bei Abhängigkeiten können einzelne definierte Teilprojekte vorgezogen werden. Die erste volle Nutzversion 0.1 ist ausdrücklich **nicht erreicht**. In 0.0.2 vorgezogen: Integer bis 64 Bit, char, sizeof/alignof, dynamische RC-Strings mit UTF-8-Methoden und Interpolation. i128/u128, split/c_str, restliche Operatoren und Windows-Laufzeitgates bleiben offen. Der Seed wird separat versioniert, damit keine Anforderung stillschweigend als „fertig“ gilt.
+
+## C. Qualitätsregeln / Release-Gates
+
+- Jede Funktion benötigt positive und negative Tests, Grenzwerte, Cross-Platform-Matrix wo relevant.
+- Tests bauen aus Quellen; mitgelieferte Binärdateien sind keine ausreichende Verifikation.
+- Linux/Windows Host × Linux/Windows Target × Debug/Release, sobald die Modi implementiert sind.
+- Keine stillen Regressionen; dokumentierte Sprach-/ABI-Änderung nur mit neuer Versionsentscheidung und Migration.
+- Fehlermeldung filename:line:column und möglichst Quellbereich.
+- Vor Produktionsfreigabe: Fuzzing des Parsers, Speicher-/Stack-/Overflow-Tests, ABI-Testvektoren, PE-Loader/ASLR/Unwind-Härtung, Code-Review.
+- Jedes Release: vollständiger Source, Buildskripte, Beispiele, Sprachreferenz, Statusmatrix, Testreport inkl. Skips und ZIP.
+- Kein vorgetäuschtes Feature. Keine Erweiterung zu einem eigenen Kernel oder Betriebssystem.

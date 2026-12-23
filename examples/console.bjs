@@ -1,0 +1,6 @@
+// Windows: direkte Unicode-Konsolenausgabe; Umleitungen bleiben UTF-8.
+function main(): i32 {
+    print("Grüße aus Wien 🌍 – Straße, 日本語, ★");
+    print("x".repeat(511) + "🌍" + "ä".repeat(16));
+    return 0;
+}

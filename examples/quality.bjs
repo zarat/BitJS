@@ -1,0 +1,32 @@
+struct Sample {
+    bytes: u8[];
+    ratio: float;
+}
+enum Minimum: i8 { Value = -128i8 }
+
+function makeBytes(): u8[] {
+    return [1, 2, 255];
+}
+function main(): void {
+    print(-128i8);
+    print(-32768i16);
+    print(-2147483648i32);
+    print(-9223372036854775808i64);
+    print(-170141183460469231731687303715884105728i128);
+    print(cast<i8>(Minimum.Value));
+
+    let data: u8[] = makeBytes();
+    let copy = data;
+    copy[0] = 42;
+    print(data[0]);
+    print(copy[0]);
+    print(data[2]);
+
+    let nested: u8[][] = [[], [3, 4], [255]];
+    print(nested[1][1]);
+    let sample = Sample { bytes: [1, 2], ratio: 3.14159 };
+    print(sample.ratio);
+    print(1e-10);
+    print(1e15);
+    print(5e-324);
+}

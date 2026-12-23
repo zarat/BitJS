@@ -1,0 +1,27 @@
+{"compiler": "BitJS 0.0.20-quality (standalone backend)", "cc": "gcc (Debian 14.2.0-19) 14.2.0", "system": "Linux-6.18.64-x86_64-with-glibc2.41", "cpu": "AMD EPYC 9V74 80-Core Processor", "runs": 9, "baseline": "BitJS 0.0.19-modules (standalone backend)", "affinity": [0], "inputs": {"fib": 36, "sieve": 5000000, "matrix": 256, "sort": 300000, "mandelbrot": 512}, "warmups": 1, "timing": "wall time, process launch + stdin/stdout, no compile", "c_flags": "-std=c17 -ffp-contract=off -O0/-O2; checked: -O2 -DCHECK_BOUNDS"}
+fib          BitJS          180.147 ms     69945 bytes  14930352
+fib          C-O0            81.385 ms     16040 bytes  14930352
+fib          C-O2            22.945 ms     16040 bytes  14930352
+fib          BitJS-baseline   176.366 ms     69945 bytes  14930352
+sieve        BitJS          203.392 ms     70510 bytes  348513
+sieve        C-O0            23.500 ms     16112 bytes  348513
+sieve        C-O2             9.843 ms     16112 bytes  348513
+sieve        BitJS-baseline   205.223 ms     70510 bytes  348513
+sieve        C-O2-bounds     10.117 ms     16160 bytes  348513
+matrix       BitJS          361.905 ms     71622 bytes  1660880680
+matrix       C-O0            65.043 ms     16112 bytes  1660880680
+matrix       C-O2            40.907 ms     16112 bytes  1660880680
+matrix       BitJS-baseline   336.158 ms     71672 bytes  1660880680
+matrix       C-O2-bounds     41.418 ms     16112 bytes  1660880680
+sort         BitJS          341.749 ms     72061 bytes  true;29970173369751640
+sort         C-O0            31.577 ms     16064 bytes  true;29970173369751640
+sort         C-O2            22.007 ms     16064 bytes  true;29970173369751640
+sort         BitJS-baseline   336.479 ms     72061 bytes  true;29970173369751640
+sort         C-O2-bounds     23.749 ms     16184 bytes  true;29970173369751640
+mandelbrot   BitJS          167.448 ms     70977 bytes  14873709
+mandelbrot   C-O0           130.409 ms     16016 bytes  14873709
+mandelbrot   C-O2            50.137 ms     16016 bytes  14873709
+mandelbrot   BitJS-baseline   167.400 ms     71057 bytes  14873709
+Primary five geometric mean BitJS/C-O0: 4.307x
+Primary five geometric mean BitJS/C-O2: 9.427x
+Primary five geometric mean current/baseline: 1.021x

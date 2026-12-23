@@ -1,0 +1,31 @@
+// O0 and O1 have identical observable results.
+function total(n:i64):i64 {
+    let i:i64 = 0;
+    let s:i64 = 0;
+    while(i < n) { s += i; i++; }
+    return s;
+}
+function mixed(x:i64, y:u64, w:i128):i128 {
+    return cast<i128>(x) + cast<i128>(y) + w;
+}
+function floatBranch(x:f64, y:f64):i32 {
+    if(x < y) { return 1; }
+    if(x >= y) { return 2; }
+    return 3;
+}
+function main():void {
+    print(total(100));
+    print(mixed(-7i64,18446744073709551615u64,1i128<<100i128));
+    print(floatBranch(-1.0,1.0));
+    print(floatBranch(1.0,-1.0));
+    print(floatBranch(0.0/0.0,1.0));
+    let x:u64 = 18446744073709551615u64;
+    let y:u64 = 1u64;
+    if(x > y) { print(true); }
+    let i:i64 = 2;
+    do { i--; } while(i > 0);
+    print(i);
+    { let value:i64=-7; print(cast<i128>(value)); }
+    { let value:u128=1u128<<100u128; print(value); }
+    { let value:string="Bit" + "JS"; print(value); }
+}

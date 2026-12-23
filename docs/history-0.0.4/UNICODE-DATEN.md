@@ -1,0 +1,9 @@
+# Unicode-Daten – 0.0.2
+
+Interne Kodierung: UTF-8, gültige Quellen werden beim CLI-Einlesen validiert; Runtime-Strings werden ausschließlich mittels statischer Literale, skalargültigem char, UTF-8-erhaltenden Kopien und Mapping-Tabellen erzeugt. length und Index arbeiten mit Unicode-Skalarwerten, nicht Graphemen. Stringvergleiche normalisieren nicht.
+
+Unicode 15.0.0: tools/generate_unicode.py nutzt die Unicode-Daten der lokalen CPython 3.12.16 (unicodedata.unidata_version == 15.0.0) und erzeugt runtime/unicode15-data.s. Das mitgelieferte Assembly ist eigenständig, im normalen Compilerbuild nicht neu zu generieren. Generierte Binärsuche-Tabellen: 1433 Lower-Mappings, 1525 Upper-Mappings, 600 komprimierte Bereiche für Cased und Case_Ignorable. Case_Ignorable wird über CPythons Final-Sigma-Kontextverhalten hergeleitet; Cased über islower/isupper/istitle. Default-Case-Mappings können mehrere Skalare erzeugen; Final Sigma wird zur Laufzeit anhand nicht-ignorierbarer cased Nachbarn ausgewertet. Locale-abhängige türkische, aserbaidschanische/litauische Spezialregeln, Normalisierung und Case-Folding nicht implementiert. trim nutzt Unicode White_Space-Eigenschaft (nicht ASCII-only).
+
+Reproduktion: Python mit Unicode UCD 15.0.0 verwenden und python3 tools/generate_unicode.py ausführen. Generator lehnt andere UCD-Version ab. Python ist keine Abhängigkeit des nativen Programms. Unicode-Daten stammen aus dem Unicode-Standard, © Unicode, Inc.; Lizenzinformationen: https://www.unicode.org/license.txt (Unicode-Datentabellen, nicht Lizenzfestlegung für BitJS). 
+
+Validierung: direkte Cases mit ß, Ligaturen, İ, Deseret, griechischem Final Sigma, ignorierbaren kombinierenden Zeichen; 200 deterministisch randomisierte Strings mit jeweils Upper-/Lower-Vergleich gegen CPython 15.0.0. Keine vollständige Exhaustive Context-Test-Suite aller möglichen Skalarsequenzen.

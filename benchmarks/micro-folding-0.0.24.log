@@ -1,0 +1,4 @@
+BitJS 0.0.23-typed-ir-hotfix1 (standalone backend) -O0 204.801 ms 70030 bytes
+BitJS 0.0.23-typed-ir-hotfix1 (standalone backend) -O1 120.935 ms 69950 bytes
+BitJS 0.0.24-constant-folding (standalone backend) -O0 202.155 ms 70030 bytes
+BitJS 0.0.24-constant-folding (standalone backend) -O1 77.942 ms 69866 bytes

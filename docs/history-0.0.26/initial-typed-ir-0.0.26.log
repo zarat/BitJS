@@ -1,0 +1,24 @@
+test_binary_flags_and_wide_lanes (__main__.TypedIR.test_binary_flags_and_wide_lanes) ... ok
+test_differential_integer_operations (__main__.TypedIR.test_differential_integer_operations) ... ok
+test_exact_contextual_f32_rewrite (__main__.TypedIR.test_exact_contextual_f32_rewrite) ... ok
+test_invalid_operation_preserves_existing_destination (__main__.TypedIR.test_invalid_operation_preserves_existing_destination) ... ok
+test_mixed_ownership_and_array_effect_proof (__main__.TypedIR.test_mixed_ownership_and_array_effect_proof) ... ok
+test_typed_dump_and_legacy_asm_dump_distinct (__main__.TypedIR.test_typed_dump_and_legacy_asm_dump_distinct) ... FAIL
+test_zero_records (__main__.TypedIR.test_zero_records) ... ok
+test_malformed_records_and_stream (__main__.VerifierMutation.test_malformed_records_and_stream) ... ok
+test_valid_records (__main__.VerifierMutation.test_valid_records) ... ok
+
+======================================================================
+FAIL: test_typed_dump_and_legacy_asm_dump_distinct (__main__.TypedIR.test_typed_dump_and_legacy_asm_dump_distinct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/43136f331061/bitjs-0.0.26/bitjs/tests/test_typed_ir.py", line 56, in test_typed_dump_and_legacy_asm_dump_distinct
+    self.assertEqual(text,self.dump(body,"-O1"))  # no arrays in this sample
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '; Bi[837 chars]n    mov [rbp-8],rdx\n    @8 const low=7 resul[1823 chars]F0\n' != '; Bi[837 chars]n    @8 const low=7 result=i64 bits=64 flags=8[1693 chars]F0\n'
+Diff is 2777 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.075s
+
+FAILED (failures=1)

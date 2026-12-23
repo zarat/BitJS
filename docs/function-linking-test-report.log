@@ -1,0 +1,12 @@
+test_all_examples_link_oracle (__main__.RuntimeLinking.test_all_examples_link_oracle) ... ok
+test_default_is_optimized (__main__.RuntimeLinking.test_default_is_optimized) ... ok
+test_examples (__main__.RuntimeLinking.test_examples) ... ok
+test_minimal_excludes_input_heap_and_unicode (__main__.RuntimeLinking.test_minimal_excludes_input_heap_and_unicode) ... ok
+test_runtime_traps_survive (__main__.RuntimeLinking.test_runtime_traps_survive) ... ok
+test_scalar_io_global_and_float (__main__.RuntimeLinking.test_scalar_io_global_and_float) ... ok
+test_unused_emitted_function_conservatively_keeps_casing (__main__.RuntimeLinking.test_unused_emitted_function_conservatively_keeps_casing) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.858s
+
+OK

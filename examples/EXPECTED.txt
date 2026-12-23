@@ -1,0 +1,46 @@
+hello.bjs:
+Hallo aus BitJS!
+
+control.bjs:
+5050
+3
+2
+1
+
+demo.bjs:
+BitJS – Grüße 🌍
+15
+22
+true
+12
+3628800
+35
+-36
+3.000000
+3.125000
+true
+false
+true
+
+ownership.bjs:
+Hallo, BitJS 🌍!
+HALLO, BITJS 🌍!
+15
+18
+B
+STRASSE
+★x★
+🌍ä🌍ä🌍a
+Ergebnis: 42, 3.125000, true
+Hallo, BitJS 🌍!9
+
+types.bjs:
+0
+127
+18446744073709551615
+6148914691236517205
+127757
+🌍
+4
+8
+-128

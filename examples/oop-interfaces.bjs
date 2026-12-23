@@ -1,0 +1,50 @@
+interface Printable {
+    label(): string;
+}
+interface Measurable {
+    area(): i32;
+}
+interface Shape extends Printable, Measurable {
+    sides(): i32;
+}
+abstract class Figure implements Shape {
+    protected n: i32;
+    constructor(n: i32) { this.n = n; }
+    abstract label(): string;
+    abstract area(): i32;
+    abstract sides(): i32;
+}
+final class Square extends Figure {
+    constructor(n: i32) { super(n); }
+    override label(): string { return "Square"; }
+    final override area(): i32 { return this.n * this.n; }
+    override sides(): i32 { return 4; }
+}
+class Triangle implements Shape {
+    label(): string { return "Triangle"; }
+    area(): i32 { return 6; }
+    sides(): i32 { return 3; }
+}
+function show(s: Shape): void {
+    print(s.label());
+    print(s.area());
+    print(s.sides());
+}
+function main(): i32 {
+    let a: Shape = new Square(5);
+    let b: Shape = new Triangle();
+    let shapes: Shape[] = [];
+    shapes.push(a);
+    shapes.push(b);
+    for(let i=0; i<shapes.length; i++) {
+        show(shapes[i]);
+    }
+    print(a instanceof Figure);
+    print(a instanceof Printable);
+    print(b instanceof Square);
+    let square = cast<Square>(a);
+    let p: Printable = square;
+    print(p == a);
+    print(square.area());
+    return 0;
+}

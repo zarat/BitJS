@@ -1,0 +1,71 @@
+interface Named {
+    describe(value: i32): string;
+    describe(value: string): string;
+}
+
+class Person implements Named {
+    private name: string;
+    private age: i32;
+
+    constructor(name: string) {
+        this.name = name;
+    }
+
+    constructor(name: string, age: i32) {
+        this.name = name;
+        this.age = age;
+    }
+
+    virtual describe(value: i32): string {
+        return this.name + ": " + (this.age + value).toString();
+    }
+
+    virtual describe(value: string): string {
+        return this.name + ": " + value;
+    }
+
+    static create(name: string): Person {
+        return new Person(name);
+    }
+
+    static create(name: string, age: i32): Person {
+        return new Person(name, age);
+    }
+}
+
+class Employee extends Person {
+    constructor(name: string, age: i32) {
+        super(name, age);
+    }
+
+    override describe(value: i32): string {
+        return super.describe(value) + " (Employee)";
+    }
+}
+
+function main(): void {
+    print(add(10, 20));
+    print(add(1.5, 2.5));
+    print(add("Bit", "JS"));
+
+    let p = Person.create("Nadine");
+    let e = new Employee("Manuel", 42);
+    let b: Person = e;
+    let n: Named = e;
+    print(p.describe(5));
+    print(e.describe("Hallo"));
+    print(b.describe(1));
+    print(n.describe(2));
+    print(n.describe("OK"));
+    print(wide(-3i64, "tag"));
+    print(wide("Bit", "JS"));
+    print(octet(255));
+}
+
+function add(a: i32, b: i32): i32 { return a + b; }
+function add(a: f64, b: f64): f64 { return a + b; }
+function add(a: string, b: string): string { return a + b; }
+function wide(a: i128, b: string): i128 { return a; }
+function wide(a: string, b: string): string { return a + b; }
+function octet(a: u8): u8 { return a; }
+function octet(a: string): string { return a; }

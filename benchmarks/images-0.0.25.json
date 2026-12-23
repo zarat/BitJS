@@ -1,0 +1,1968 @@
+{
+  "versions": [
+    "BitJS 0.0.24-constant-folding (standalone backend)",
+    "BitJS 0.0.25-register-allocation (standalone backend)"
+  ],
+  "rows": [
+    {
+      "source": "benchmarks/count.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69811,
+        69811
+      ],
+      "sha256": [
+        "3a58cde68029acdd28c9c43170fb56f5b047a9e0ef4cd61726469fd66a9a6edc",
+        "3a58cde68029acdd28c9c43170fb56f5b047a9e0ef4cd61726469fd66a9a6edc"
+      ]
+    },
+    {
+      "source": "benchmarks/count.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "bec442a5a2a843d804ec56261b6c08a1eeebb36177ad3481a5637fa2f3b408f1",
+        "bec442a5a2a843d804ec56261b6c08a1eeebb36177ad3481a5637fa2f3b408f1"
+      ]
+    },
+    {
+      "source": "benchmarks/count.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        69801,
+        69795
+      ],
+      "sha256": [
+        "15651b91350cd2515858878a474872b0255cd47caf40bb237f0846e661f6d86b",
+        "2e20606acf118e3cf5a77f7db36139e97de9f5161b1040e26836a4a9f6b303a0"
+      ]
+    },
+    {
+      "source": "benchmarks/count.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "d82dd2b20f1ff8cb125f1dce34190fd155c1386a12752d3f1be2bc9eef0a8f3c",
+        "df5f8873ae991a0198b703d8c936de76035d4700e64f0a3f7a2393d1934d3ed6"
+      ]
+    },
+    {
+      "source": "benchmarks/fib.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69936,
+        69936
+      ],
+      "sha256": [
+        "1e5ceecfb711e5d9774e0947511b03da73c6844a4e3e1eefd86768df9691a813",
+        "1e5ceecfb711e5d9774e0947511b03da73c6844a4e3e1eefd86768df9691a813"
+      ]
+    },
+    {
+      "source": "benchmarks/fib.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "3c82edacbb69161ee19cd35e0ae08b0b6a94b5f8a3fcd3f4bfd331e84be9dbd0",
+        "3c82edacbb69161ee19cd35e0ae08b0b6a94b5f8a3fcd3f4bfd331e84be9dbd0"
+      ]
+    },
+    {
+      "source": "benchmarks/fib.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        69898,
+        69906
+      ],
+      "sha256": [
+        "2e0f598a752ae3de9b21088dec2e4199d61400417459c4e54a06af0edead5bb6",
+        "ce9999021c402783c9c1bd03aa796b4285270180b1f0a7b8f955eb4d95f250e4"
+      ]
+    },
+    {
+      "source": "benchmarks/fib.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "e76bbb74addbc2ef4bc642d6396ff8a1bfadad287dc9bf55ac30e7aa3d3c8495",
+        "ada54476706c4174489f99e4d224dffa8f3d212df5ce534a24394e1104427508"
+      ]
+    },
+    {
+      "source": "benchmarks/mandelbrot.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70977,
+        70977
+      ],
+      "sha256": [
+        "39246b0d27871f298abb0812199f59bfff8fc3aabb786c3659e17df22c018720",
+        "39246b0d27871f298abb0812199f59bfff8fc3aabb786c3659e17df22c018720"
+      ]
+    },
+    {
+      "source": "benchmarks/mandelbrot.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        69632,
+        69632
+      ],
+      "sha256": [
+        "adffcbb124251476d9a39232892155e7f28052f0aa25521fe5c7d666d51bab25",
+        "adffcbb124251476d9a39232892155e7f28052f0aa25521fe5c7d666d51bab25"
+      ]
+    },
+    {
+      "source": "benchmarks/mandelbrot.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        70872,
+        70848
+      ],
+      "sha256": [
+        "bfeb6653f4f8696567a01d01a7e20f42a9f8b9867903081bc03de80c7f9a5cab",
+        "9500317b6712b03d19a7f13d88d13179a96ea4a28884a7f90bbcb0c4a398c7d3"
+      ]
+    },
+    {
+      "source": "benchmarks/mandelbrot.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        69632,
+        69632
+      ],
+      "sha256": [
+        "20c7b954846d780f806e6d3f78e6ca364c52a97097f70da6cdc491b9fe69efed",
+        "8c1a4730631c184a54512f6b065257aab53244fb4ddf9f7ef8552fe4158e45a6"
+      ]
+    },
+    {
+      "source": "benchmarks/matrix.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        71604,
+        71604
+      ],
+      "sha256": [
+        "60da652b19f710c6c6e0682889db80a273ac6b6cede836c3942175a504ed8ef2",
+        "60da652b19f710c6c6e0682889db80a273ac6b6cede836c3942175a504ed8ef2"
+      ]
+    },
+    {
+      "source": "benchmarks/matrix.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "0512ed301e293335fff26104af92dfb46cda254008f595874cab6fa1705350d7",
+        "0512ed301e293335fff26104af92dfb46cda254008f595874cab6fa1705350d7"
+      ]
+    },
+    {
+      "source": "benchmarks/matrix.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        71433,
+        71329
+      ],
+      "sha256": [
+        "6c51db88c6cdefee08fd5f13bf69b4a68adeec25f89cb8d366f5111bc338a325",
+        "303019bbebddfb9510a993f6370f021e084818a74701ed4aa1a9c56556607d23"
+      ]
+    },
+    {
+      "source": "benchmarks/matrix.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "23c94b909239e4dc4d5b6dc75945298068f32a820c315c6eb316a0b2774535c6",
+        "8ed94ce9c301b9ebe70dcd360d563b30f83d28c96df12bd73863cdbe06fc9f21"
+      ]
+    },
+    {
+      "source": "benchmarks/sieve.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70501,
+        70501
+      ],
+      "sha256": [
+        "e7b0e792d29d0e2c7e4107d0f20f188deb014ca818807a4b497afa0c76a4631b",
+        "e7b0e792d29d0e2c7e4107d0f20f188deb014ca818807a4b497afa0c76a4631b"
+      ]
+    },
+    {
+      "source": "benchmarks/sieve.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        69120,
+        69120
+      ],
+      "sha256": [
+        "e0893d2e97d07b246aa6348c86efe4ef2688e6b0a0b4f4bf382ef1c97b4e8fd9",
+        "e0893d2e97d07b246aa6348c86efe4ef2688e6b0a0b4f4bf382ef1c97b4e8fd9"
+      ]
+    },
+    {
+      "source": "benchmarks/sieve.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        70421,
+        70361
+      ],
+      "sha256": [
+        "0ce807861e35115ba03b1e111d8fa1e00e36247082ca41bb16439a9b7618d3df",
+        "507f776b3baf4ebb478afd96856c5802880a17859f82269e71faaed34acc6988"
+      ]
+    },
+    {
+      "source": "benchmarks/sieve.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        69120,
+        69120
+      ],
+      "sha256": [
+        "fd795a1763284f3a8f83b7456fc3fa6d14d1fc7e51ac89065d0dc2e729ab2471",
+        "63fd69b7593c9b4f708f14055f9d71f1fb164b6d72adbace8fa36fdaa470672d"
+      ]
+    },
+    {
+      "source": "benchmarks/sort.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        72031,
+        72031
+      ],
+      "sha256": [
+        "516b559c365e7325ce1c5947108acbc491e6b6f0eedec578d75234d4cd96e352",
+        "516b559c365e7325ce1c5947108acbc491e6b6f0eedec578d75234d4cd96e352"
+      ]
+    },
+    {
+      "source": "benchmarks/sort.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70656,
+        70656
+      ],
+      "sha256": [
+        "db65b9b19f3a0201dcc03fbf6a31b7ce3556fdaff766348a6fa2055939057a95",
+        "db65b9b19f3a0201dcc03fbf6a31b7ce3556fdaff766348a6fa2055939057a95"
+      ]
+    },
+    {
+      "source": "benchmarks/sort.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        71863,
+        71765
+      ],
+      "sha256": [
+        "b4918bbcd27f667e7754444eb85d968a0588d311a7249ddaf244d889c8c3a858",
+        "2b378ae029ed3786bb1547e1a39e503b563665b1665e54335f5fd242456ccd4b"
+      ]
+    },
+    {
+      "source": "benchmarks/sort.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        70656,
+        70656
+      ],
+      "sha256": [
+        "3892c42a334fde30f1ba66ca5cfc7795d657e675c8558a2047c1e844026de6a5",
+        "2db46164cdb7af20ef430f63de6bdcc0ef224022d250c5471a90d93c102c331f"
+      ]
+    },
+    {
+      "source": "benchmarks/sum.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69885,
+        69885
+      ],
+      "sha256": [
+        "1773f5644bbe53d32ca350d403b3e6937abf2e9c99c8393905c1eebc020bf503",
+        "1773f5644bbe53d32ca350d403b3e6937abf2e9c99c8393905c1eebc020bf503"
+      ]
+    },
+    {
+      "source": "benchmarks/sum.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "6c712f9bcc743ad1352f48dbbe45b98a7de59e58608b92cbdac6947edb4dd515",
+        "6c712f9bcc743ad1352f48dbbe45b98a7de59e58608b92cbdac6947edb4dd515"
+      ]
+    },
+    {
+      "source": "benchmarks/sum.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        69865,
+        69859
+      ],
+      "sha256": [
+        "4ddd8381bc7a78ed9fa8e9d22dfd0eadd6639ea024961b3a4b6640f240133329",
+        "8cfa1f4418aaecc0ab768d619e0c20fd62e69675a872d84126649677a8f1a715"
+      ]
+    },
+    {
+      "source": "benchmarks/sum.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "0a6d831e6cf6d24346788f36c68c920050fed5e036c71c350dd19df0c14532dc",
+        "f4d62fe3c618b8d42fee11ab423a5c981ddadd9e4beb6989ee7166baf77abace"
+      ]
+    },
+    {
+      "source": "examples/aggregates.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        72105,
+        72105
+      ],
+      "sha256": [
+        "e9f85548da8ce145abcdb7f62fe7c2c2fa8d9822144da2d016565f418670d096",
+        "e9f85548da8ce145abcdb7f62fe7c2c2fa8d9822144da2d016565f418670d096"
+      ]
+    },
+    {
+      "source": "examples/aggregates.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70656,
+        70656
+      ],
+      "sha256": [
+        "7471e05d84ee531457dd79bc38b812461030dc6610aadee87566be037cc43957",
+        "7471e05d84ee531457dd79bc38b812461030dc6610aadee87566be037cc43957"
+      ]
+    },
+    {
+      "source": "examples/aggregates.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        71920,
+        71812
+      ],
+      "sha256": [
+        "6485012cd078c2db9c8743efe5412fe9320bed79d9ca30129325b2b555bad744",
+        "e3da459796d0e71da48de352fd42e10a1e9a475653370d71b8709d530ebeaabb"
+      ]
+    },
+    {
+      "source": "examples/aggregates.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        70656,
+        70656
+      ],
+      "sha256": [
+        "a778f076b33f49249b5bc0f169d9da83dbe42b5821fde3317de1fd1fcf73eb59",
+        "5457aa48e975a476e37d8d4f8aa2cc1e52d47abb06976101ad98a87670814a99"
+      ]
+    },
+    {
+      "source": "examples/array-fastpath.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        76174,
+        76174
+      ],
+      "sha256": [
+        "7c03e3f0191f63bec9ae35f7b77a3ccdb24ad13040df0e287f89a0293ee3e947",
+        "7c03e3f0191f63bec9ae35f7b77a3ccdb24ad13040df0e287f89a0293ee3e947"
+      ]
+    },
+    {
+      "source": "examples/array-fastpath.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        74752,
+        74752
+      ],
+      "sha256": [
+        "e0bea21b0450e8ec9bcf241ed1691eebecf6c1dd6dc62411909a63b4684d6104",
+        "e0bea21b0450e8ec9bcf241ed1691eebecf6c1dd6dc62411909a63b4684d6104"
+      ]
+    },
+    {
+      "source": "examples/array-fastpath.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        75664,
+        75568
+      ],
+      "sha256": [
+        "c8e38da04ba521912a458e8e71d91c9f726fe9b6f3beb4c1b8893a90d0cfd4ef",
+        "a87c513a80cc190cd2140744ec8fbb850cd2300ebd355cdc42ac4855f265f195"
+      ]
+    },
+    {
+      "source": "examples/array-fastpath.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        74240,
+        74240
+      ],
+      "sha256": [
+        "640e5b087f8348da4339523e5352cd685ff4a788086cbb72613430650ab3e440",
+        "df0831aef5efe9a04efa2a5d95d0f23a109fb8a47c6459f6a69c66112b8fd461"
+      ]
+    },
+    {
+      "source": "examples/arrays.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        71671,
+        71671
+      ],
+      "sha256": [
+        "81d52cb50720fc06c233d5c59f710c7856d2503ad3a02a6cc2207d03382c1bdb",
+        "81d52cb50720fc06c233d5c59f710c7856d2503ad3a02a6cc2207d03382c1bdb"
+      ]
+    },
+    {
+      "source": "examples/arrays.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "1ee5cad79eaea2a641c24c75a6eed6f70d058ecb877879211c0e1067a8c2add8",
+        "1ee5cad79eaea2a641c24c75a6eed6f70d058ecb877879211c0e1067a8c2add8"
+      ]
+    },
+    {
+      "source": "examples/arrays.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        71543,
+        71507
+      ],
+      "sha256": [
+        "e3738a56673dcb8cd2038fc5584053b670e328c0b9445854b29420beb9b537d0",
+        "691bfafb2a005fb37e9c2defaeb18965b01bc5c76c00c2d1d00bf72dd188507d"
+      ]
+    },
+    {
+      "source": "examples/arrays.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "33a330cee0b284957534e5ba545c10340bc8f424abfe7b31a3f708cf41ec1049",
+        "0eb51ea0dd37e3bc1867407250fd2f9d5bd01f3e3b6d40b070ae3d0024e83153"
+      ]
+    },
+    {
+      "source": "examples/classes.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        73983,
+        73983
+      ],
+      "sha256": [
+        "b8be8e8984461e8f054b67ebd7d5c0a963ffc65d4c96eaa080f7e3bc4b25e4bc",
+        "b8be8e8984461e8f054b67ebd7d5c0a963ffc65d4c96eaa080f7e3bc4b25e4bc"
+      ]
+    },
+    {
+      "source": "examples/classes.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        72704,
+        72704
+      ],
+      "sha256": [
+        "3a637655ea024de1051dc2b06dc51ae01c072d7da8f3804630a4d067b84d1b96",
+        "3a637655ea024de1051dc2b06dc51ae01c072d7da8f3804630a4d067b84d1b96"
+      ]
+    },
+    {
+      "source": "examples/classes.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        73854,
+        73750
+      ],
+      "sha256": [
+        "d4ff6557b3016ad4b7955e840fa0e62f4255ba1a795d69344a78b86ca061089f",
+        "43efba4ea899a85fb0db9da26b9327bf379841db14fcb748d2522dfe02a5f57c"
+      ]
+    },
+    {
+      "source": "examples/classes.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        72704,
+        72704
+      ],
+      "sha256": [
+        "082d73811648a921f29f130e557ff56ad9f345b5e110d0b25253b364e2da4509",
+        "6ebda7dcb200db10d29bb1983d7f0db5258787186392d60d037746c9802f4c67"
+      ]
+    },
+    {
+      "source": "examples/console.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69936,
+        69936
+      ],
+      "sha256": [
+        "793a71ea08045a89d1a8ca4ca86bb283ca6dddebc00e688658cdf249dfe0c8b1",
+        "793a71ea08045a89d1a8ca4ca86bb283ca6dddebc00e688658cdf249dfe0c8b1"
+      ]
+    },
+    {
+      "source": "examples/console.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "0cdeb88bccaac8a0e51fea269d246798e3e7d46e9148778386265357d826f944",
+        "0cdeb88bccaac8a0e51fea269d246798e3e7d46e9148778386265357d826f944"
+      ]
+    },
+    {
+      "source": "examples/console.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69909,
+        69909
+      ],
+      "sha256": [
+        "1c7d455b485274115d66b13524203163bbcb9c4661a36428af2cb7b9610520a3",
+        "1c7d455b485274115d66b13524203163bbcb9c4661a36428af2cb7b9610520a3"
+      ]
+    },
+    {
+      "source": "examples/console.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "dcd1cd5534120b030846da6a5a79d50de5cdf49b9a84f77c5a42b9e07780e071",
+        "dcd1cd5534120b030846da6a5a79d50de5cdf49b9a84f77c5a42b9e07780e071"
+      ]
+    },
+    {
+      "source": "examples/constant-folding.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70124,
+        70124
+      ],
+      "sha256": [
+        "23b117de6f82a74d4cdd085033a72b8990de9997f43f114fd0545b1afbe14857",
+        "23b117de6f82a74d4cdd085033a72b8990de9997f43f114fd0545b1afbe14857"
+      ]
+    },
+    {
+      "source": "examples/constant-folding.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "34e94aafe0c2bc802492c63bf2007c8ea26a517929e616d3d1fa8c64adb4aa64",
+        "34e94aafe0c2bc802492c63bf2007c8ea26a517929e616d3d1fa8c64adb4aa64"
+      ]
+    },
+    {
+      "source": "examples/constant-folding.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69762,
+        69762
+      ],
+      "sha256": [
+        "e85637812ed8bfe32112b7e17e6623b599d136b7e0b030a352ea2a86f9f97926",
+        "e85637812ed8bfe32112b7e17e6623b599d136b7e0b030a352ea2a86f9f97926"
+      ]
+    },
+    {
+      "source": "examples/constant-folding.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "8443cb0d5bb7e3475f517c87318149d175095225e715d69caf76f3e64fa8f8b9",
+        "8443cb0d5bb7e3475f517c87318149d175095225e715d69caf76f3e64fa8f8b9"
+      ]
+    },
+    {
+      "source": "examples/control.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70129,
+        70129
+      ],
+      "sha256": [
+        "035c3f107ffebb0cbdbaf5ce5f8112b43148387662af30b21eae275ef493dea0",
+        "035c3f107ffebb0cbdbaf5ce5f8112b43148387662af30b21eae275ef493dea0"
+      ]
+    },
+    {
+      "source": "examples/control.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "d629ab7c7bbd7842ac68f271a72fa09d2ae767b5f4a7c69042c1cb42c23cd929",
+        "d629ab7c7bbd7842ac68f271a72fa09d2ae767b5f4a7c69042c1cb42c23cd929"
+      ]
+    },
+    {
+      "source": "examples/control.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        70056,
+        70058
+      ],
+      "sha256": [
+        "ff8cfb22699d57de5d04d9cbdfa7adbb5fdbb2593004846f1bdcba26b0162456",
+        "8789fb48eceee80f635870fc4dfbefa44531fbcfd5847da189299af6538319ec"
+      ]
+    },
+    {
+      "source": "examples/control.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "97438075e04c7c5a8bdd85fc1aa530d0f35a5c8514dd53c0a4401c1849cf0fc5",
+        "333705495f13dd9e2611691067c4210ff620ed912e2e5607cb6940490b07ac32"
+      ]
+    },
+    {
+      "source": "examples/declarations.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70461,
+        70461
+      ],
+      "sha256": [
+        "00a86cb82bd982bd7ee145c99ddfb146d2c126ca5c473903452c2328cfaa49c6",
+        "00a86cb82bd982bd7ee145c99ddfb146d2c126ca5c473903452c2328cfaa49c6"
+      ]
+    },
+    {
+      "source": "examples/declarations.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        69120,
+        69120
+      ],
+      "sha256": [
+        "d8ac550a70c7359df5f01b6eeba51e990604f6ae84f6911aed4fe82afe258e2c",
+        "d8ac550a70c7359df5f01b6eeba51e990604f6ae84f6911aed4fe82afe258e2c"
+      ]
+    },
+    {
+      "source": "examples/declarations.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70376,
+        70376
+      ],
+      "sha256": [
+        "e90e24c719ea1f6dd5d67f5830f4dfde8be911a302b40c7610ff9f5843b373da",
+        "e90e24c719ea1f6dd5d67f5830f4dfde8be911a302b40c7610ff9f5843b373da"
+      ]
+    },
+    {
+      "source": "examples/declarations.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        69120,
+        69120
+      ],
+      "sha256": [
+        "3caab254302df83fcf620337e0722175b6e11753862145d0340366067b1e761f",
+        "3caab254302df83fcf620337e0722175b6e11753862145d0340366067b1e761f"
+      ]
+    },
+    {
+      "source": "examples/demo.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        71182,
+        71182
+      ],
+      "sha256": [
+        "85bf55a32319a32d309e6e45f23dc02d7cea3ce8d72ba2984e364e4f6614ef52",
+        "85bf55a32319a32d309e6e45f23dc02d7cea3ce8d72ba2984e364e4f6614ef52"
+      ]
+    },
+    {
+      "source": "examples/demo.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "211f4860c11ef2d3a2d81d5991ce0ca8c4ad7aadca14d522a9d0dd92880284da",
+        "211f4860c11ef2d3a2d81d5991ce0ca8c4ad7aadca14d522a9d0dd92880284da"
+      ]
+    },
+    {
+      "source": "examples/demo.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        70962,
+        70946
+      ],
+      "sha256": [
+        "c6f6f0b3e509dd60fc948811044802a7516408efbf907c3918e5afa6387eae04",
+        "caf3ce422718feaa1b31728712aab8501f449d5bf32caf9990ac5b820e492ad0"
+      ]
+    },
+    {
+      "source": "examples/demo.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        69632,
+        69632
+      ],
+      "sha256": [
+        "c4ac7a47d8bc1c127bcf2a88d0b8c1a7bbcbdfb7cf0acd13dd09cfcbfd13d4e6",
+        "a0ef241ac5a70de5915e8e95aa4971b2c0c1ab1120b996769f6a4f2eaa836da0"
+      ]
+    },
+    {
+      "source": "examples/dynamic-arrays.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        72562,
+        72562
+      ],
+      "sha256": [
+        "564ec80f6931ee4ff2c5b40e2c9cbf8b8cedf77fdd6d76264cd4c947939c6c73",
+        "564ec80f6931ee4ff2c5b40e2c9cbf8b8cedf77fdd6d76264cd4c947939c6c73"
+      ]
+    },
+    {
+      "source": "examples/dynamic-arrays.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        71168,
+        71168
+      ],
+      "sha256": [
+        "a113c06f5d6a43801b69697191d3842bf7ad9a706915749686ad07d4bc840dc3",
+        "a113c06f5d6a43801b69697191d3842bf7ad9a706915749686ad07d4bc840dc3"
+      ]
+    },
+    {
+      "source": "examples/dynamic-arrays.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        72465,
+        72349
+      ],
+      "sha256": [
+        "5390749280a163235b7bbf3dc58a25d294594e32ce9844f72f50e06a7dcd04f6",
+        "2a2f76a69fc8c4f782a3b8609db12bbcb35cc199f9daf4b9a0207fbffec5a57c"
+      ]
+    },
+    {
+      "source": "examples/dynamic-arrays.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        71168,
+        71168
+      ],
+      "sha256": [
+        "dc2993528c41f7675a170cb0d86809dfd13fbf5ff6c3660be92e1f47528d0c2c",
+        "13a24f9d08dc62927adc5dc1c91d43cc93b5857ba44e011db63e71d962a3914e"
+      ]
+    },
+    {
+      "source": "examples/generics.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        73192,
+        73192
+      ],
+      "sha256": [
+        "921c40b5b089f576405ef735892ca2fea2677353fd3ead3e7694ff929ba4329d",
+        "921c40b5b089f576405ef735892ca2fea2677353fd3ead3e7694ff929ba4329d"
+      ]
+    },
+    {
+      "source": "examples/generics.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        71680,
+        71680
+      ],
+      "sha256": [
+        "a7d4a436fb090c18c7f29a168d22d241e6e8b59d6e143112b38fa3aa5c31408f",
+        "a7d4a436fb090c18c7f29a168d22d241e6e8b59d6e143112b38fa3aa5c31408f"
+      ]
+    },
+    {
+      "source": "examples/generics.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        73168,
+        73126
+      ],
+      "sha256": [
+        "a9407ebf6a9e03a326b48f7c33842cf134a508894a62b69ba7a7e58103a5d3ae",
+        "12e120655430a25eb5cabe2c00189c8629765d710e6a4c9346184744b4bcd3fc"
+      ]
+    },
+    {
+      "source": "examples/generics.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        71680,
+        71680
+      ],
+      "sha256": [
+        "15413f45da194b4f90abc7328c64743965cd62a20fcee7032baf00f6d746192e",
+        "dac238b70f1f095b6f0ba237f44d08ccdd823cd461aaaf55dcfb79fbadb45a6e"
+      ]
+    },
+    {
+      "source": "examples/global-bindings.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        72125,
+        72125
+      ],
+      "sha256": [
+        "89821a02c466ef4eb32ad6b2c0efd3d06f767dbedef074dc0cbb38b261f9a762",
+        "89821a02c466ef4eb32ad6b2c0efd3d06f767dbedef074dc0cbb38b261f9a762"
+      ]
+    },
+    {
+      "source": "examples/global-bindings.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70656,
+        70656
+      ],
+      "sha256": [
+        "641c49e005caa464e1786745dd7bc88f06acba190fc607f5c1c79bf7d7a428a7",
+        "641c49e005caa464e1786745dd7bc88f06acba190fc607f5c1c79bf7d7a428a7"
+      ]
+    },
+    {
+      "source": "examples/global-bindings.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        72025,
+        71981
+      ],
+      "sha256": [
+        "2bb4c1c9c1098f38bb5e188e17e50d5af37aee91020c959e77834145d50debb7",
+        "7978b92f22b5a6feb76f383af5b67e27d640c8f1f7feb19911e15fe55403031f"
+      ]
+    },
+    {
+      "source": "examples/global-bindings.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        70656,
+        70656
+      ],
+      "sha256": [
+        "2f1cd7540896db6c8c98b2bc0f74b876b89d357c89d6047f79462315280771c9",
+        "61284a0b30a16bc4e454de84f9b38d1bc6a6c7b609bbc5ccd398444454a026c7"
+      ]
+    },
+    {
+      "source": "examples/hello.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69729,
+        69729
+      ],
+      "sha256": [
+        "9b14a3799a7571170168b36ab54e6c527879b20e84189e3733b7a9769478a374",
+        "9b14a3799a7571170168b36ab54e6c527879b20e84189e3733b7a9769478a374"
+      ]
+    },
+    {
+      "source": "examples/hello.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "2bdf728b5b668be1e803111c2f341749e4b7cbf8fd3337e1bce1a26f137ba4c6",
+        "2bdf728b5b668be1e803111c2f341749e4b7cbf8fd3337e1bce1a26f137ba4c6"
+      ]
+    },
+    {
+      "source": "examples/hello.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69720,
+        69720
+      ],
+      "sha256": [
+        "796b54c841ac37413d67ee275b1cd62e397ce729bc96dfeae5c246244fd84afe",
+        "796b54c841ac37413d67ee275b1cd62e397ce729bc96dfeae5c246244fd84afe"
+      ]
+    },
+    {
+      "source": "examples/hello.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "0eeb6bd4927c885ba73b4968a5df75ba68c10d47527c179cb6cfc1eaf1059f7c",
+        "0eeb6bd4927c885ba73b4968a5df75ba68c10d47527c179cb6cfc1eaf1059f7c"
+      ]
+    },
+    {
+      "source": "examples/input-lines.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69978,
+        69978
+      ],
+      "sha256": [
+        "2602de2e429133034474f220f34fae0c6137c4c8166968baac809ab67de182e6",
+        "2602de2e429133034474f220f34fae0c6137c4c8166968baac809ab67de182e6"
+      ]
+    },
+    {
+      "source": "examples/input-lines.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "0448e71a22d2e9e9db96b03fcff958ea58d7a50610ee200122894357be83efbe",
+        "0448e71a22d2e9e9db96b03fcff958ea58d7a50610ee200122894357be83efbe"
+      ]
+    },
+    {
+      "source": "examples/input-lines.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69961,
+        69961
+      ],
+      "sha256": [
+        "e8a20b056da41cc58686e4815b9f7e3f87b1204180f710a867f519b22f6b5b06",
+        "e8a20b056da41cc58686e4815b9f7e3f87b1204180f710a867f519b22f6b5b06"
+      ]
+    },
+    {
+      "source": "examples/input-lines.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "447fa99ef810f743ad31cfe10b944268355006d9a37721abdb779138967c8590",
+        "447fa99ef810f743ad31cfe10b944268355006d9a37721abdb779138967c8590"
+      ]
+    },
+    {
+      "source": "examples/input.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70392,
+        70392
+      ],
+      "sha256": [
+        "3dbb01bbef0f6f4cc3a213ddd2590b96cb64e56d79e6b2c36e6de0bc56c6ddb0",
+        "3dbb01bbef0f6f4cc3a213ddd2590b96cb64e56d79e6b2c36e6de0bc56c6ddb0"
+      ]
+    },
+    {
+      "source": "examples/input.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        69120,
+        69120
+      ],
+      "sha256": [
+        "781d83d30aae1abb9908698d58619a8d5b8a70672cc68b8cd8b79a19ee5a8626",
+        "781d83d30aae1abb9908698d58619a8d5b8a70672cc68b8cd8b79a19ee5a8626"
+      ]
+    },
+    {
+      "source": "examples/input.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70387,
+        70387
+      ],
+      "sha256": [
+        "14667f01bec6d45f094b30f4ce89f7ae4e62e96672b8d8bf46c8ec07508a2d0d",
+        "14667f01bec6d45f094b30f4ce89f7ae4e62e96672b8d8bf46c8ec07508a2d0d"
+      ]
+    },
+    {
+      "source": "examples/input.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        69120,
+        69120
+      ],
+      "sha256": [
+        "4aafdeafbcee5eddd6f6e30e8ebb80f812af182205dbace5fbeff3f4e1274e09",
+        "4aafdeafbcee5eddd6f6e30e8ebb80f812af182205dbace5fbeff3f4e1274e09"
+      ]
+    },
+    {
+      "source": "examples/oop-access-static.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        71508,
+        71508
+      ],
+      "sha256": [
+        "788a65c1f24ecc4576c5b44e6f4cbb590ab16694f15c130e43853f9ecfcbb32a",
+        "788a65c1f24ecc4576c5b44e6f4cbb590ab16694f15c130e43853f9ecfcbb32a"
+      ]
+    },
+    {
+      "source": "examples/oop-access-static.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "e803c3005444ecac6edebbe9722f71ac830beaf87228ce6726258a4dbf6a14ee",
+        "e803c3005444ecac6edebbe9722f71ac830beaf87228ce6726258a4dbf6a14ee"
+      ]
+    },
+    {
+      "source": "examples/oop-access-static.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        71448,
+        71430
+      ],
+      "sha256": [
+        "d763d1aa836623a1831802bf47c0e500506084e60cde2b0735873646b34f768a",
+        "af200b3ffc1229d823467fff0c528ac62e078941d27f2f3f86f4066e8b43d8ef"
+      ]
+    },
+    {
+      "source": "examples/oop-access-static.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "dee7728a0895a7e06aed9e32d835768f09989d98caaf54ff71eabdcb62b6c5c4",
+        "49463287a9ce40073998c25f303317dfade85410a935a236571adeeca40e8c0e"
+      ]
+    },
+    {
+      "source": "examples/oop-inheritance.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        72951,
+        72951
+      ],
+      "sha256": [
+        "6131604ab02d35494f6fec6754b1285ce8fd76ba9a2730026be3a93e8043b0a3",
+        "6131604ab02d35494f6fec6754b1285ce8fd76ba9a2730026be3a93e8043b0a3"
+      ]
+    },
+    {
+      "source": "examples/oop-inheritance.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        71680,
+        71680
+      ],
+      "sha256": [
+        "725acae76997523cc4faeb5b87a4533ba9411db588442fc509966d11f8b0b5db",
+        "725acae76997523cc4faeb5b87a4533ba9411db588442fc509966d11f8b0b5db"
+      ]
+    },
+    {
+      "source": "examples/oop-inheritance.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        72896,
+        72846
+      ],
+      "sha256": [
+        "cb2e621322c266487c9a5718064fc4a2ebe858a0bdd9a339c9d2e1012ad59929",
+        "bd90c13ebc52dba9d8311a7b0f0c6916a939edb555be4a4d3cb49fffd6473e72"
+      ]
+    },
+    {
+      "source": "examples/oop-inheritance.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        71680,
+        71680
+      ],
+      "sha256": [
+        "1c7cd62fbe1f7588469cf96f74c370c296fa3dbd67ffe9a16a94c11d923537d9",
+        "26f7125588e8d9ae3596816ca34de3e0be043838235bdd610f121f069c270fc7"
+      ]
+    },
+    {
+      "source": "examples/oop-interfaces.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        72687,
+        72687
+      ],
+      "sha256": [
+        "cc7b47a90a863ad79404b9c247bfbaf6e304d85cf9f64fb34cd2bd478c0eb3dc",
+        "cc7b47a90a863ad79404b9c247bfbaf6e304d85cf9f64fb34cd2bd478c0eb3dc"
+      ]
+    },
+    {
+      "source": "examples/oop-interfaces.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        71168,
+        71168
+      ],
+      "sha256": [
+        "256e5e7c1272e9f5648068feaef791a8f65c13ba997fbd080884553f299aba9a",
+        "256e5e7c1272e9f5648068feaef791a8f65c13ba997fbd080884553f299aba9a"
+      ]
+    },
+    {
+      "source": "examples/oop-interfaces.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        72654,
+        72588
+      ],
+      "sha256": [
+        "0f248fb6fe59056ace38a158436918485d74091fbbaa33d0592a2b91d62c75d8",
+        "e01d62b0ac8afbfa9e5dc61ed74cf1d081568db8361e90bc6ecd70a04da76d76"
+      ]
+    },
+    {
+      "source": "examples/oop-interfaces.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        71168,
+        71168
+      ],
+      "sha256": [
+        "db91095d1856f3f32a2e1ddd20fa9620a106aa0e0357cc7e4ecff31b961def72",
+        "7f667ea97e2c7097a0ae6d0e42d01e50032c0903fff917a3f2ab02c01e50f501"
+      ]
+    },
+    {
+      "source": "examples/operators.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70577,
+        70577
+      ],
+      "sha256": [
+        "8f009453ee3911f76e241ce4967ff84f759f682c50f98a5817ae6406be58ed22",
+        "8f009453ee3911f76e241ce4967ff84f759f682c50f98a5817ae6406be58ed22"
+      ]
+    },
+    {
+      "source": "examples/operators.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        69120,
+        69120
+      ],
+      "sha256": [
+        "b438618b5e7096f795a833161dac7a962d7a014a9bd4c1397a50b89ff595bee5",
+        "b438618b5e7096f795a833161dac7a962d7a014a9bd4c1397a50b89ff595bee5"
+      ]
+    },
+    {
+      "source": "examples/operators.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        70432,
+        70384
+      ],
+      "sha256": [
+        "2aac574f4238871699ec2ae499d26b917d6b54f89c347333a34d20b353f33a03",
+        "9be488890f30fa118f391f287e766fdc43fc497a25a60117ea4d69a5eef4e17e"
+      ]
+    },
+    {
+      "source": "examples/operators.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        69120,
+        69120
+      ],
+      "sha256": [
+        "fc57663342d9e664fafdf01b694be3d3a68619a3cbf8600dff3e75ddc9f717b6",
+        "c15a2ff7377375ae81aaa97de3283db24542278d9064a56f0475f2280415b9e9"
+      ]
+    },
+    {
+      "source": "examples/ownership.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        71271,
+        71271
+      ],
+      "sha256": [
+        "8550cbf513f27b7dcbcb61fa4fe0d36a61c8494787a1f761165f0b0313ef2a26",
+        "8550cbf513f27b7dcbcb61fa4fe0d36a61c8494787a1f761165f0b0313ef2a26"
+      ]
+    },
+    {
+      "source": "examples/ownership.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "bddf4f6081b10ea12621f7bf7e1927283d5e3e7375db4c277a5e5b1d66c4516c",
+        "bddf4f6081b10ea12621f7bf7e1927283d5e3e7375db4c277a5e5b1d66c4516c"
+      ]
+    },
+    {
+      "source": "examples/ownership.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        71194,
+        71172
+      ],
+      "sha256": [
+        "ea3b46e8fff621fed28cede4e86f76bd3be9df3d4bb13ef1d8d710f5b2c4a316",
+        "75099bb7264286ba29edf4783205d7091d974d5810b86bf27685d823f042f892"
+      ]
+    },
+    {
+      "source": "examples/ownership.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "d38145430c5181232d166dbe12d7bdc285bc32eb34d39fe4136a461061ab8f98",
+        "83f2b9473e3a540f4857a65c7f0f6d3134fb4084416320ad49b4fc9c0518d985"
+      ]
+    },
+    {
+      "source": "examples/quality.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70694,
+        70694
+      ],
+      "sha256": [
+        "2d7987f2701f322a5382b2c320813732df9952998a039ec9f190521dd95ab543",
+        "2d7987f2701f322a5382b2c320813732df9952998a039ec9f190521dd95ab543"
+      ]
+    },
+    {
+      "source": "examples/quality.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        69632,
+        69632
+      ],
+      "sha256": [
+        "a4c174e4fad7edc0bd14f6174fc656286c5fc94bb5edb0d8c12499b266c0d936",
+        "a4c174e4fad7edc0bd14f6174fc656286c5fc94bb5edb0d8c12499b266c0d936"
+      ]
+    },
+    {
+      "source": "examples/quality.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        70593,
+        70581
+      ],
+      "sha256": [
+        "1bcd37a39605669c044bd223d171b162a38df9beb8722a02e33cf1774672d94f",
+        "e5ff243045974cdb4eaa745783c115bfffd7169f38a1421f414329d4973cf894"
+      ]
+    },
+    {
+      "source": "examples/quality.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        69120,
+        69120
+      ],
+      "sha256": [
+        "a5b742675608fa2ff837baa22892b1798a4dfe9cd2bd2b1d06ba5c5b484ac526",
+        "a4bbd4facd9801f205409afbf044725082055ae9ed777c6d077dd6f5b4d60ffe"
+      ]
+    },
+    {
+      "source": "examples/records.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        71078,
+        71078
+      ],
+      "sha256": [
+        "70ba74bdab05357c61dda5f0f5c5f3033c72089d94597946075f8adf52246a16",
+        "70ba74bdab05357c61dda5f0f5c5f3033c72089d94597946075f8adf52246a16"
+      ]
+    },
+    {
+      "source": "examples/records.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        69632,
+        69632
+      ],
+      "sha256": [
+        "713182bdfbab64f064de09a3cc3d2e10dafb14fd9af47baeeb686bb08925f130",
+        "713182bdfbab64f064de09a3cc3d2e10dafb14fd9af47baeeb686bb08925f130"
+      ]
+    },
+    {
+      "source": "examples/records.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        71017,
+        70961
+      ],
+      "sha256": [
+        "dcb0e089c91997a0f493896e1c9538c11fc89880dd9d967c7b138a060f47c002",
+        "cf960b30587f277b859d8d5cc4e67be8805113035b62ae6cc4b7565184943ea4"
+      ]
+    },
+    {
+      "source": "examples/records.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        69632,
+        69632
+      ],
+      "sha256": [
+        "f38e1df3bb660e67bdcefaf99586cd3c61c3e3bf09f6da10017f0413fcc4b44d",
+        "f54182b37713c7251da3633a88ff70cd2c875ba0de4025324b99db0e9fabe49e"
+      ]
+    },
+    {
+      "source": "examples/register-allocation.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        71409,
+        71409
+      ],
+      "sha256": [
+        "59d59803d231f00a5b258a340344abb6d0388c2ef711e48c5a43a3bb273e3879",
+        "59d59803d231f00a5b258a340344abb6d0388c2ef711e48c5a43a3bb273e3879"
+      ]
+    },
+    {
+      "source": "examples/register-allocation.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "8a01a80d754837285041ee6b4b4c9154a33cac16750c3d2de423a73e3f46c5dd",
+        "8a01a80d754837285041ee6b4b4c9154a33cac16750c3d2de423a73e3f46c5dd"
+      ]
+    },
+    {
+      "source": "examples/register-allocation.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        71135,
+        71048
+      ],
+      "sha256": [
+        "5d88bafae7543356a6ac4b770f2aad13dea5af7dd5f48c019ad037af15be4332",
+        "910775baeb90624806390872cafab8eea598ac09b09cdbc327ce254736cdaf13"
+      ]
+    },
+    {
+      "source": "examples/register-allocation.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        69632,
+        69632
+      ],
+      "sha256": [
+        "9c5998865318d6ebc050aabc4f186f8bbfff7f027045b7862ffc37908388d049",
+        "13c20d1b1b51c722364930a90397d11a9850d5ca97b708101e1889d0763016f6"
+      ]
+    },
+    {
+      "source": "examples/scaling.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        71516,
+        71516
+      ],
+      "sha256": [
+        "ef5b36de5303ca83aed3ad90c1232cd2ec7fe8c85ee2bc64605515d6366ab9d4",
+        "ef5b36de5303ca83aed3ad90c1232cd2ec7fe8c85ee2bc64605515d6366ab9d4"
+      ]
+    },
+    {
+      "source": "examples/scaling.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "e9168a9ff135f623365b0ef63a1654341d748f0928b3d4ca296bd8a1636c9a2d",
+        "e9168a9ff135f623365b0ef63a1654341d748f0928b3d4ca296bd8a1636c9a2d"
+      ]
+    },
+    {
+      "source": "examples/scaling.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        71358,
+        71309
+      ],
+      "sha256": [
+        "47942af8e710692489497616649b9462bf0f698034795f6265101c30202055b4",
+        "d6c87fa165936c764996ed1cc1a58a4dcac79c918226b9fd720bccd801bf002c"
+      ]
+    },
+    {
+      "source": "examples/scaling.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "5ef3b3fdab41d02845a1fd166258b67661f7ff6c7f21366ef6961d4b9433b67b",
+        "1243159d7beb072ff55e1398e63f68cd59b911b0785eac951398ef146046fb90"
+      ]
+    },
+    {
+      "source": "examples/typed-ir.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70017,
+        70017
+      ],
+      "sha256": [
+        "caf17695e67551c671c4822ed72caa5d2f2182c155620b2424c2379ee665f91f",
+        "caf17695e67551c671c4822ed72caa5d2f2182c155620b2424c2379ee665f91f"
+      ]
+    },
+    {
+      "source": "examples/typed-ir.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "a11740ca954765d9ff232e1cc8e5db74dff09f8869a0ae73a437ea91027cc2c2",
+        "a11740ca954765d9ff232e1cc8e5db74dff09f8869a0ae73a437ea91027cc2c2"
+      ]
+    },
+    {
+      "source": "examples/typed-ir.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69906,
+        69906
+      ],
+      "sha256": [
+        "6de05d1582ba200e3d23e285524a6e2d84e1741e425970f3c0b2286db8c38f27",
+        "6de05d1582ba200e3d23e285524a6e2d84e1741e425970f3c0b2286db8c38f27"
+      ]
+    },
+    {
+      "source": "examples/typed-ir.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "e2ce5f39ea5ef9b8e637aaafffd83c2bf7758e283fc070f1f789690b126dc306",
+        "e2ce5f39ea5ef9b8e637aaafffd83c2bf7758e283fc070f1f789690b126dc306"
+      ]
+    },
+    {
+      "source": "examples/types.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70033,
+        70033
+      ],
+      "sha256": [
+        "ff4d5e057f742c45ef67c794aabc919decfef4d48507f547c218bca0f045c691",
+        "ff4d5e057f742c45ef67c794aabc919decfef4d48507f547c218bca0f045c691"
+      ]
+    },
+    {
+      "source": "examples/types.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "87028556432523cbfcf859f820ff666afe09a98d7b8d9f2cbbec70c90de7b6f9",
+        "87028556432523cbfcf859f820ff666afe09a98d7b8d9f2cbbec70c90de7b6f9"
+      ]
+    },
+    {
+      "source": "examples/types.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        69973,
+        69973
+      ],
+      "sha256": [
+        "fd5e294fcf0b770d9605750dba158d5d4dfee0d3ff3d116c012fa9edc07473fe",
+        "fd5e294fcf0b770d9605750dba158d5d4dfee0d3ff3d116c012fa9edc07473fe"
+      ]
+    },
+    {
+      "source": "examples/types.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        68608,
+        68608
+      ],
+      "sha256": [
+        "18b53833b80b6de08cd1316802cde7a42fcf46c77e03e7d84afaa87e5e512bb2",
+        "18b53833b80b6de08cd1316802cde7a42fcf46c77e03e7d84afaa87e5e512bb2"
+      ]
+    },
+    {
+      "source": "examples/wide.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        70748,
+        70748
+      ],
+      "sha256": [
+        "c18775d71a963f2f9a625309a8092f3fe572d0a7e47d83e5212cbfed44df2d0e",
+        "c18775d71a963f2f9a625309a8092f3fe572d0a7e47d83e5212cbfed44df2d0e"
+      ]
+    },
+    {
+      "source": "examples/wide.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        69632,
+        69632
+      ],
+      "sha256": [
+        "3564a000d7ff7bf2c6225dbba9e52fbb51d543647736990eab0b9c66f6784a48",
+        "3564a000d7ff7bf2c6225dbba9e52fbb51d543647736990eab0b9c66f6784a48"
+      ]
+    },
+    {
+      "source": "examples/wide.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        70673,
+        70683
+      ],
+      "sha256": [
+        "58e3eb8e0da7ba68a69e0d6830b44d8df8a579a3a7247f34620579c759da9133",
+        "3b388cd7ac312693a2fca655237fae3bb29a0e8772339bc8caa17261c4d146b2"
+      ]
+    },
+    {
+      "source": "examples/wide.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        69632,
+        69632
+      ],
+      "sha256": [
+        "e897cb4a5b8132fdc016a549f61e5bd56bd38f3773dbf2856603cd951edc50ea",
+        "53c7bf11f85c60b90d431400763e043e74d416b9cc7e454a1944838396c57eaf"
+      ]
+    },
+    {
+      "source": "examples/modules/main.bjs",
+      "opt": "-O0",
+      "target": "linux-x86_64",
+      "identical": true,
+      "bytes": [
+        71638,
+        71638
+      ],
+      "sha256": [
+        "bfb1b0713c2dc1e4471d564e5ec1796e04ac8abf8c380904e8b8260cb3062f21",
+        "bfb1b0713c2dc1e4471d564e5ec1796e04ac8abf8c380904e8b8260cb3062f21"
+      ]
+    },
+    {
+      "source": "examples/modules/main.bjs",
+      "opt": "-O0",
+      "target": "windows-x86_64",
+      "identical": true,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "b071d1ae1d16fb53c8aede1b0c7b9fd67f95529b72c1170f3656582e9c6101e9",
+        "b071d1ae1d16fb53c8aede1b0c7b9fd67f95529b72c1170f3656582e9c6101e9"
+      ]
+    },
+    {
+      "source": "examples/modules/main.bjs",
+      "opt": "-O1",
+      "target": "linux-x86_64",
+      "identical": false,
+      "bytes": [
+        71628,
+        71603
+      ],
+      "sha256": [
+        "ab38829797d71f7d225f9bd983651e4d6ee320ffa04e1e976c4540d337619366",
+        "c6c488348f5d7145252c3be63d5609387e0ac93d35553882a20b5f67ff35dc11"
+      ]
+    },
+    {
+      "source": "examples/modules/main.bjs",
+      "opt": "-O1",
+      "target": "windows-x86_64",
+      "identical": false,
+      "bytes": [
+        70144,
+        70144
+      ],
+      "sha256": [
+        "116d18fbacfa0f79204e9a4dac621944dfb8ea6e4f77b13f22fb7318dd868bb1",
+        "6dcaa627e46bd47bc27c4726e9f13649dc162ab0466772c621f2051b514af353"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+// Forward calls, register argument, small inlined leaves, normal ABI fallback.
+class Counter {
+    private n:i64;
+    constructor(n:i64) { this.n=n; }
+    public virtual value():i64 { return this.n; }
+}
+class Extra extends Counter {
+    constructor(n:i64) { super(n); }
+    public override value():i64 { return super.value()+1; }
+}
+let hits:i64=0;
+function main():void {
+    print(inc(41));
+    print(square(9));
+    print(answer());
+    print(fib(12));
+    print(pair(inc(tick(3)),square(tick(4))));
+    print(hits);
+    print(widen(-128i8));
+    print(twiceFloat(1.25));
+    print(wide((1u128<<100u128)+7u128));
+    print(joinText("Bit"));
+    let c:Counter=new Extra(9);
+    print(c.value());
+    // Unused parameter is still evaluated exactly once.
+    print(ignore(tick(99)));
+    print(hits);
+}
+function inc(x:i64):i64 { return x+1; }
+function square(x:i64):i64 { return x*x; }
+function answer():i64 { return 7; }
+function fib(n:i64):i64 { if(n<2) { return n; } return fib(n-1)+fib(n-2); }
+function pair(a:i64,b:i64):i64 { return a*100+b; }
+function tick(x:i64):i64 { hits+=1; return x; }
+function widen(x:i8):i128 { return cast<i128>(x); }
+function twiceFloat(x:f64):f64 { return x+x; }
+function wide(x:u128):u128 { return x; }
+function joinText(x:string):string { return x+"JS"; }
+function ignore(x:i64):i64 { return 123; }

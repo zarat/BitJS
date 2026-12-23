@@ -1,0 +1,14 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+  ExitProcess
+  GetStdHandle
+  ReadFile
+  WriteFile
+  GetLastError
+  VirtualAlloc
+  VirtualFree
+  GetConsoleMode
+  MultiByteToWideChar
+  WriteConsoleW
+  ReadConsoleW
+  WideCharToMultiByte

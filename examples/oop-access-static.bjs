@@ -1,0 +1,43 @@
+// Access control and process-lifetime static members.
+class Account {
+    private balance: i64;
+    private static opened: i64;
+    public static history: string[] = ["start"];
+
+    private constructor(initial: i64) {
+        this.balance = initial;
+        Account.opened++;
+        Account.history.push("opened");
+    }
+
+    public static open(initial: i64): Account {
+        return new Account(initial);
+    }
+
+    public deposit(amount: i64): void {
+        this.balance += amount;
+    }
+
+    public getBalance(): i64 {
+        return this.balance;
+    }
+
+    public static count(): i64 {
+        return Account.opened;
+    }
+}
+
+function main(): i32 {
+    let a = Account.open(100);
+    let b = Account.open(50);
+    a.deposit(25);
+    print(a.getBalance());
+    print(b.getBalance());
+    print(Account.count());
+    print(Account.history.length);
+    let snapshot = Account.history;
+    Account.history[0] = "changed";
+    print(snapshot[0]);
+    print(Account.history[0]);
+    return 0;
+}

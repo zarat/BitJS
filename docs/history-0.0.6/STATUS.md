@@ -1,0 +1,29 @@
+# Statusmatrix – 0.0.6-native
+
+Ja = implementiert und auf Linux getestet; Teil = echte Teilmenge; Offen = nicht implementiert. Windows PE gebaut/strukturell geprüft ≠ Windows-Laufzeit getestet. Historische Stände 0.0.1, 0.0.2 0.0.3 und 0.0.4 und 0.0.5 bleiben in den history-Verzeichnissen.
+
+| Briefing | Status | Konkret vorhanden / offen |
+|---|---|---|
+| 1 Native Compiler | Teil | x86-64 Assembly-Compiler, keine VM/GC/libc; Standalone-CLI und direktes ELF/PE-Backend ohne externe Werkzeuge, GNU Binutils nur beim Compiler-Quellbootstrap; Self-Hosting/OOP offen |
+| 2 Plattformen | Teil | Linux ELF64 Host/Target nativ ausgeführt; Windows PE32+ Compiler/Target direkt gebaut, Win64-CLI-Mock bestanden, Standard-PE-Linker, Struktur samt Heap-/Unicode-I/O-Imports geprüft; API-Aufruf-Mocks für Ausgabe/Eingabe. Windows Runtime/Cross Windows→Linux offen. .o Linux Ganzprogramm, .obj/DLL/SO/.a/.lib offen. |
+| 3 Typen | Teil | i8/i16/i32/i64/i128, u8/u16/u32/u64/u128, char, alle Basis-Aliase, bool, f32/64, string, void; Inferenz, Casts, sizeof/alignof. 128-Bit↔Float-Casts, null, Aggregate, Pointer, Referenzen, Generics/Optionals offen. |
+| 4 Variablen | Teil | let/const, initialisierte lokale Werte, lexikalische Scopes, Typannotation/-inferenz; static/readonly/global/Destrukturierung offen. |
+| 5 Operatoren | Teil | + - * / %, Vergleiche, &&/||/!, Bitoperatoren/Shift, Zuweisung, string + string, Integer **, ++/--, zusammengesetzte Zuweisung, ?:; Float-Potenz, ??, ?., allgemeine Lvalues offen. |
+| 6 Kontrollstrukturen | Teil | if/else if/else, klassisches for, while, do/while, break, continue, return, Blöcke; switch, for-of, match offen. |
+| 7 Funktionen | Teil | normale Funktionen, direkte Rekursion, 8 Parameter, Typprüfung mit String-Ownership-Transfer; Überladung, Generics, optional/default/variadic, Lambdas, Closures, Pointer, FFI offen. |
+| 8 OOP | Offen | sämtliche Klassen-/Interface-/allgemeine RAII-Features geplant; String-Drops als erster Ownership-Kern. |
+| 9 Strings | Teil (stark erweitert) | UTF-8, Escapes, char-Zugriff, Content-Vergleich, dynamische RC, +, multiline Template/Interpolation, length/byteLength/size, charAt, substring/slice, includes/contains, startsWith/endsWith, indexOf/lastIndexOf, replace/replaceAll, trim/trimStart/trimEnd, Unicode default toLowerCase/toUpperCase, repeat/padStart/padEnd/toString. split (Arrays) und c_str (Pointer) offen. |
+| 10 Arrays/Collections | Offen | statisch/dynamisch, Slices, Bounds, Collections und Methoden in Roadmap. |
+| 11 Systemprogrammierung | Teil | Compiler und Runtime hardware-/OS-nah, sizeof/alignof; Sprach-Pointer/alloc/free/unsafe/inline asm/volatile/atomics/freestanding fehlen. |
+| 12 Struct/Union/Enum | Offen | Layout-/ABI-Regeln im Zielentwurf. |
+| 13 Module/Includes | Offen | eine Quelldatei pro Kompilation; Modul-/Includegraph geplant. |
+| 14 Fehlerbehandlung | Teil | Compilerdiagnosen, definierte Runtime-Traps für Division, String, Ownership, Cast, I/O, negative Integer-Potenz sowie Eingabeende/Unicode/Zahl-/Zeilengrenzen. Exceptions, Result/Option, Stacktrace offen. |
+| 15 Threads/Async | Offen | native Threads, Synchronisierung, TLS, Future/Task/async/await geplant; RC derzeit nicht atomar. |
+| 16 Standardbibliothek | Teil | eingebettete Runtime print/write/read/readChar/readInt/readFloat/eof, Strings, Unicode-Mappings, OS-I/O/Heap; keine std-Module oder öffentliche Dateihandles. |
+| 17 Native APIs/FFI | Teil | Runtime ruft Linux-Syscalls bzw. Windows API. BitJS-externe Funktionsdeklaration/Callbacks/ABI-Lowering nicht implementiert. |
+| 18 Compilerarchitektur | Teil | Lexer, einpassiger Parser, Symbole, Typprüfung, Ownership-Emission, interne ASM-IR, direkter zweipassiger x86-64-Encoder, ELF/PE-Image-Writer, eingebettete Runtime; typisierte AST/IR/Optimizer/Registerallokation/Debug/relocatabler Objektwriter offen. |
+| 19 CLI | Teil | Nativer Driver, input.bjs, -o, --target, --emit-ir, -O0, --version, --help; -S/-c nur Legacy. -O1/2/3, --debug, --freestanding, Include-/Library-Pfade fehlen. |
+| 20 Entwicklungswerkzeuge | Offen | Projektmanager, Buildsystem, Paketmanager, Formatter, Linter, LSP, Debugger, VS-Code später. |
+| 21 Qualität | Teil | 216 native Tests: 212 bestanden, 4 Skips; 8 Standalone-Tests und 1 Win64-Host-Mock bestanden; 216 Legacy-Tests: 215 bestanden, 1 Windows-Skip. 1.920 128-Bit-Oracle-Vergleiche, 1.522 f64-Bitvektoren und 303 i64-Eingabewerte; Standard-PE und Windows-API-Mocks. Unicode-Oracle und Speicherstress, Ownership-Invariante, Negativdiagnosen und ZIP/Source/Docs. Unabhängiger Heap-Trace von Sandbox blockiert; Windows-Laufzeit/volle ABI/CI-Matrix noch offen. |
+
+**Einordnung:** 0.0.6 ist ein reales Weiterentwicklungsrelease, nicht die vollständig erreichte v0.1 oder v1.0.

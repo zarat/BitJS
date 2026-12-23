@@ -1,0 +1,4 @@
+function main(): i32 {
+    print("Hallo aus BitJS!");
+    return 0;
+}

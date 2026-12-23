@@ -1,0 +1,73 @@
+Host: Linux-6.18.64-x86_64-with-glibc2.41 (linux-x86_64)
+test_assembly (__main__.BitJSTest.test_assembly) ... ok
+test_bad_escape (__main__.BitJSTest.test_bad_escape) ... ok
+test_bad_main (__main__.BitJSTest.test_bad_main) ... ok
+test_bit_ops (__main__.BitJSTest.test_bit_ops) ... ok
+test_break_outside_loop (__main__.BitJSTest.test_break_outside_loop) ... ok
+test_comments (__main__.BitJSTest.test_comments) ... ok
+test_comparisons (__main__.BitJSTest.test_comparisons) ... ok
+test_const_assignment (__main__.BitJSTest.test_const_assignment) ... ok
+test_deep_expression (__main__.BitJSTest.test_deep_expression) ... ok
+test_div_overflow_i64_runtime (__main__.BitJSTest.test_div_overflow_i64_runtime) ... ok
+test_div_overflow_runtime (__main__.BitJSTest.test_div_overflow_runtime) ... ok
+test_div_zero_runtime (__main__.BitJSTest.test_div_zero_runtime) ... ok
+test_do_while (__main__.BitJSTest.test_do_while) ... ok
+test_duplicate_local (__main__.BitJSTest.test_duplicate_local) ... ok
+test_eight_parameters (__main__.BitJSTest.test_eight_parameters) ... ok
+test_elf_image (__main__.BitJSTest.test_elf_image) ... ok
+test_elf_object (__main__.BitJSTest.test_elf_object) ... ok
+test_empty_string (__main__.BitJSTest.test_empty_string) ... ok
+test_error_preserves_output (__main__.BitJSTest.test_error_preserves_output) ... ok
+test_exit_status (__main__.BitJSTest.test_exit_status) ... ok
+test_float32_and_float64 (__main__.BitJSTest.test_float32_and_float64) ... ok
+test_float_ieee (__main__.BitJSTest.test_float_ieee) ... ok
+test_float_mixing (__main__.BitJSTest.test_float_mixing) ... ok
+test_float_negative (__main__.BitJSTest.test_float_negative) ... ok
+test_float_precision (__main__.BitJSTest.test_float_precision) ... ok
+test_for (__main__.BitJSTest.test_for) ... ok
+test_for_binding_scope (__main__.BitJSTest.test_for_binding_scope) ... ok
+test_for_empty_parts (__main__.BitJSTest.test_for_empty_parts) ... ok
+test_forward_call (__main__.BitJSTest.test_forward_call) ... ok
+test_i32_wrap (__main__.BitJSTest.test_i32_wrap) ... ok
+test_i64_wrap (__main__.BitJSTest.test_i64_wrap) ... ok
+test_if_else_if (__main__.BitJSTest.test_if_else_if) ... ok
+test_implicit_narrowing (__main__.BitJSTest.test_implicit_narrowing) ... ok
+test_inference_and_variables (__main__.BitJSTest.test_inference_and_variables) ... ok
+test_integer_literal_overflow (__main__.BitJSTest.test_integer_literal_overflow) ... ok
+test_integer_precedence (__main__.BitJSTest.test_integer_precedence) ... ok
+test_invalid_syntax (__main__.BitJSTest.test_invalid_syntax) ... ok
+test_invalid_utf8 (__main__.BitJSTest.test_invalid_utf8) ... ok
+test_linux_execution (__main__.BitJSTest.test_linux_execution) ... ok
+test_loop_break_continue (__main__.BitJSTest.test_loop_break_continue) ... ok
+test_missing_main (__main__.BitJSTest.test_missing_main) ... ok
+test_missing_return (__main__.BitJSTest.test_missing_return) ... ok
+test_native_minimal (__main__.BitJSTest.test_native_minimal) ... ok
+test_nested_loops (__main__.BitJSTest.test_nested_loops) ... ok
+test_non_bool_condition (__main__.BitJSTest.test_non_bool_condition) ... ok
+test_nul_source (__main__.BitJSTest.test_nul_source) ... ok
+test_oversize_source (__main__.BitJSTest.test_oversize_source) ... ok
+test_parameter_order_and_nested_calls (__main__.BitJSTest.test_parameter_order_and_nested_calls) ... ok
+test_pe_compiler_structure (__main__.BitJSTest.test_pe_compiler_structure) ... ok
+test_pe_image_structure (__main__.BitJSTest.test_pe_image_structure) ... ok
+test_recursion (__main__.BitJSTest.test_recursion) ... ok
+test_scope_and_shadowing (__main__.BitJSTest.test_scope_and_shadowing) ... ok
+test_short_circuit (__main__.BitJSTest.test_short_circuit) ... ok
+test_string_escape_and_nul (__main__.BitJSTest.test_string_escape_and_nul) ... ok
+test_string_return (__main__.BitJSTest.test_string_return) ... ok
+test_string_utf8 (__main__.BitJSTest.test_string_utf8) ... ok
+test_type_mismatch (__main__.BitJSTest.test_type_mismatch) ... ok
+test_unclosed_comment (__main__.BitJSTest.test_unclosed_comment) ... ok
+test_unclosed_string (__main__.BitJSTest.test_unclosed_string) ... ok
+test_undefined_local (__main__.BitJSTest.test_undefined_local) ... ok
+test_unsupported_string_concat (__main__.BitJSTest.test_unsupported_string_concat) ... ok
+test_unsupported_type (__main__.BitJSTest.test_unsupported_type) ... ok
+test_version (__main__.BitJSTest.test_version) ... ok
+test_void_main (__main__.BitJSTest.test_void_main) ... ok
+test_windows_execution (__main__.BitJSTest.test_windows_execution) ... skipped 'Windows execution requires Windows host'
+test_wrong_arg_count (__main__.BitJSTest.test_wrong_arg_count) ... ok
+test_wrong_arg_type (__main__.BitJSTest.test_wrong_arg_type) ... ok
+
+----------------------------------------------------------------------
+Ran 67 tests in 2.871s
+
+OK (skipped=1)

@@ -1,0 +1,7 @@
+test_windows_default_target_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_default_target_snapshot_pe_matches_linux_cross) ... ok
+test_windows_host_native_cli_abi (__main__.WindowsHostMock.test_windows_host_native_cli_abi) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.159s
+
+OK

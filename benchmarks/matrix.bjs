@@ -1,0 +1,34 @@
+function main(): void {
+    let n: i64 = readInt();
+    let a: f64[102400];
+    let b: f64[102400];
+    let c: f64[102400];
+    let t: i64 = 0;
+    while (t < n*n) {
+        a[t] = cast<f64>((t * 13 + 7) % 19) * 0.125;
+        b[t] = cast<f64>((t * 17 + 3) % 23) * 0.125;
+        t++;
+    }
+    let i: i64 = 0;
+    while (i < n) {
+        let j: i64 = 0;
+        while (j < n) {
+            let v: f64 = 0.0;
+            let k: i64 = 0;
+            while (k < n) {
+                v += a[i*n+k] * b[k*n+j];
+                k++;
+            }
+            c[i*n+j] = v;
+            j++;
+        }
+        i++;
+    }
+    let total: f64 = 0.0;
+    t = 0;
+    while (t < n*n) {
+        total += c[t];
+        t++;
+    }
+    print(cast<i64>(total * 64.0));
+}

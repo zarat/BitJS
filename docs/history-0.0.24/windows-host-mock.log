@@ -1,0 +1,47 @@
+test_publish_missing_directory_diagnostic (__main__.WindowsHostMock.test_publish_missing_directory_diagnostic) ... ok
+test_publish_persistent_access_denied (__main__.WindowsHostMock.test_publish_persistent_access_denied) ... ok
+test_publish_persistent_lock_preserves_destination (__main__.WindowsHostMock.test_publish_persistent_lock_preserves_destination) ... ok
+test_publish_transient_access_denied (__main__.WindowsHostMock.test_publish_transient_access_denied) ... ok
+test_publish_transient_lock_violation (__main__.WindowsHostMock.test_publish_transient_lock_violation) ... ok
+test_publish_transient_sharing_violation (__main__.WindowsHostMock.test_publish_transient_sharing_violation) ... ok
+test_publish_unrelated_error_not_retried (__main__.WindowsHostMock.test_publish_unrelated_error_not_retried) ... ok
+test_windows_aggregate_runtime_heap_abi (__main__.WindowsHostMock.test_windows_aggregate_runtime_heap_abi) ... ok
+test_windows_aggregates_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_aggregates_snapshot_pe_matches_linux_cross) ... ok
+test_windows_array_runtime_heap_abi (__main__.WindowsHostMock.test_windows_array_runtime_heap_abi) ... ok
+test_windows_class_runtime_heap_abi (__main__.WindowsHostMock.test_windows_class_runtime_heap_abi) ... ok
+test_windows_classes_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_classes_snapshot_pe_matches_linux_cross) ... ok
+test_windows_compiler_host_aggregates (__main__.WindowsHostMock.test_windows_compiler_host_aggregates) ... ok
+test_windows_compiler_host_arrays (__main__.WindowsHostMock.test_windows_compiler_host_arrays) ... ok
+test_windows_compiler_host_classes (__main__.WindowsHostMock.test_windows_compiler_host_classes) ... ok
+test_windows_compiler_host_dynamic_arrays (__main__.WindowsHostMock.test_windows_compiler_host_dynamic_arrays) ... ok
+test_windows_compiler_host_records (__main__.WindowsHostMock.test_windows_compiler_host_records) ... ok
+test_windows_default_target_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_default_target_snapshot_pe_matches_linux_cross) ... ok
+test_windows_dynamic_array_runtime_heap_abi (__main__.WindowsHostMock.test_windows_dynamic_array_runtime_heap_abi) ... ok
+test_windows_fastpath_mock_heap_and_pe (__main__.WindowsHostMock.test_windows_fastpath_mock_heap_and_pe) ... ok
+test_windows_generics_runtime_heap_balance (__main__.WindowsHostMock.test_windows_generics_runtime_heap_balance) ... ok
+test_windows_generics_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_generics_snapshot_byte_identical) ... ok
+test_windows_global_bindings_runtime_heap_balance (__main__.WindowsHostMock.test_windows_global_bindings_runtime_heap_balance) ... ok
+test_windows_global_bindings_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_global_bindings_snapshot_byte_identical) ... ok
+test_windows_host_growing_source_ir_image (__main__.WindowsHostMock.test_windows_host_growing_source_ir_image) ... ok
+test_windows_host_native_cli_abi (__main__.WindowsHostMock.test_windows_host_native_cli_abi) ... ok
+test_windows_inheritance_cycle_guard_heap_balance (__main__.WindowsHostMock.test_windows_inheritance_cycle_guard_heap_balance) ... ok
+test_windows_modules_runtime_heap_balance (__main__.WindowsHostMock.test_windows_modules_runtime_heap_balance) ... ok
+test_windows_modules_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_modules_snapshot_byte_identical) ... ok
+test_windows_oop_inheritance_runtime_heap_balance (__main__.WindowsHostMock.test_windows_oop_inheritance_runtime_heap_balance) ... ok
+test_windows_oop_inheritance_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_oop_inheritance_snapshot_byte_identical) ... ok
+test_windows_oop_interfaces_runtime_heap_balance (__main__.WindowsHostMock.test_windows_oop_interfaces_runtime_heap_balance) ... ok
+test_windows_oop_interfaces_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_oop_interfaces_snapshot_byte_identical) ... ok
+test_windows_oop_static_compiler_access_rejection (__main__.WindowsHostMock.test_windows_oop_static_compiler_access_rejection) ... ok
+test_windows_oop_static_runtime_heap_balance (__main__.WindowsHostMock.test_windows_oop_static_runtime_heap_balance) ... ok
+test_windows_oop_static_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_oop_static_snapshot_byte_identical) ... ok
+test_windows_quality_scientific_and_context_runtime_heap_balance (__main__.WindowsHostMock.test_windows_quality_scientific_and_context_runtime_heap_balance) ... ok
+test_windows_quality_source_host_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_quality_source_host_pe_matches_linux_cross) ... ok
+test_windows_record_runtime_heap_abi (__main__.WindowsHostMock.test_windows_record_runtime_heap_abi) ... ok
+test_windows_records_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_records_snapshot_pe_matches_linux_cross) ... ok
+test_windows_scaling_runtime_heap_abi (__main__.WindowsHostMock.test_windows_scaling_runtime_heap_abi) ... ok
+test_windows_typed_ir_dump_matches_linux_host (__main__.WindowsHostMock.test_windows_typed_ir_dump_matches_linux_host) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 3.117s
+
+OK

@@ -1,0 +1,10 @@
+function main(): void {
+    let n: i64 = readInt();
+    let i: i64 = 0;
+    let sum: i64 = 0;
+    while (i < n) {
+        sum += i;
+        i++;
+    }
+    print(sum);
+}

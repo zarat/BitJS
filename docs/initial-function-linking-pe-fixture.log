@@ -1,0 +1,30 @@
+test_error_path (__main__.LinkedPE.test_error_path) ... FAIL
+test_examples (__main__.LinkedPE.test_examples) ... ok
+test_redirected_input_output (__main__.LinkedPE.test_redirected_input_output) ... FAIL
+
+======================================================================
+FAIL: test_error_path (__main__.LinkedPE.test_error_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/43136f331061/bitjs-0.0.30/bitjs/tests/test_linked_pe.py", line 31, in test_error_path
+    self.run_pair(src,b'',b'0\n',70)
+  File "/workspace/scratch/43136f331061/bitjs-0.0.30/bitjs/tests/test_linked_pe.py", line 19, in run_pair
+    self.assertEqual(p.returncode,status,p.stderr);self.assertEqual(p.stdout,expected)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 74 != 70 : b'BitJS runtime error: input I/O failed\n'
+
+======================================================================
+FAIL: test_redirected_input_output (__main__.LinkedPE.test_redirected_input_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/43136f331061/bitjs-0.0.30/bitjs/tests/test_linked_pe.py", line 26, in test_redirected_input_output
+    self.run_pair(ROOT/'tests/smoke.bjs',(ROOT/'tests/smoke-expected.txt').read_bytes(),(ROOT/'tests/smoke-input.txt').read_bytes())
+  File "/workspace/scratch/43136f331061/bitjs-0.0.30/bitjs/tests/test_linked_pe.py", line 19, in run_pair
+    self.assertEqual(p.returncode,status,p.stderr);self.assertEqual(p.stdout,expected)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 74 != 0 : b'BitJS runtime error: input I/O failed\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.560s
+
+FAILED (failures=2)

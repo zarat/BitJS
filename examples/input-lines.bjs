@@ -1,0 +1,10 @@
+// Verarbeitet genau eine Zeile pro Schleifendurchlauf bis EOF.
+function main(): i32 {
+    let count = 0;
+    while (!eof()) {
+        let line = read();
+        count++;
+        print(`${count}: ${line}`);
+    }
+    return 0;
+}

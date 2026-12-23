@@ -1,0 +1,105 @@
+enum Small: i8 { Negative = -128i8, Positive = 127i8 }
+let global: i64[] = [10, 20];
+function replaceIndex(): i64 {
+    global = [70, 80];
+    return 0;
+}
+function replaceRhs(): i64 {
+    global = [31, 32];
+    return 99;
+}
+function main(): void {
+    // All primitive widths; shared array is detached on write.
+    let a: i8[] = [-128i8, 127i8];
+    let b = a;
+    b[0] = 42;
+    print(a[0]);
+    print(b[0]);
+    let c: i16[2] = [-32768i16, 1i16];
+    c[1] = -12;
+    print(c[0]);
+    print(c[1]);
+    let d: i32[] = [-2147483648i32, 1];
+    d[1] = 123456;
+    print(d[0]);
+    print(d[1]);
+    let e: i64[] = [0, -9223372036854775808i64];
+    e[0] = -1234567890123i64;
+    print(e[0]);
+    print(e[1]);
+    let f: i128[] = [-170141183460469231731687303715884105728i128, 1i128];
+    let fc = f;
+    fc[0] = 170141183460469231731687303715884105727i128;
+    print(f[0]);
+    print(fc[0]);
+    let u: u128[] = [340282366920938463463374607431768211455u128];
+    print(u[0]);
+    u[0] = 18446744073709551616u128;
+    print(u[0]);
+    let ub: u8[] = [255u8];
+    ub[0] = 254;
+    print(ub[0]);
+    let us: u16[] = [65535u16];
+    us[0] = 65534;
+    print(us[0]);
+    let ui: u32[] = [4294967295u32];
+    ui[0] = 4294967294u32;
+    print(ui[0]);
+    let ul: u64[] = [18446744073709551615u64];
+    ul[0] = 18446744073709551614u64;
+    print(ul[0]);
+    let bo: bool[] = [false];
+    bo[0] = true;
+    print(bo[0]);
+    let ch: char[] = ['x'];
+    ch[0] = 'Z';
+    print(ch[0]);
+    let fl: f32[] = [1.25];
+    fl[0] = -2.5;
+    print(fl[0]);
+    let db: f64[] = [1.25];
+    db[0] = -4.5;
+    print(db[0]);
+    let en: Small[] = [Small.Positive];
+    en[0] = Small.Negative;
+    print(cast<i8>(en[0]));
+
+    // Read snapshot must predate side-effectful index. Write uses current root.
+    print(global[replaceIndex()]);
+    print(global[0]);
+    global[replaceIndex()] = replaceRhs();
+    print(global[0]);
+    print(global[1]);
+    let g = global;
+    global[0] = 88;
+    print(g[0]);
+    print(global[0]);
+
+    // Same local array resized in index/RHS: never borrow here.
+    let x: i64[] = [10, 20, 2];
+    print(x[x.pop()]);
+    print(x.length);
+    let y: i64[] = [1, 2, 3];
+    y[0] = y.pop();
+    print(y[0]);
+    print(y.length);
+
+    // Nontrivial pure read/write, evaluate once in original order.
+    let i: i64 = 0;
+    let j: i64 = 0;
+    let q: i64[] = [10, 20, 30];
+    q[i++] = q[j++ + 1];
+    print(q[0]);
+    print(i);
+    print(j);
+    q[1] += 5;
+    q[2]++;
+    print(q[1]);
+    print(q[2]);
+    // Managed/nested paths are still generic.
+    let nested: i64[][] = [[1], [2]];
+    let copy = nested;
+    nested[0][0] = 33;
+    print(copy[0][0]);
+    print(nested[0][0]);
+}

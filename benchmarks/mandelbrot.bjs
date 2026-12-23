@@ -1,0 +1,28 @@
+function main(): void {
+    let n: i64 = readInt();
+    let y: i64 = 0;
+    let checksum: i64 = 0;
+    while (y < n) {
+        let cy: f64 = -1.25 + 2.5 * cast<f64>(y) / cast<f64>(n);
+        let x: i64 = 0;
+        while (x < n) {
+            let cx: f64 = -2.0 + 3.0 * cast<f64>(x) / cast<f64>(n);
+            let zx: f64 = 0.0;
+            let zy: f64 = 0.0;
+            let itr: i64 = 0;
+            while (itr < 256) {
+                let xx: f64 = zx*zx;
+                let yy: f64 = zy*zy;
+                if (xx + yy > 4.0) { break; }
+                let xy: f64 = zx*zy;
+                zx = xx - yy + cx;
+                zy = xy*2.0 + cy;
+                itr++;
+            }
+            checksum += itr;
+            x++;
+        }
+        y++;
+    }
+    print(checksum);
+}

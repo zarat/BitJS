@@ -1,0 +1,15 @@
+test_bool_char_and_raw_barriers (__main__.Folding.test_bool_char_and_raw_barriers) ... ok
+test_branch_dce_and_typecheck_unreachable (__main__.Folding.test_branch_dce_and_typecheck_unreachable) ... ok
+test_division_and_power_safe_folds (__main__.Folding.test_division_and_power_safe_folds) ... ok
+test_dump_keeps_typed_producers (__main__.Folding.test_dump_keeps_typed_producers) ... ok
+test_exact_review_example (__main__.Folding.test_exact_review_example) ... ok
+test_floats_and_large_wide_division_unchanged (__main__.Folding.test_floats_and_large_wide_division_unchanged) ... ok
+test_mixed_widths_and_signedness (__main__.Folding.test_mixed_widths_and_signedness) ... ok
+test_nested_oracle (__main__.Folding.test_nested_oracle) ... ok
+test_side_effect_barriers_and_shortcircuit (__main__.Folding.test_side_effect_barriers_and_shortcircuit) ... ok
+test_traps_stay_runtime_traps (__main__.Folding.test_traps_stay_runtime_traps) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.143s
+
+OK

@@ -1,0 +1,13 @@
+test_all_four_regs_and_each_return (__main__.Allocation.test_all_four_regs_and_each_return) ... ok
+test_cross_target_encodings (__main__.Allocation.test_cross_target_encodings) ... ok
+test_live_slots_not_reused (__main__.Allocation.test_live_slots_not_reused) ... ok
+test_promoted_wide_high_lane_not_lost (__main__.Allocation.test_promoted_wide_high_lane_not_lost) ... ok
+test_random_loops_wrap_and_mutation (__main__.Allocation.test_random_loops_wrap_and_mutation) ... ok
+test_reuse_managed_wide_and_loop_cleanup (__main__.Allocation.test_reuse_managed_wide_and_loop_cleanup) ... ok
+test_sibling_scopes_frame_peak (__main__.Allocation.test_sibling_scopes_frame_peak) ... ok
+test_traps_still_identical (__main__.Allocation.test_traps_still_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.108s
+
+OK

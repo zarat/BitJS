@@ -1,0 +1,8 @@
+test_guard_detects_fastpath_reuse (__main__.SmokeCmdLifecycle.test_guard_detects_fastpath_reuse) ... ok
+test_guard_detects_previous_bug (__main__.SmokeCmdLifecycle.test_guard_detects_previous_bug) ... ok
+test_native_script (__main__.SmokeCmdLifecycle.test_native_script) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

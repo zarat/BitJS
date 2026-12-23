@@ -1,0 +1,665 @@
+Ich möchte mit dir eine eigene, professionelle, nativ kompilierte Programmiersprache namens **BitJS** von Grund auf entwickeln.
+
+BitJS soll die angenehme, moderne Syntax von JavaScript und TypeScript mit der Performance, Speicherkontrolle und hardwarenahen Programmierung von C und C++ verbinden.
+
+Es soll keine Skriptsprache, kein Interpreter und keine Spielerei sein, sondern eine ernstzunehmende Programmiersprache.
+
+# 1. Grundanforderungen
+
+- Native x86-64-Maschinensprache.
+- Der initiale Compiler soll in Assembly geschrieben werden.
+- Langfristig soll der Compiler vollständig in BitJS selbst geschrieben sein (Self-Hosting).
+- Kein C oder C++ als Implementierungssprache des Compilers.
+- Keine JavaScript-Engine.
+- Keine virtuelle Maschine.
+- Keine verpflichtende Garbage Collection.
+- Keine obligatorische Abhängigkeit von libc.
+- Statische Typisierung mit Typinferenz.
+- Unterstützung für prozedurale, objektorientierte und systemnahe Programmierung.
+- Dateiendung `.bjs`.
+- Kein eigenes Betriebssystem entwickeln. Konzentriere dich vollständig auf die Sprache, den Compiler, die Runtime und die Standardbibliothek.
+
+# 2. Plattformen
+
+BitJS muss sowohl unter Windows als auch unter Linux nativ funktionieren.
+
+Der Compiler selbst muss auf beiden Plattformen ausführbar sein und Programme für beide Plattformen erzeugen können.
+
+Unterstützte Binärformate:
+
+- Linux: ELF64
+- Windows: PE32+ / EXE
+- Windows: DLL
+- Linux: Shared Objects (.so)
+- Statische Bibliotheken (.a/.lib)
+- Objektdateien (.o/.obj)
+
+Unterstütze insbesondere:
+
+- System V AMD64 ABI unter Linux.
+- Microsoft x64 ABI unter Windows.
+- Native Betriebssystem-APIs.
+- Systemaufrufe und native Bibliotheken.
+- Cross-Compilation zwischen Linux und Windows.
+- WSL, ohne dass WSL unter Windows zwingend erforderlich ist.
+- Debug- und Release-Builds.
+
+Der Compiler darf anfangs etablierte Assembler und Linker verwenden. Langfristig soll ein eigener Maschinencode-Generator möglich sein.
+
+# 3. Datentypen
+
+Implementiere ein vollständiges statisches Typsystem.
+
+## Ganzzahlen mit Vorzeichen
+
+- i8
+- i16
+- i32
+- i64
+- i128
+
+## Ganzzahlen ohne Vorzeichen
+
+- u8
+- u16
+- u32
+- u64
+- u128
+
+## Typ-Aliase
+
+- byte
+- short
+- int
+- uint
+- long
+- ulong
+- usize
+- isize
+
+Definiere die Größe und das Verhalten der Typ-Aliase eindeutig und plattformübergreifend.
+
+## Gleitkommazahlen
+
+- float / f32
+- double / f64
+
+Verwende echte IEEE-754-Gleitkommazahlen und native CPU-Instruktionen.
+
+## Weitere Datentypen
+
+- bool
+- char
+- string
+- void
+- null
+- enum
+- struct
+- union
+- class
+- interface
+- tuple
+- Optionale beziehungsweise nullable Typen
+- Typisierte Pointer
+- Funktionspointer
+- Referenzen
+- Statische Arrays
+- Dynamische Arrays
+- Slices
+- Generische Typen
+- Benutzerdefinierte Typ-Aliase
+
+Unterstütze explizite Typkonvertierung, sichere implizite Konvertierung, Typinferenz, `sizeof`, `alignof` und definierte Overflow-Regeln.
+
+# 4. Variablen und Konstanten
+
+Unterstütze:
+
+- let
+- const
+- static
+- readonly
+- globalen und lokalen Gültigkeitsbereich
+- lexikalische Scopes
+- Typinferenz
+- explizite Typdeklaration
+- Initialisierung
+- Destrukturierung
+
+Beispiele:
+
+```typescript
+let number: i32 = 42;
+let pi: double = 3.141592653589793;
+let name: string = "Manuel";
+let active: bool = true;
+
+let inferred = 123;
+const MAX_SIZE: u64 = 1024;
+```
+
+# 5. Operatoren
+
+Arithmetik:
+
+```text
++ - * / % **
+++ --
+```
+
+Zuweisungen:
+
+```text
+= += -= *= /= %= &= |= ^= <<= >>= >>>=
+```
+
+Vergleiche:
+
+```text
+== != < > <= >=
+```
+
+Logische Operatoren:
+
+```text
+&& || !
+```
+
+Bitoperationen:
+
+```text
+& | ^ ~ << >> >>>
+```
+
+Weitere Operatoren:
+
+```text
+?: ?? ?.
+```
+
+Implementiere korrekte Operatorpriorität, Assoziativität, Short-Circuit-Auswertung und klare Typregeln.
+
+# 6. Kontrollstrukturen
+
+Unterstütze:
+
+- if / else if / else
+- switch / case / default
+- for
+- for ... of
+- while
+- do ... while
+- break
+- continue
+- return
+- match beziehungsweise Pattern Matching
+- verschachtelte Blöcke
+
+# 7. Funktionen
+
+Unterstütze:
+
+- Normale Funktionen
+- Rekursion
+- Überladung
+- Generische Funktionen
+- Standardparameter
+- Optionale Parameter
+- Variable Argumentanzahl
+- Anonyme Funktionen
+- Lambda-Ausdrücke
+- Closures
+- Funktionspointer
+- Native Funktionen
+- Externe Funktionen (FFI)
+
+Beispiele:
+
+```typescript
+function add(a: i32, b: i32): i32 {
+    return a + b;
+}
+
+function identity<T>(value: T): T {
+    return value;
+}
+
+let operation = (a: i32, b: i32): i32 => a + b;
+```
+
+# 8. Vollständige objektorientierte Programmierung
+
+Implementiere OOP als festen Bestandteil der Sprache und nicht als nachträgliche Erweiterung.
+
+Unterstütze:
+
+- Klassen
+- Objekte
+- Konstruktoren
+- Destruktoren
+- public
+- private
+- protected
+- internal
+- static
+- readonly
+- abstract
+- final
+- virtual
+- override
+- extends
+- implements
+- Interfaces
+- Einfache Klassenvererbung
+- Mehrere implementierte Interfaces
+- Polymorphismus
+- Methodenüberladung
+- Generische Klassen
+- Getter und Setter
+- Eigenschaften
+- this
+- super
+- new
+- delete
+- Automatische Ressourcenfreigabe beziehungsweise RAII für entsprechend definierte Typen
+
+Beispiel:
+
+```typescript
+abstract class Person {
+    protected name: string;
+    public age: u32;
+
+    public constructor(name: string, age: u32) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public abstract greet(): string;
+
+    public get Name(): string {
+        return this.name;
+    }
+}
+
+class Man extends Person {
+    public constructor(name: string, age: u32) {
+        super(name, age);
+    }
+
+    public override greet(): string {
+        return "Hallo, ich bin " + this.name;
+    }
+}
+
+let person = new Man("Manuel", 30);
+print(person.greet());
+delete person;
+```
+
+# 9. Native Strings
+
+Strings müssen von Anfang an ein eigenständiger, vollwertiger Datentyp sein.
+
+Verwende UTF-8 als interne Kodierung und unterscheide eindeutig zwischen Bytes und Unicode-Zeichen.
+
+Unterstütze:
+
+- String-Literale
+- Escape-Sequenzen
+- Mehrzeilige Strings
+- String-Verkettung
+- String-Interpolation
+- Inhaltsvergleich
+- Zeichenzugriff
+- Unicode-Unterstützung
+- Automatische, deterministische Speicherverwaltung für normale Strings
+- Konvertierung zu und von nativen C-Strings
+
+Beispiele:
+
+```typescript
+let name: string = "Manuel";
+let message = `Hallo ${name}`;
+
+print(message);
+print(message.length);
+print(message[0]);
+```
+
+Implementiere mindestens:
+
+- length
+- byteLength
+- size()
+- charAt()
+- substring()
+- slice()
+- includes()
+- contains()
+- startsWith()
+- endsWith()
+- indexOf()
+- lastIndexOf()
+- replace()
+- replaceAll()
+- split()
+- trim()
+- trimStart()
+- trimEnd()
+- toLowerCase()
+- toUpperCase()
+- repeat()
+- padStart()
+- padEnd()
+- c_str()
+- toString()
+
+Normale String-Operationen dürfen den Benutzer nicht dazu zwingen, jedes temporäre String-Ergebnis manuell freizugeben. Verwende beispielsweise deterministische Referenzzählung oder ein durchdachtes Ownership-System.
+
+# 10. Arrays und Collections
+
+Unterstütze:
+
+- Typisierte Arrays
+- Arrays mit fester Größe
+- Dynamische Arrays
+- Mehrdimensionale Arrays
+- Slices
+- Bounds-Checking
+- Optionale ungeprüfte Zugriffe für systemnahe Programmierung
+- Listen
+- Maps
+- Sets
+- Queues
+- Stacks
+
+Beispiele:
+
+```typescript
+let values: i32[] = [10, 20, 30];
+
+let buffer: u8[1024];
+
+values.push(40);
+
+for (let value of values) {
+    print(value);
+}
+```
+
+Implementiere Methoden wie push, pop, insert, remove, clear, find, map, filter, reduce, sort, reverse und length.
+
+# 11. Systemnahe Programmierung
+
+Die Sprache muss direkten Zugriff auf Speicher und CPU ermöglichen.
+
+Unterstütze:
+
+- Typisierte Pointer
+- Pointer-Arithmetik
+- Adresse eines Wertes
+- Dereferenzierung
+- Pointer auf Pointer
+- Manuelle Speicherallokation
+- Manuelle Speicherfreigabe
+- Stack- und Heap-Speicher
+- Memory Alignment
+- Packed Structs
+- Unions
+- Bitfelder
+- Volatile
+- Atomare Operationen
+- Memory-Mapped I/O als mögliche Freestanding-Anwendung
+- Inline Assembly
+- Explizite Typumwandlung
+- Unsichere Codeblöcke
+- Kontrolle über Datenlayouts
+- Freestanding-Kompilierung ohne Betriebssystem-Runtime als separaten Compiler-Modus
+
+Beispiel:
+
+```typescript
+let value: u32 = 100;
+let ptr: *u32 = &value;
+
+*ptr = 200;
+
+let memory = cast<*u8>(alloc(1024));
+
+memory[0] = 0xff;
+
+free(memory);
+```
+
+Implementiere einen klar abgegrenzten sicheren Standardmodus und einen `unsafe`-Modus für rohe Speicheroperationen.
+
+# 12. Structs, Unions und Enums
+
+```typescript
+struct Vector3 {
+    public x: float;
+    public y: float;
+    public z: float;
+}
+
+union Data {
+    integer: u32;
+    floating: float;
+}
+
+enum Direction: u8 {
+    North,
+    South,
+    East,
+    West
+}
+```
+
+Unterstütze kontrollierbare Speicherlayouts und plattformübergreifende ABI-Regeln.
+
+# 13. Module und Includes
+
+Unterstütze sowohl klassische Includes als auch moderne Module:
+
+```typescript
+#include "hardware.bjs"
+
+import { File } from "std.io";
+import { Vector3 } from "./math.bjs";
+```
+
+Zusätzlich:
+
+- export
+- namespace
+- package
+- relative und absolute Imports
+- Modul-Aliase
+- Sichtbarkeitsregeln
+- Include Guards beziehungsweise Include-Once
+- Zyklenerkennung
+- Separate Compilation
+- Projektübergreifende Bibliotheken
+
+# 14. Fehlerbehandlung
+
+Unterstütze:
+
+- try
+- catch
+- finally
+- throw
+- Benutzerdefinierte Exceptions
+- Result<T, E>
+- Option<T>
+- Verständliche Laufzeitfehler
+- Stack Traces
+- Definierte Fehlerbehandlung ohne Exceptions für systemnahe Programme
+
+Beispiel:
+
+```typescript
+try {
+    let file = File.open("test.txt");
+} catch (error: Exception) {
+    print(error.message);
+}
+```
+
+# 15. Multithreading und asynchrone Programmierung
+
+Unterstütze:
+
+- Native Betriebssystem-Threads
+- Mutex
+- Semaphore
+- Atomics
+- Thread-Local Storage
+- Thread Pools
+- Tasks
+- Futures
+- async
+- await
+
+Implementiere eine klare Spezifikation für Nebenläufigkeit und Speicherzugriffe.
+
+# 16. Standardbibliothek
+
+Entwickle eine plattformübergreifende Standardbibliothek mit folgenden Modulen:
+
+- std.io
+- std.fs
+- std.math
+- std.string
+- std.collections
+- std.memory
+- std.process
+- std.thread
+- std.time
+- std.crypto
+- std.net
+- std.http
+- std.json
+- std.regex
+- std.random
+- std.console
+- std.system
+
+Die Standardbibliothek soll auf Windows und Linux dieselbe öffentliche API anbieten und intern die jeweiligen nativen Betriebssystemfunktionen verwenden.
+
+Für sicherheitskritische Kryptografie sollen geprüfte Algorithmen und verlässliche native Bibliotheken verwendet werden.
+
+# 17. Native APIs und FFI
+
+Ermögliche den Aufruf bestehender nativer Bibliotheken, insbesondere:
+
+- Windows API
+- Linux-Systemfunktionen
+- DLLs
+- Shared Libraries
+- Statische Bibliotheken
+- C-kompatible Funktionen
+- Callback-Funktionen
+- Native Calling Conventions
+
+Beispiel:
+
+```typescript
+extern function MessageBoxA(
+    hwnd: usize,
+    text: *u8,
+    caption: *u8,
+    flags: u32
+): i32;
+```
+
+Die Verwendung von C-kompatiblen Bibliotheken soll möglich sein, auch wenn der BitJS-Compiler selbst nicht in C implementiert wird.
+
+# 18. Compilerarchitektur
+
+Entwickle eine saubere, modulare Compilerarchitektur:
+
+1. Lexer
+2. Parser
+3. Abstract Syntax Tree
+4. Symboltabelle
+5. Semantische Analyse
+6. Typprüfung
+7. Intermediate Representation
+8. Optimierung
+9. Registerallokation
+10. x86-64-Codegenerierung
+11. Objektdateien
+12. Linking
+13. Debug-Informationen
+14. Plattformabhängiges Backend
+
+Der Compiler soll langfristig sowohl Assembly als auch direkt native Objektdateien erzeugen können.
+
+# 19. Compiler-Kommandozeile
+
+Die Bedienung soll beispielsweise so aussehen:
+
+```bash
+bitjs main.bjs -o main
+bitjs main.bjs -o main.exe --target windows-x86_64
+bitjs main.bjs -o main --target linux-x86_64
+bitjs main.bjs -S
+bitjs main.bjs -c
+bitjs main.bjs -O2
+bitjs main.bjs --debug
+bitjs main.bjs --freestanding
+```
+
+Unterstütze:
+
+- Optimierungsstufen O0 bis O3
+- Debug-Symbole
+- Separate Compilation
+- Include-Pfade
+- Bibliothekspfade
+- Target-Auswahl
+- Compiler-Version
+- Hilfe
+- Ausführliche Diagnosemeldungen
+
+# 20. Entwicklungswerkzeuge
+
+Erstelle langfristig:
+
+- BitJS-Projektmanager
+- Buildsystem
+- Paketmanager
+- Formatter
+- Linter
+- Debugger-Integration
+- Language Server (LSP)
+- VS-Code-Erweiterung mit Syntax-Highlighting und Autovervollständigung
+
+# 21. Qualität und Vorgehensweise
+
+Das ist ein langfristiges Compilerprojekt. Versuche nicht, sämtliche Features in einer einzigen unfertigen Version vorzutäuschen.
+
+Erstelle zuerst eine verbindliche Sprachspezifikation und Compilerarchitektur. Lege danach einen phasenweisen Implementierungsplan fest.
+
+Die erste nutzbare Version muss bereits grundlegende Datentypen einschließlich float, double, bool und vollwertiger Strings sowie Funktionen, Kontrollstrukturen und Bitoperationen enthalten.
+
+Wichtig:
+
+- Keine Platzhalterimplementierungen als fertige Features ausgeben.
+- Keine Funktionen während späterer Versionen entfernen.
+- Keine unangekündigten Regressionen.
+- Alle neuen Features durch automatisierte Tests absichern.
+- Windows- und Linux-Targets tatsächlich bauen und testen.
+- Nicht behaupten, eine Plattform getestet zu haben, wenn sie nicht verfügbar war.
+- Negative Tests für ungültige Syntax und Typfehler erstellen.
+- Verständliche Fehlermeldungen mit Dateiname, Zeile und Spalte ausgeben.
+- Speicherlecks und ABI-Probleme testen.
+- Dokumentation stets aktualisieren.
+- Vorhandene Funktionen bei jeder neuen Version erneut testen.
+- Für jede Version vollständigen Quellcode, Buildskripte, Beispiele, Sprachreferenz und Testreport bereitstellen.
+- Alle Projektdateien als herunterladbares ZIP bereitstellen.
+- Unvollständige oder geplante Funktionen eindeutig kennzeichnen.
+
+Beginne jetzt mit der technischen Spezifikation, der Projektstruktur und der ersten tatsächlich kompilierbaren Version von BitJS. Entwickle keinen eigenen Kernel und kein eigenes Betriebssystem.

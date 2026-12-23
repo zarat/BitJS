@@ -1,0 +1,220 @@
+# BitJS
+**0.0.13-dynamic-architecture · 20. Dezember 2026 · x86-64**
+
+BitJS ist eine nativ kompilierte, statisch typisierte, objektorientiert ausgerichtete Systemsprache im Aufbau. Der Bootstrap-Compiler, der Kommandozeilentreiber, das x86-64-Backend und die Runtime sind handgeschriebenes Assembly. Version 0.0.6 führte den eigenständigen Compiler ein; 0.0.7 korrigierte dessen Windows-PE-Layout; 0.0.8 ergänzte feste Arrays mit Wertsemantik, 0.0.9 dynamische Arrays mit push/pop und String-Split. 0.0.10 implementierte nominale Structs und Enums als Fundament der Objektorientierung; 0.0.11 ergänzt verschachtelte Aggregate, mehrdimensionale Arrays und gekettete Pfadmutationen. 0.0.12 implementiert echte Klassen mit Referenzsemantik, Konstruktoren, Instanzmethoden, this/new und Compound-/Postfix-Pfadanweisungen. Der eigenständige Compiler übernimmt die normale Übersetzung: Es liest .bjs, erzeugt Maschinencode, löst Sprünge und Referenzen auf und erzeugt direkt ELF64 oder PE32+. Kein Python, kein Assembler/Linker-Prozess, kein Shellskript, keine externe Runtime-Datei bei der Benutzung. Windows benutzt reguläre OS-APIs in KERNEL32; Linux direkte Syscalls.
+
+## Sofort benutzen – eigenständige Compiler-Dateien
+
+Das separate Binärarchiv enthält bitjs.exe (Windows x64) und bitjs (Linux x86-64) mit Beispielen. In ein neues Verzeichnis entpacken; keine alten Release-Dateien darüberkopieren.
+
+Windows CMD:
+```bat
+bitjs.exe --version
+bitjs.exe examples\hello.bjs -o hello.exe
+hello.exe
+bitjs.exe examples\input.bjs -o input.exe
+input.exe
+```
+
+Linux:
+```sh
+chmod +x bitjs
+./bitjs --version
+./bitjs examples/hello.bjs -o hello
+./hello
+./bitjs examples/input.bjs -o input
+./input < examples/INPUT-0.0.4.txt
+```
+
+Cross-Target:
+```sh
+./bitjs examples/wide.bjs --target windows-x86_64 -o wide.exe
+./bitjs examples/wide.bjs --target linux-x86_64 -o wide
+```
+
+Der Compiler braucht keine zusätzlichen Dateien außer der gewünschten .bjs-Quelle. Er legt keine Assembly- oder Objektdateien an. Das Zielverzeichnis muss existieren. Ein temporärer Geschwisterpfad wird nur zur Veröffentlichung der fertigen Datei benutzt. Ausgabe-Programm ist eigenständig, abgesehen vom normalen Betriebssystem.
+
+**PE-Hotfix:** 0.0.6 erzeugte ein Windows-Image mit einer nicht zulässigen RVA-Lücke vor .bjs. 0.0.7 platziert die Code-Sektion direkt hinter der Runtime, prüft die Adjazenz und validiert die Startup-Referenz. Anwenderscreenshot: Compiler aus Quellen gestartet, hello.exe vom Loader abgelehnt. Anwender bestätigt am 20.12.2026, dass 0.0.7 auf Linux und Windows funktioniert. Keine vollständige Windows-Testsuite vorliegend.
+
+**Windows-Grenze:** Die PE-Binärdateien wurden unter Linux gebaut und strukturell geprüft. Die Windows-Host-API-Aufrufe wurden zusätzlich in einem Linux-Mock geprüft, die echten Windows-Loader-/Konsolen-/Dateisperrpfade dieser neuen Version aber nicht ausgeführt. Die Grundfunktion von 0.0.7 ist vom Anwender auf beiden Plattformen bestätigt; auch 0.0.8 als funktionierend gemeldet. Eine frühere Apex-One-Erkennung von 0.0.2 wurde nicht unabhängig geklärt. Keine AV-Freigabe; lokale Sicherheitsrichtlinie beachten, ggf. mit IT aus Quellen prüfen. Weder Schutzabschaltung noch Ausnahmeregeln sind nötig oder empfohlen.
+
+## Compiler selbst aus Quellen bauen (einmaliger Bootstrap)
+
+Nur für den Bau des Compiler-Executables aus handgeschriebenem Assembly sind GNU Binutils und Shellwerkzeuge nötig. Der normale Programmcompiler braucht sie danach nicht.
+
+Linux x86-64 (GNU as/ld mit elf_x86_64 und i386pep, oder passende Cross-Binutils):
+```sh
+chmod +x tools/*.sh
+./tools/build-native.sh
+./bin/bitjs examples/hello.bjs -o hello
+./hello
+```
+Erzeugt bin/bitjs und bin/bitjs.exe. Beide enthalten die beiden Runtime-Templates.
+
+Windows x64, MSYS2 UCRT64 GNU Binutils (as, ld, dlltool), nativer CMD-Bootstrap:
+```bat
+set "PATH=C:\msys64\ucrt64\bin;%PATH%"
+tools\build-native.cmd
+bin\bitjs.exe examples\hello.bjs -o hello.exe
+hello.exe
+```
+Der Windows-Bootstrap benutzt die reproduzierbare, textuelle Runtime-Template-Momentaufnahme runtime/native_templates.inc. Der Windows-COFF-Bootstrap von 0.0.6 wurde durch den Anwender mit MinGW64 GNU Binutils 2.45.1 erfolgreich ausgeführt. 0.0.7 wurde vom Anwender auf beiden Plattformen als funktionierend bestätigt. 0.0.8-Funktion ebenfalls vom Anwender bestätigt. Neue Version 0.0.12 mit Klassen erneut auf echtem Windows prüfen. Änderungen an der Runtime müssen aus den Quellen mit tools/refresh-native-templates.sh auf Linux neu erzeugt werden. Der Linux-Bootstrap erzeugt die Templates stets frisch. Optionaler Maintainer-Generator der statischen Opcode-Tabelle in tests/; kein Python im normalen Bootstrap.
+
+## CLI und Umfang
+
+- source.bjs, -o OUTPUT, --target linux-x86_64|windows-x86_64, --target=..., -O0/-O 0, --version, --help/-h.
+- --emit-ir gibt die interne ASM-Zwischenrepräsentation aus, nicht eine eigenständig assemblierbare Runtime-Quelle. Standalone -S/-c (vollständiges GNU-Assembly bzw. ELF-Objekt) sind noch nicht implementiert.
+- Der vorherige GNU-Backend-Pfad ist explizit als bitjs-legacy / bitjs-legacy.cmd weiterhin vorhanden und nutzt tools/build.sh / tools/build.cmd. Dort bleiben -S/-c und die GNU-Toolchain (jetzt Version 0.0.13-dynamic-architecture-legacy) erhalten, damit Regressionen vergleichbar bleiben. Er ist **nicht** der normale 0.0.13-Compiler.
+- Noch kein Self-Hosting: GNU as/ld sind für die Erstellung des Compilers selbst aus seinen Assembly-Quellen erforderlich; nicht für die Erstellung eines BitJS-Programms. Kein allgemeiner Assembler/Linker, keine Modulobjekte, keine Debug-Informationen. Der Encoder unterstützt genau die vom BitJS-Frontend emittierten Instruktionen.
+- Sprachstand 0.0.4/0.0.5 vollständig erhalten, mit Typen bis i128/u128, Unicode-Strings/Ownership, Kontrollstrukturen und read(), readChar(), readInt(), readFloat(), eof(), write()/print(). Die Float-Literal-Konvertierung verwendet exakte rationale Arithmetik mit direkter f32-/f64-Rundung. Literale mit mehr als 768 signifikanten Ziffern, Exponent außerhalb ±1.000.000 oder Überlauf werden abgewiesen. Neu: T[N] (1–4096), Arrayliterale, Indexlesen/-zuweisung, length, sizeof/alignof, Parameter/Rückgaben mit COW-Wertsemantik. Neu 0.0.9: T[] (0–4096), typisierte leere Literale, push/pop, T[N] → T[], string.split(separator). Seit 0.0.10: Structs, Wertkopien, Feldzugriff, nominale Enums. Neu 0.0.11: verschachtelte Structs, Struct-/Enum-Arrays, Arrays als Felder, mehrdimensionale Arrays, gekettete Feld-/Indexmutation und nested push/pop. Neu 0.0.12: class/new/this, Konstruktoren, Instanzmethoden mit Forward-/Mutual-Calls, Referenzidentität, automatische Objekt-Ownership und Compound-/Postfix-Pfadanweisungen. Sichtbarkeit, statische Methoden und Vererbung sind nächste Priorität; weitere Aggregate, Pointer, Module, FFI und Self-Hosting bleiben offen.
+
+```typescript
+function main(): i32 {
+    write("Wie heisst du? ");
+    let name: string = read();
+    print(`Hallo ${name}!`);
+    return 0;
+}
+```
+
+## Feste Arrays
+
+```typescript
+function main(): i32 {
+    let a: i32[3] = [10, 20, 30];
+    let b = a;
+    b[1] = 99;
+    print(a[1]); // 20
+    print(b[1]); // 99
+    print(a.length); // 3
+    return 0;
+}
+```
+
+`bin\bitjs.exe examples\arrays.bjs -o arrays.exe` (Windows) bzw.
+`./bin/bitjs examples/arrays.bjs -o arrays` (Linux).
+Alle primitiven Elementtypen außer void, exakte Elementtyp-/Längenprüfung,
+automatische Freigabe und Bereichsprüfung (Status 80). Kopien sind unabhängig
+veränderbar; intern Copy-on-Write. Details: docs/ARRAYS.md.
+
+## Dynamische Arrays und split
+
+```typescript
+function main(): i32 {
+    let values: i32[] = [];
+    values.push(10);
+    values.push(20);
+    print(values.pop()); // 20
+    print(values.length); // 1
+    let fields = "Anna;Béla;🌍".split(";");
+    print(fields[1]); // Béla
+    return 0;
+}
+```
+
+Windows: bin\bitjs.exe examples\dynamic-arrays.bjs -o dynamic-arrays.exe
+Linux: ./bin/bitjs examples/dynamic-arrays.bjs -o dynamic-arrays
+Beide: tests/smoke-native.cmd bzw. tests/smoke-native.sh.
+
+Dynamische T[] wachsen nach Bedarf bis zur Speicher- oder Adressraumgrenze. push liefert die neue Länge,
+pop das entfernte Element (bei leerem Array Status 80); Kopien erhalten
+Wertsemantik. split liefert string[], erhält leere Felder und trennt bei
+leerem Separator Unicode-Skalare. Details: docs/DYNAMIC-ARRAYS.md.
+
+## Structs und Enums
+
+```typescript
+enum Role: u8 { Guest = 0, Member = 1 }
+struct Person { age: i32; name: string; role: Role; }
+
+function main(): i32 {
+    let a = Person { age: 23, name: "Anna", role: Role.Member };
+    let b = a;
+    b.name = "Béla";
+    print(a.name); // Anna
+    print(b.name); // Béla
+    print(cast<u8>(b.role)); // 1
+    return 0;
+}
+```
+
+Windows: bin\bitjs.exe examples\records.bjs -o records.exe; anschließend records.exe.
+Linux: ./bin/bitjs examples/records.bjs -o records; anschließend ./records.
+Vollständiger Vertrag: docs/RECORDS-ENUMS.md. Structs sind unabhängige Wertkopien,
+keine referenzartigen Klasseninstanzen. Dynamisch wachsende Typ-/Membertabellen; Felder auch Structs und Arrays seit 0.0.11. Seit 0.0.12 sind Klassen mit Referenzsemantik verfügbar (docs/CLASSES.md).
+
+## Verschachtelte Aggregate
+
+```typescript
+struct Position { x: f64; y: f64; }
+struct Player { position: Position; scores: i32[]; }
+
+function main(): i32 {
+    let a: Player[] = [];
+    a.push(Player { position: Position { x: 10.0, y: 20.0 }, scores: [] });
+    let b = a;
+    b[0].position.x = 50.0;
+    b[0].scores.push(42);
+    print(a[0].position.x); // 10.000000
+    print(b[0].position.x); // 50.000000
+    return 0;
+}
+```
+
+Auch i32[][] und gemischte fixe/dynamische Dimensionen. Rekursive
+verlustfreie Arraykonvertierung, verschachteltes push/pop, tiefe COW-Wertkopien.
+Aggregattiefe weiterhin 64; dynamisches Arraytyp-Interning und geprüfte 64-Bit-Layoutgrößen.
+Logical sizeof/alignof separat von privaten Handle-Zellen. Keine zyklischen
+Typdefinitionen. Details: docs/AGGREGATES.md.
+Windows: bin\bitjs.exe examples\aggregates.bjs -o aggregates.exe
+Linux: ./bin/bitjs examples/aggregates.bjs -o aggregates
+
+## Klassen
+
+```bjs
+class Counter {
+    value: i32;
+    constructor(start: i32) { this.value = start; }
+    increment(): void { this.value++; }
+    get(): i32 { return this.value; }
+}
+
+function main(): i32 {
+    let c = new Counter(10);
+    const alias = c;
+    alias.increment();
+    print(c.get()); // 11
+    print(c == alias); // true
+    return 0;
+}
+```
+
+Windows: bin\bitjs.exe examples\classes.bjs -o classes.exe; danach classes.exe.
+Linux: ./bin/bitjs examples/classes.bjs -o classes; danach ./classes.
+Klassen sind RC-Referenztypen; Structs und Arrays bleiben COW-Wertcontainer.
+Klassenfelder dürfen bisherige Typen enthalten; azyklischer Feldtypgraph, kein null,
+keine Garbage Collection. Vollständiger Sprachvertrag: docs/CLASSES.md.
+
+## Verifikation und Dokumentation
+
+- 292 Regressionstests im nativen Modus: 288 bestanden, 4 Skips (alter Core-Cache, Werkzeugfehler, -c sowie nativer Windows-Lauf).
+- 14 Standalone-Tests bestanden, insbesondere leerer PATH, kopierter Compiler ohne Projektdateien, ELF-/PE-Link direkt, genaue f32-Literale, deterministische Ausgabe, Fehler und Pfade mit Leerzeichen.
+- 15 Linux-Windows-Host-/Runtime-API-Mocks mit Microsoft-x64-Aufrufkonvention bestanden (kein echter Windows-Test).
+- Legacy-Regression: 291 von 292 bestanden, 1 Windows-Skip.
+- Vollständige Quellen und Testberichte im Quellcodearchiv; Binärarchiv separat. Optionaler Python-Testprozess (nicht Teil des Compilers):
+```sh
+BITJS_TEST_NATIVE=1 python3 tests/test_bitjs.py
+python3 tests/test_native_backend.py
+python3 tests/test_windows_native_mock.py
+python3 tests/test_bitjs.py
+```
+Siehe docs/NATIVE-BACKEND.md, docs/TOOLCHAIN.md, docs/WINDOWS.md, docs/SPEZIFIKATION.md, docs/STATUS.md, docs/TESTREPORT.md. Historie der vorherigen Releases bleibt erhalten.
+
+
+## Dynamische Architektur (0.0.13)
+
+Keine alten festen 128-Funktionen-/8-Parameter-/256-Lokal-/64-Typen-/32-Member-/4096-Array-Kapazitäten mehr. Quelle, IR, generierter Code und Compiler-Tabellen wachsen nach Bedarf; reale Speicher-/Stack-/Adressgrenzen bleiben. Detailvertrag und Tests: docs/DYNAMIC-COMPILER.md.
+
+Windows: `bin\bitjs.exe examples\scaling.bjs -o scaling.exe`, dann `scaling.exe`.
+Linux: `./bin/bitjs examples/scaling.bjs -o scaling`, dann `./scaling`.
+Erwartete Ausgabe: examples/EXPECTED-SCALING.txt.

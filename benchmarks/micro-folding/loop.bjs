@@ -1,0 +1,9 @@
+// Targeted microbenchmark, distinct from the original seven algorithms.
+function main(): void {
+    let n: i64 = 50000000i64;
+    let acc: i64 = 0i64;
+    for (let i: i64 = 0i64; i < n; i++) {
+        acc += ((1i64 + 2i64 * 3i64) * (4i64 + 5i64) - 6i64) + (7i64 << 3i64);
+    }
+    print(acc);
+}

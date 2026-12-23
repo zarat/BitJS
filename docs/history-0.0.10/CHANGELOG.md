@@ -1,0 +1,80 @@
+# Changelog
+
+## 0.0.1-seed — 2026-12-19
+- Erster nativer, handgeschriebener Assembly-Bootstrap.
+- Implementierte Sprach-Teilmenge gemäß docs/SPEZIFIKATION.md.
+- ELF64 und PE32+-Ausgabe; vollständiger Linux-Objektmodus und Assembly-Ausgabe.
+- Native Linux-Ausführung, Windows PE Cross-Build/Strukturprüfung.
+- 67 Regressionstests: 66 bestanden, ein Windows-Laufzeittest übersprungen.
+- Normative Seed-Referenz, Ziel-Spezifikation und Phasenplan.
+
+## 0.0.2-ownership — 2026-12-19
+- i8/i16/u8/u16/u32/u64, char, Aliase und Integer-Suffixe; Binär/Oktal/Hex.
+- Kontextuelle Literalbindung bei Darstellbarkeit; verlustfreie Integer-Erweiterung; geprüfte Float→Integer-/Integer→char-Casts; sizeof/alignof.
+- Signed/unsigned-Arithmetik, Vergleiche, Verschiebeoperationen und Dezimalausgabe mit exakter Bitbreite.
+- Neuer Stringheader, dynamisches OS-Heap-Backend, Ownership-Transfers in Compiler und Runtime.
+- Native Stringmethoden, Skalarindex, Unicode 15.0.0 White_Space und locale-neutrale Casing-Mappings inklusive Final Sigma.
+- Template-Literale, verschachtelte Interpolation, .toString() für primitive Werttypen.
+- Funktionsspezifische ausgerichtete Frame-Größe; PE32+-Importe VirtualAlloc/VirtualFree.
+- 136 Regressionstests (135 bestanden, 1 Windows-Ausführung übersprungen), RLIMIT_AS-Stresstest und 200 randomisierte Unicode-Casing-Vergleiche.
+- Bewahrte Seed-Dokumentation. i128/u128, split/c_str, komplexe Operatoren, FFI und übrige Zielmerkmale offen.
+
+## 0.0.3-toolchain — 2026-12-19
+- Echte i128/u128-Literale, 16-Byte-Frame-/Argument-Slots, RDX:RAX-Ergebnis, Typ-Promotion und Integer-Casts. Native Mehrwortaddition, Subtraktion, Multiplikation, signed/unsigned Division/Modulo, Vergleiche, Schieben, Bitops, Negation, Potenzierung und exakte Dezimalkonvertierung.
+- Integer-Potenzierung ** (rechtsassoziativ), Status 75 bei negativem signed Exponenten. ++/-- prä/post auch in Ausdrücken; Compound-Zuweisungen += -= *= /= %= **= &= |= ^= <<= >>= >>>= in Anweisungen/for; bool-bedingtes ?: (lazy, gleiche Zweigtypen).
+- Standard-GNU-PE-Linker statt handkodiertem Flat-Image. Importbibliothek aus kernel32.def, getrennte Linkersektionen, NX-Flag, deterministischer Zeitstempel. Windows-UTF-16-Konsolenausgabe bzw. rohe UTF-8-Umleitung.
+- Quell-/Versionssignatur verhindert Wiederverwendung veralteter Compiler; Diagnose für Sharing Violations; keine Umgehung von Endpoint-Schutz. Quellcode-ZIP statt vorkompilierter Binärdateien.
+- 181 Tests: 180 bestanden/1 Windows-Skip; 1.920 Oracle-Vergleiche für 128-Bit-Arithmetik, Windows-API-Mock auf Linux, überprüfte Importdeskriptoren und reproduzierbare PE-Ausgabe.
+- 128-Bit↔Float-Casts, ?? / ?., generalisierte Lvalues, Arrays/Pointer/FFI/OOP, AST/IR und echte Windows-Abnahme weiterhin offen.
+
+## 0.0.4-input — 2026-12-20
+- Native stdin: read() (UTF-8 Zeile), readChar() (Unicode-Skalar), readInt() (signed i64), readFloat() (f64), eof() (nicht verbrauchender, ggf. blockierender EOF-Peek). Null Argumente, typisierte Ausdrücke, Ownership bei String-Resultaten.
+- write(expr); ohne LF mit gleicher Formatierung wie print(). read()/write() und weitere Builtin-Namen jetzt reserviert.
+- Native Linux-Read-Syscall und Windows ReadConsoleW/WideCharToMultiByte, UTF-16-Surrogatübernahme über Puffergrenzen, umgeleitetes ReadFile/UTF-8, strict Unicode, CRLF/EOF, Fehlercodes 76–79, 1 MiB Zeilenlimit.
+- Exakte signed-i64-Eingabe und Dezimal→binary64-Rundung mittels 4096-Bit-Arbeitsarithmetik, inklusive ties-to-even, Subnormals und negativer Null. Bounded: 768 signifikante Ziffern, expliziter Exponent ±1.000.000. Kein libc-Parser und kein Python im Runtimepfad.
+- 213 Tests (212 bestanden/1 Windows-Skip), davon 1.522 f64-Bitvergleiche und 303 i64-Eingabewerte; Windows-Eingabemock sowie offene Pipe als Interaktionstest.
+- Historische Dokumentation 0.0.3 erhalten, neue Eingabereferenz und Beispiele. Quellcode-Release, keine AV-Freigabe/echte Windows-Abnahme; AST/IR-Umbau bleibt als nächstes geplant.
+
+## 0.0.5-no-python — 2026-12-20
+- Produktions-Build und Kompilierung ohne Python: Linux-Shell und Windows-CMD.
+- Strikte UTF-8-/NUL-Validierung nativ vor dem Lexer.
+- Optionale Test- und Unicode-Pflegewerkzeuge nach tests/; reguläre Tests nutzen produktiven Driver.
+- Python-freier Linux-Smoke-Test, Windows-CMD-Smoke-Test bereitgestellt (Windows-Ausführung offen).
+- 216 Tests, 215 bestanden, ein Windows-Skip. Externe GNU Binutils und Shell-Driver weiterhin nötig.
+
+## 0.0.6-native — 2026-12-20
+- Eigenständige native Compiler-Executables für x86-64 Linux und Windows. Kein Toolprozess, keine externe Runtime-Datei bei normalem Kompilieren.
+- Native CLI, zweipassiger x86-64-Encoder für interne ASM-IR, ELF64-/PE32+-Image-Writer, eingebettete Runtime-Templates für beide Targets.
+- Exakte f32-/f64-Literal-Konvertierung, direkte f32-Rundung ohne Double-Rounding.
+- Einmaliger GNU-Quellbootstrap weiter nötig; Windows-Bootstrap per CMD mit reproduzierbarer Template-Momentaufnahme. Legacy-Driver getrennt, native -S/-c offen.
+- 212/216 native Regressionen bestanden, acht neue Standalone-Tests, ein Windows-Host-API-Mock; Legacy 215/216. Native Windows-Ausführung offen.
+
+## 0.0.7-pe-layout — 2026-12-20
+- Anwender-Windows-Test: 0.0.6-Compiler unter MinGW64 2.45.1 erfolgreich gebaut und gestartet; erzeugte hello.exe vom Loader abgelehnt.
+- Korrektur des belegten PE-Layoutfehlers: .bjs unmittelbar nach letzter Runtime-Sektion statt fester RVA 0x400000. Dynamisch ermittelter Slot, native Adjazenz-/Raw-/Alignment-/SizeOfImage-Prüfung, aktuelle Windows-Template-Momentaufnahme.
+- PE-Tests prüfen sämtliche Image-Sektionen, Runtime-main-Rel32 und mehrseitige Code-Region. 9 Standalone-Tests, 2 Win64-Host-Mocks bestanden; 212/216 native und 215/216 Legacy-Regressionen.
+- Neuer tests/smoke-native.cmd zur realen Windows-Abnahme. Erneute Windows-Ausführung offen. Kein AV-Freigabe- oder Self-Hosting-Versprechen.
+
+
+## 0.0.8-arrays — 2026-12-20
+- Anwender bestätigt 0.0.7 Linux/Windows-Grundfunktion. Keine vollständige Windows-Suite behauptet.
+- Typisierte eindimensionale Arrays T[N], N=1..4096; homogene nichtleere Literale; Index, Indexzuweisung, length, sizeof/alignof. Alle 15 primitiven Werttypen. Exakter Typ/Länge bei Bindung, Funktionsargumenten, Rückgabe und ternärem Ausdruck. Bounds-Trap 80.
+- RC/Copy-on-Write mit Wertsemantik, kompakter Elementbereich und String-Ownership; dynamische Array- und Stringobjekte beim normalen Exit geprüft. Neue Runtime-Exporte und Neuaufbau beider eingebetteter Templates, keine zusätzlichen Compiler-Abhängigkeiten.
+- 228 Tests: native 224 bestanden/4 Skips, Legacy 227/1; 10 Standalone-Tests, 4 Windows-Host-/Runtime-Mocks, neuer Linux-/Windows-Smoke mit Arrays. Echte Windows-Ausführung der neuen Version noch offen.
+- Vollständige Quellen, Sprachreferenz und Byte-Ausgabebeispiele. Dynamische/nested Arrays, split, Arraygleichheit, Index-Compound/Update, Pointer und öffentliche Layout-/FFI-Verträge offen.
+
+
+## 0.0.9-dynamic-arrays — 2026-12-20
+- Anwender meldet 0.0.8 funktionsfähig (Testumfang nicht spezifiziert).
+- Dynamische T[] mit Länge 0..4096; [] mit explizitem T[]-Kontext, fixe T[N] implizit nach T[] desselben Elementtyps, cast<T[]> für beide Fälle. push(x) → i64, pop() → T, Ausdruck und Aufrufanweisung, for-Update; nur benannte mutable T[].
+- Geometrisches Wachstum, Copy-on-Write und Ownership-Transfer bei Pop; aktiver Elementbereich kompakt, 48-Byte-Header mit Länge/Kapazität. Keine neuen OS-Imports. sizeof/alignof(T[]) = 8.
+- string.split(separator): string[], literale nichtüberlappende Suche, leere Felder, Unicode-Skalare bei leerem Separator, Bounds/Leer-/Längentrap Status 80.
+- 17 zusätzliche Regressionen incl. 1200 zufällige Arrayoperationen, 200 Unicode-Split-Fälle, 15 Elementtypen, 4096-Grenze, COW und String-Cleanup. 245 Tests je Backend, 11 Standalone, 6 Win64-Host-/Runtime-Mocks. Linux bestanden; neuer echter Windows-Lauf offen.
+- Vollständige Quellen, aktualisierte Sprachreferenz und Smoke-Tests. Structs/Enums, Pointer/Slices, verschachtelte Arrays und weitere Collection-Methoden offen.
+
+## 0.0.10-records-enums — 2026-12-20
+- Nominale Structs mit explizit vollständigem Feldliteral, natürlichem Payloadlayout, Feldlesen und einfacher Feldzuweisung, sizeof/alignof, temporären Structwerten und COW-Wertsemantik. Alle 15 primitiven Typen und deklarierte Enums als Felder; automatische Freigabe inklusive Strings.
+- Nominale Enums mit explizitem Integer-Underlying 8..64 Bit und eindeutigen expliziten Variantenwerten; gleiche Enumtypen vergleichbar per ==/!=, Cast exakt zum underlying Integer. Keine implizite Integer-/Enum-Konvertierung.
+- 64 Typdeklarationen, 32 Member je Typ. Private Record-Descriptor und 16-Byte-Heapheader, neue Laufzeitinvariante/Fehlercode 81. 79 Runtime-Exporte, 108 statische Encodings, ELF-/PE-Templates erneuert; weiterhin autonomer Compiler ohne Python oder externe Tools bei .bjs-Kompilation.
+- 259 Regressionen (native 255 bestanden/4 Skips; Legacy 258/1 Skip), 12 Standalone- und 9 Win64-Mocktests bestanden. Beispiel records.bjs, beide Smoke-Tests und vollständige Sprachreferenz erweitert.
+- OOP ausdrücklich als zentrales Ziel bestätigt und vorgezogen: Klassen/new/this/Konstruktoren/Methoden nächster Meilenstein. Keine Klassen, verschachtelten Structs oder Arrays von nominalen Typen in dieser Version. Echter Windows-Lauf offen.

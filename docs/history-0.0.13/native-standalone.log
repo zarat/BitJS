@@ -1,0 +1,19 @@
+test_default_name_and_spaces (__main__.NativeBackend.test_default_name_and_spaces) ... ok
+test_error_preserves_output (__main__.NativeBackend.test_error_preserves_output) ... ok
+test_float_literal_exact_f32_rounding (__main__.NativeBackend.test_float_literal_exact_f32_rounding) ... ok
+test_ir_and_cli_flags (__main__.NativeBackend.test_ir_and_cli_flags) ... ok
+test_isolated_aggregates_both_targets (__main__.NativeBackend.test_isolated_aggregates_both_targets) ... ok
+test_isolated_arrays_both_targets (__main__.NativeBackend.test_isolated_arrays_both_targets) ... ok
+test_isolated_both_targets (__main__.NativeBackend.test_isolated_both_targets) ... ok
+test_isolated_classes_both_targets (__main__.NativeBackend.test_isolated_classes_both_targets) ... ok
+test_isolated_dynamic_arrays_both_targets (__main__.NativeBackend.test_isolated_dynamic_arrays_both_targets) ... ok
+test_isolated_records_both_targets (__main__.NativeBackend.test_isolated_records_both_targets) ... ok
+test_output_failure_preserves_directory (__main__.NativeBackend.test_output_failure_preserves_directory) ... ok
+test_pe_expands_past_page_boundary (__main__.NativeBackend.test_pe_expands_past_page_boundary) ... ok
+test_result_is_deterministic (__main__.NativeBackend.test_result_is_deterministic) ... ok
+test_same_file_and_hardlink_rejected (__main__.NativeBackend.test_same_file_and_hardlink_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.291s
+
+OK

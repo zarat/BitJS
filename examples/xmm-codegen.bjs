@@ -1,0 +1,35 @@
+// Float locals survive recursion and calls; O0 and O1 have identical results.
+function polynomial(x:f64, y:f64):f64 {
+    let a:f64 = x*x;
+    let b:f64 = y*y;
+    return a+b+x*y+a-b;
+}
+function recur(n:i32, x:f64):f64 {
+    let y:f64 = x*x;
+    let z:f64 = x+2.0;
+    if(n==0){return y+z+y+z;}
+    let child = recur(n-1,x+1.0);
+    return child+y+z+y+z;
+}
+function main():void {
+    let x:f64 = 2.0;
+    let y:f64 = 3.0;
+    let total:f64 = 0.0;
+    for(let i=0;i<5;i++){
+        total += x*x+y*y;
+        x = x+1.0;
+        y = y-1.0;
+    }
+    print(total);
+    print(polynomial(x,y));
+    print(recur(3,2.0));
+    let a:f32=1.5f;
+    let b:f32=2.0f;
+    for(let i=0;i<4;i++){a=a*b+1.0f;}
+    print(a);
+    {let v:f64=2.0; print(v+v+v+v+v);}
+    {let v:u128=1u128<<100u128; print(v);}
+    {let v:string="Bit"+"JS"; print(v);}
+    let n:f64=0.0/0.0;
+    if(n<total){print(false);}else{print(true);}
+}

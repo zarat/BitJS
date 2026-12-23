@@ -1,0 +1,26 @@
+// Dynamic UTF-8 strings: immutable values with automatic release.
+function greeting(name: string): string {
+    let title = `Hallo, ${name}!`;
+    return title;
+}
+function main(): i32 {
+    let text = greeting("BitJS 🌍");
+    let alias = text;
+    text = text.toUpperCase();
+    print(alias);
+    print(text);
+    print(alias.length);
+    print(alias.byteLength);
+    print(alias[7]);
+    print(" Straße ".trim().toUpperCase());
+    print("🌍x🌍".replaceAll("🌍", "★"));
+    print("a".padStart(6, "🌍ä"));
+    print(`Ergebnis: ${42u8}, ${3.125}, ${true}`);
+    for (let i = 0; i < 10; i = i + 1) {
+        let temporary = alias + i.toString();
+        if (i < 9) { continue; }
+        print(temporary);
+    }
+    greeting("nicht verwendet"); // returned string is released automatically
+    return 0;
+}

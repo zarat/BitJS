@@ -1,0 +1,47 @@
+class Account {
+    protected balance: i32;
+    readonly currency: string = "EUR";
+    private code: string = "internal";
+    public static count: i32;
+    constructor(start: i32) {
+        this.balance = start;
+        Account.count++;
+    }
+    virtual fee(): i32 { return 5; }
+    total(): i32 { return this.balance - this.fee(); }
+}
+class PremiumAccount extends Account {
+    private discount: i32 = 3;
+    constructor(start: i32) {
+        super(start);
+    }
+    override fee(): i32 { return super.fee() - this.discount; }
+    deposit(amount: i32): void { this.balance += amount; }
+}
+class VIPAccount extends PremiumAccount {
+    override fee(): i32 { return 0; }
+}
+function show(a: Account): void {
+    print(a.total());
+    print(a.currency);
+}
+function main(): i32 {
+    let normal = new Account(100);
+    let premium = new PremiumAccount(100);
+    let vip = new VIPAccount(100);
+    premium.deposit(20);
+    let base: Account = premium;
+    print(base == premium);
+    show(normal);
+    show(base);
+    show(vip);
+    print(PremiumAccount.count);
+    let accounts: Account[] = [];
+    accounts.push(normal);
+    accounts.push(premium);
+    accounts.push(vip);
+    for(let i=0; i<accounts.length; i++) {
+        print(accounts[i].fee());
+    }
+    return 0;
+}

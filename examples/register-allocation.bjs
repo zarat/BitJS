@@ -1,0 +1,39 @@
+// The same source is valid under -O0/-O1 and the legacy compiler.
+function recurse(n:i64, carry:i64): i64 {
+    let a:i64 = n + carry;
+    let b:i64 = carry * 2;
+    if(n == 0) { return a + b; }
+    let child = recurse(n-1,carry+1);
+    return child + a + b + n + carry;
+}
+function main(): void {
+    let total:i64 = 0;
+    for(let i:i64 = 0; i < 10; i++) {
+        let v = i * 2;
+        if(i == 3) { continue; }
+        if(i == 8) { break; }
+        total += v;
+    }
+    print(total);
+    {
+        let data:i64[] = [1,2,3];
+        let copy = data;
+        data[1] = 8;
+        data.push(9);
+        print(data[1]);
+        print(copy[1]);
+        print(data.length);
+    }
+    {
+        let data:i128 = (1i128 << 100i128) + 7i128;
+        data += 9i128;
+        print(data);
+    }
+    {
+        let data = "Bit" + "JS";
+        print(data);
+        print(data.length);
+    }
+    print(recurse(5,2));
+    print(total);
+}

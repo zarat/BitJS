@@ -1,0 +1,13 @@
+test_all_eight_homes_and_spills (__main__.XMMCodegen.test_all_eight_homes_and_spills) ... ok
+test_calls_loop_and_early_returns (__main__.XMMCodegen.test_calls_loop_and_early_returns) ... ok
+test_demo (__main__.XMMCodegen.test_demo) ... ok
+test_full_128_bit_callee_save (__main__.XMMCodegen.test_full_128_bit_callee_save) ... ok
+test_nan_infinity_signed_zero (__main__.XMMCodegen.test_nan_infinity_signed_zero) ... ok
+test_repeated_f32_f64_shadowing (__main__.XMMCodegen.test_repeated_f32_f64_shadowing) ... ok
+test_reuse_with_wide_and_managed_slots (__main__.XMMCodegen.test_reuse_with_wide_and_managed_slots) ... ok
+test_scalar_oracles_and_chains (__main__.XMMCodegen.test_scalar_oracles_and_chains) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.088s
+
+OK

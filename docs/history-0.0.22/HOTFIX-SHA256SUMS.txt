@@ -1,0 +1,4 @@
+031acf5a53e500dfbc3cd16cf9492471438ad7ba25df3e10529066f18e49eed3  tests/smoke-native.cmd
+4ed0b44dc9ac6e7282555f3d3930f90abcec032d339ce12d627b8f2b03cc2ed4  tests/test_smoke_cmd.py
+dd699bbf94869c7593714692ddbcd638973cc9099e8edd91d1eb49e14a40951c  docs/HOTFIX-0.0.22-Windows-Smoke.md
+a200a5968544ff8b42f47672d3e86cce9bc59e5045aa9771d4862995a1237711  docs/HOTFIX-0.0.22-Windows-Smoke.log

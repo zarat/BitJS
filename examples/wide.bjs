@@ -1,0 +1,25 @@
+// Exakte 128-Bit-Werte, native Mehrwort-Arithmetik und Funktionsparameter.
+function multiplyPlusOne(a: u128, b: u128): u128 {
+    let label = "Bit" + "JS";
+    return a * b + 1u128;
+}
+
+function main(): i32 {
+    let max: u128 = 340282366920938463463374607431768211455u128;
+    let min: i128 = cast<i128>(0x80000000000000000000000000000000u128);
+
+    print(`u128 max: ${max}`);
+    print(`i128 min: ${min}`);
+    print(max + 1u128);
+    print(max / 3u128);
+    print(min / 2i128);
+    print(min % 3i128);
+    print(2u128 ** 100u128);
+    print(multiplyPlusOne(18446744073709551616u128, 3u128));
+    print(sizeof(i128));
+    print(alignof(u128));
+    let counter = max;
+    print(counter++);
+    print(counter);
+    return 0;
+}

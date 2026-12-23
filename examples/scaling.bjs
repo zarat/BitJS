@@ -1,0 +1,23 @@
+// BitJS 0.0.13: beyond the former fixed parameter and array limits.
+class Samples {
+    values: i32[];
+
+    add(a:i32, b:i32, c:i32, d:i32, e:i32, f:i32,
+        g:i32, h:i32, i:i32, j:i32, k:i32, l:i32): i64 {
+        return this.values.push(a+b+c+d+e+f+g+h+i+j+k+l);
+    }
+}
+
+function main(): i32 {
+    let s = new Samples();
+    print(s.add(1,2,3,4,5,6,7,8,9,10,11,12));
+    print(s.values[0]);
+    for (let n=1; n<20000; n++) { s.values.push(n); }
+    let copy = s.values;
+    copy[19999] = 42;
+    print(s.values.length);
+    print(s.values[19999]);
+    print(copy[19999]);
+    print(sizeof(u8[4294967297]));
+    return 0;
+}

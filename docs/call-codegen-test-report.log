@@ -1,0 +1,14 @@
+test_boolean_and_char_identity (__main__.CallCodegen.test_boolean_and_char_identity) ... ok
+test_example_forward_recursion_nested_and_ownership (__main__.CallCodegen.test_example_forward_recursion_nested_and_ownership) ... ok
+test_float_and_wide_and_managed_return_contract (__main__.CallCodegen.test_float_and_wide_and_managed_return_contract) ... ok
+test_large_frame_preserves_register_argument (__main__.CallCodegen.test_large_frame_preserves_register_argument) ... ok
+test_leaf_shape_forward_and_parameter_staging (__main__.CallCodegen.test_leaf_shape_forward_and_parameter_staging) ... ok
+test_nonleaf_and_trapping_arithmetic_not_inlined (__main__.CallCodegen.test_nonleaf_and_trapping_arithmetic_not_inlined) ... ok
+test_signed_unsigned_wrap_oracle (__main__.CallCodegen.test_signed_unsigned_wrap_oracle) ... ok
+test_single_register_recursive_shape_and_real_bytes (__main__.CallCodegen.test_single_register_recursive_shape_and_real_bytes) ... ok
+test_static_initializer_and_main_wrapper (__main__.CallCodegen.test_static_initializer_and_main_wrapper) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.058s
+
+OK

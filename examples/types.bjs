@@ -1,0 +1,16 @@
+function main(): i32 {
+    let byteValue: byte = 0xff;
+    let signed: i8 = -128;
+    let max: u64 = 18446744073709551615u64;
+    let scalar: char = '🌍';
+    print(byteValue + 1u8);
+    print(signed - 1i8);
+    print(max);
+    print(max / 3u64);
+    print(cast<u32>(scalar));
+    print(scalar);
+    print(sizeof(char));
+    print(alignof(string));
+    print(cast<i8>(-128.9));
+    return 0;
+}

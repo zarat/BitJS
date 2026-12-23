@@ -1,0 +1,4 @@
+function main(): void {
+    print("Straße".toUpperCase());
+    print("ΟΣ".toLowerCase());
+}

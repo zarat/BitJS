@@ -1,0 +1,1611 @@
+# BitJS – Sprachhandbuch und Referenz
+
+**Version 0.0.14-oop-access-static · 20. Dezember 2026 · x86-64**  
+Stand der tatsächlich implementierten Sprache, nicht der geplanten Sprache.
+
+## Inhalt
+
+1. [Einführung und Installation](#1-einführung-und-installation)
+2. [Erstes Programm und Syntax](#2-erstes-programm-und-syntax)
+3. [Variablen, Konstanten und Gültigkeit](#3-variablen-konstanten-und-gültigkeit)
+4. [Datentypen und Literale](#4-datentypen-und-literale)
+5. [Typkonvertierungen](#5-typkonvertierungen)
+6. [Operatoren](#6-operatoren)
+7. [Kontrollstrukturen](#7-kontrollstrukturen)
+8. [Funktionen](#8-funktionen)
+9. [Strings und Unicode](#9-strings-und-unicode)
+10. [Eingabe und Ausgabe](#10-eingabe-und-ausgabe)
+11. [Vollständige Beispielprogramme](#11-vollständige-beispielprogramme)
+12. [Compiler-Kommandozeile](#12-compiler-kommandozeile)
+13. [Fehler, Grenzen und offene Funktionen](#13-fehler-grenzen-und-offene-funktionen)
+14. [Kompakte Grammatik](#14-kompakte-grammatik)
+15. [Quellen und Verifikation](#15-quellen-und-verifikation)
+16. [Feste typisierte Arrays](#16-feste-typisierte-arrays)
+17. [Dynamische Arrays und Split](#17-dynamische-arrays-und-split)
+18. [Structs und Enums](#18-structs-und-enums)
+19. [Verschachtelte Aggregate](#19-verschachtelte-aggregate)
+20. [Klassen und Referenzsemantik](#20-klassen-und-referenzsemantik)
+
+## 1. Einführung und Installation
+
+BitJS ist eine nativ kompilierte, statisch typisierte, objektorientiert ausgerichtete Sprache im Aufbau. Ihre Syntax orientiert sich an JavaScript/TypeScript, ihre festen Datentypen und ihre direkte Maschinencodeerzeugung eher an Systemsprachen. BitJS ist **kein JavaScript-Dialekt mit Kompatibilitätsversprechen** und besitzt weder eine JavaScript-Engine noch die JavaScript-Standardbibliothek.
+
+Der Compiler, sein Backend und die Runtime sind handgeschriebenes x86-64-Assembly. Ein bereits gebauter `bitjs` bzw. `bitjs.exe` liest eine `.bjs`-Datei und erzeugt direkt eine ausführbare ELF64- oder PE32+-Datei. Die benötigte Runtime ist im Compiler eingebettet. Es werden keine externen Buildwerkzeuge aufgerufen.
+
+### 1.1 Windows (64 Bit)
+
+**Mit fertigem Compiler:** vollständiges Binärarchiv entpacken und im entpackten Verzeichnis ausführen:
+
+```cmd
+bitjs.exe --version
+bitjs.exe examples\hello.bjs -o hello.exe
+hello.exe
+```
+
+**Aus vollständigem Quellcode:** im Wurzelverzeichnis des entpackten Projekts (`bitjs`, mit `tools` und `examples`):
+
+```cmd
+where as.exe && where ld.exe && where dlltool.exe
+as --version
+ld -V
+tools\build-native.cmd
+bin\bitjs.exe --version
+bin\bitjs.exe examples\hello.bjs -o hello.exe
+hello.exe
+```
+
+GNU Binutils für x86_64-w64-mingw32 müssen beim einmaligen Compiler-Bau im PATH liegen (z. B. MinGW64). Dein bereits geprüfter MinGW64-Pfad ist `C:\chroot\msys64\mingw64\bin`; falls nötig in CMD setzen:
+
+```cmd
+set "PATH=C:\chroot\msys64\mingw64\bin;%PATH%"
+```
+
+### 1.2 Linux (x86-64)
+
+**Mit fertigem Compiler:**
+
+```bash
+chmod +x bitjs
+./bitjs --version
+./bitjs examples/hello.bjs -o hello
+./hello
+```
+
+**Aus vollständigem Quellcode:**
+
+```bash
+command -v as ld
+as --version
+ld -V
+chmod +x tools/*.sh
+./tools/build-native.sh
+./bin/bitjs --version
+./bin/bitjs examples/hello.bjs -o hello
+./hello
+```
+
+Für diesen Quellbootstrap sind GNU Binutils mit ELF64- und PE32+-Unterstützung (oder entsprechende Cross-Binutils) erforderlich. Der reguläre Compiler benötigt danach weder Python noch Binutils, C-Compiler, Shellskripte oder zusätzliche Runtime-Dateien. Die erzeugten Programme benötigen natürlich das passende Betriebssystem und eine x86-64-CPU.
+
+**Teststatus:** Linux-Ausführung ist geprüft. Windows-PE-Ausgaben sind strukturell geprüft; der Windows-Compiler 0.0.6 wurde vom Anwender gebaut und gestartet, eine damit generierte Anwendung wurde aber vom Loader abgewiesen. Version 0.0.7 korrigiert das PE-Layout. Der Anwender hat die Grundfunktion von 0.0.7 auf Linux und Windows bestätigt. Auch 0.0.8 wurde vom Anwender als funktionierend gemeldet. Version 0.0.13 wurde vom Anwender unter Windows getestet und als funktionierend bestätigt. Version 0.0.14 muss auf echtem Windows erneut getestet werden. Keine Antivirus-Freigabe oder Produktionsreife zugesichert.
+
+## 2. Erstes Programm und Syntax
+
+Speichere dieses Programm als `hello.bjs` (UTF-8):
+
+```bjs
+function main(): i32 {
+    print("Hallo, Welt!");
+    return 0;
+}
+```
+
+Ausgabe: `Hallo, Welt!` gefolgt von einem Zeilenumbruch. `return 0;` signalisiert erfolgreiches Programmende.
+
+- Eine Kompilation verarbeitet eine Quelldatei mit der Endung `.bjs`.
+- Es muss genau eine parameterlose Funktion `main` existieren; Rückgabetyp `i32`, `i64` oder `void`.
+- Bezeichner bestehen aus ASCII-Buchstaben, Unterstrichen und (nach dem ersten Zeichen) Ziffern. Groß-/Kleinschreibung ist relevant.
+- Anweisungen wie Variablendeklarationen, Zuweisungen, Aufrufe und `return` brauchen ein Semikolon. Funktions- und Kontrollblöcke stehen in `{ }`.
+- Kommentare: `//` bis Zeilenende und `/* ... */` über mehrere Zeilen; Blockkommentare sind nicht verschachtelbar.
+- Die Quelle muss gültiges UTF-8 sein und darf keine rohen NUL-Bytes enthalten. In einem Stringliteral ist der Escape `\0` erlaubt.
+- Auf oberster Ebene dürfen derzeit nur Funktionen stehen, keine frei stehenden Anweisungen oder globalen Variablen.
+
+## 3. Variablen, Konstanten und Gültigkeit
+
+```bjs
+function main(): i32 {
+    let age: i32 = 25;     // expliziter Typ, veraenderbar
+    let score = 10;        // Typinferenz: i32
+    const name = "Ada";   // Typinferenz: string, nicht zuweisbar
+    age += 1;
+    score = score * 2;
+    print(`${name}: ${age}, ${score}`);
+    {
+        let score = 99;   // eigener lexikalischer Scope
+        print(score);
+    }
+    print(score);
+    return 0;
+}
+```
+
+Ausgabe:
+
+```text
+Ada: 26, 20
+99
+20
+```
+
+`let name[: Typ] = Ausdruck;` erzeugt eine veränderbare lokale Bindung. `const` verhindert spätere Zuweisungen und `++`/`--`, bedeutet aber nicht zwingend eine compilezeitlich berechnete Konstante. Bei Klassen verhindert const nur Neubindung, nicht Objektmutation (Kapitel 20). Jede Bindung braucht einen Initialisierer. Ohne Typannotation übernimmt sie den Typ des Ausdrucks und behält diesen.
+
+Ein Block eröffnet einen lexikalischen Gültigkeitsbereich. Innerhalb desselben Scopes darf ein Name nicht zweimal deklariert werden; innere Scopes dürfen äußere Namen verdecken (Shadowing). Parameter bilden einen äußeren Funktionsscope. Es gibt keine implizit angelegten Variablen, kein `var` und keine uninitialisierten Variablen.
+
+## 4. Datentypen und Literale
+
+### 4.1 Integer
+
+| Typ | Alternative Schreibweise | Wertebereich | Logische Größe |
+|---|---|---|---:|
+| `i8` | – | −128 … 127 | 1 Byte |
+| `u8` | `byte` | 0 … 255 | 1 Byte |
+| `i16` | `short` | −32768 … 32767 | 2 Byte |
+| `u16` | – | 0 … 65535 | 2 Byte |
+| `i32` | `int` | −2147483648 … 2147483647 | 4 Byte |
+| `u32` | `uint` | 0 … 4294967295 | 4 Byte |
+| `i64` | `long`, `isize` | −9223372036854775808 … 9223372036854775807 | 8 Byte |
+| `u64` | `ulong`, `usize` | 0 … 18446744073709551615 | 8 Byte |
+| `i128` | – | −2^127 … 2^127−1 | 16 Byte |
+| `u128` | – | 0 … 2^128−1 | 16 Byte |
+
+`i` steht für signed (mit Vorzeichen), `u` für unsigned (ohne Vorzeichen). `isize` und `usize` sind auf x86-64 64 Bit breit. 128-Bit-Zahlen sind echte Mehrwort-Integer, keine Float-Näherungen.
+
+### 4.2 Weitere Typen
+
+| Typ | Alias | Bedeutung | Logische Größe |
+|---|---|---|---:|
+| `bool` | – | `true` oder `false` | 1 Byte |
+| `char` | – | Ein Unicode-Skalarwert | 4 Byte |
+| `f32` | `float` | IEEE 754 binary32 | 4 Byte |
+| `f64` | `double` | IEEE 754 binary64 | 8 Byte |
+| `string` | – | Unveränderlicher, verwalteter UTF-8-Text | 8 Byte Handle |
+| `void` | – | Kein Rückgabewert; nicht speicherbar | – |
+
+`sizeof(T)` und `alignof(T)` liefern `usize` (hier `u64`). Bei primitiven Werttypen ist die logische Ausrichtung gleich der logischen Größe. `void` ist bei beiden unzulässig. Feste Arrays T[N] besitzen die logische Größe N * sizeof(T) und Ausrichtung alignof(T); dynamische T[] haben logische Handle-Größe und -Ausrichtung 8. Siehe Kapitel 16 und 17. Diese Größen sind keine Aussage über den Stackverbrauch: interne lokale Slots sind 16 Byte groß. `string` bezeichnet den 8-Byte-Handle, nicht die Größe des Textinhalts.
+
+### 4.3 Literale
+
+```bjs
+function main(): i32 {
+    let decimal = 42;                // i32
+    let hex = 0xffu8;                // u8
+    let binary = 0b1010;             // i32
+    let octal = 0o17;                // i32
+    let large = 18446744073709551615u64;
+    let huge = 340282366920938463463374607431768211455u128;
+    let pi = 3.141592653589793;       // f64
+    let half = 0.5f;                 // f32
+    let exponent = 2e3;              // f64
+    let enabled = true;
+    let symbol = '🌍';               // char
+    let text = "Grüße aus Wien 🌍";  // string
+    print(`${decimal}, ${hex}, ${binary}, ${octal}`);
+    print(large);
+    print(huge);
+    print(pi);
+    print(half);
+    print(exponent);
+    print(enabled);
+    print(symbol);
+    print(text);
+    print(sizeof(u128));
+    return 0;
+}
+```
+
+- Ganzzahlen: Dezimal, `0x`/`0X` hexadezimal, `0b`/`0B` binär, `0o`/`0O` oktal. Keine Zifferntrennzeichen wie `1_000`.
+- Ohne Suffix gilt `i32` bis 2^31−1, danach `i64` bis 2^63−1. Ein kleingeschriebenes Typsuffix (`42u8`, `100i128`) legt den Typ exakt fest. Explizit typisierte positive Literale müssen in den Typ passen.
+- `-` ist ein unärer Operator, kein Bestandteil des Integers. Deshalb geht `let x: i8 = -128;`, aber `-128i8` ist ungültig, da schon `128i8` nicht darstellbar ist. Für das Minimum von i64/i128 kann ein expliziter Cast von `0x8000000000000000u64` bzw. `0x80000000000000000000000000000000u128` verwendet werden.
+- Floats: `0.5`, `2e3`, `2.0f`, `2f`; ohne `f`-Suffix ist ein Gleitkommaliteral `f64`, mit `f` ist es `f32`. Ein Punkt in Quell-Literalen braucht nachfolgende Ziffern. Float-Literale werden direkt und exakt auf den Zieltyp gerundet (ties-to-even); Überlauf ist Compilefehler. Maximal 768 signifikante Dezimalziffern; expliziter Exponent betragsmäßig maximal 1.000.000.
+- `char`: genau ein Unicode-Skalar, nicht notwendigerweise ein ganzes sichtbares Graphem. Einfache Anführungszeichen. `string`: doppelte Anführungszeichen, direkter UTF-8-Inhalt. Kein physischer Zeilenumbruch in diesen beiden Literalarten.
+- Escapes: `\n`, `\r`, `\t`, `\0`, `\\`, `\"`; `\'` in char, sowie maskierter Backtick und Dollar in Strings. Template-Literale verwenden Backticks und erlauben echte Zeilenumbrüche (siehe Kapitel 9).
+
+## 5. Typkonvertierungen
+
+### Implizit erlaubt
+
+- Identität (gleicher Typ).
+- Integer gleicher Signedness von kleinerer zu größerer Breite (z. B. `i8` nach `i64`).
+- Unsigned nach strikt breiterem signed (z. B. `u8` nach `i16`).
+- Einzelne unsuffigierte Integer-Literale werden im erwarteten Integer-Typ akzeptiert, wenn darstellbar (auch geklammert und mit unary `+`/`-`).
+
+### Explizites `cast<T>(expr)`
+
+```bjs
+function main(): i32 {
+    let small: u8 = 42;
+    let wide: u64 = small;
+    let truncated = cast<u8>(300);    // 44
+    let integer = cast<i32>(3.9);    // 3
+    let fraction = cast<f64>(integer) / 2.0;
+    let symbol = cast<char>(0x1f30d);
+    print(`${wide}, ${truncated}, ${integer}, ${fraction}`);
+    print(symbol);
+    return 0;
+}
+```
+
+| Konvertierung | Verhalten |
+|---|---|
+| Integer ↔ Integer, bis 128 Bit | Narrowing behält niedrige Bits; Erweiterung gemäß Ausgangstyp, Zielinterpretation gemäß Signedness |
+| Integer bis 64 Bit → Float | IEEE-Rundung auf f32/f64 |
+| Float → Integer bis 64 Bit | Abrunden zur Null; NaN, Inf und nicht darstellbare Ergebnisse sind Laufzeitfehler 73 |
+| f32 ↔ f64 | Explizite Gleitkommakonvertierung |
+| Integer → char | Gültiger Unicode-Skalar erforderlich, sonst Status 73 |
+| char → Integer | Explizit, Breitenmodulo |
+| Identitäts-Cast auf Werttypen | Erlaubt |
+
+Feste Arrays T[N] können verlustfrei nach T[] desselben Elementtyps gebunden werden. Leere [] werden im expliziten dynamischen Typkontext konstruiert (Kapitel 17). Keine allgemeine implizite Zahlenkonvertierung, keine bool-Truthiness, kein Mischen von Floats und Integern. 128-Bit-Integer ↔ Float, bool ↔ Integer, String ↔ Zahl und char ↔ Float sind nicht implementiert. Zahlen in Text umwandeln: `.toString()` oder Template-String. Text aus stdin als Zahl einlesen: `readInt()` oder `readFloat()`.
+
+Beispiele für Compilefehler (absichtlich nicht kompilierbar):
+
+```typescript
+let n: u8 = 1 + 2;  // Ausdruck hat i32; cast<u8>(1 + 2) verwenden
+let m: i32 = 1.5;   // expliziten Cast verwenden
+let f: bool = 1;    // keine automatische bool-Konvertierung
+```
+
+## 6. Operatoren
+
+### 6.1 Übersicht und Präzedenz
+
+Höchste Bindungsstärke oben. Runde Klammern können die Reihenfolge ändern.
+
+| Priorität | Operatoren | Bedeutung |
+|---:|---|---|
+| 13 | `()`, `.`, `[]`, postfix `++`, `--` | Aufruf, Member, String-Index, Update |
+| 12 | unär `+`, `-`, `!`, `~`, präfix `++`, `--`, `cast`, `sizeof`, `alignof` | Vorzeichen, Negation, Bit-NOT, Update, Typoperation |
+| 11 | `**` | Integer-Potenz |
+| 10 | `*`, `/`, `%` | Multiplikation, Division, Integerrest |
+| 9 | `+`, `-` | Addition/Subtraktion; `+` auch Stringverkettung |
+| 8 | `<<`, `>>`, `>>>` | Bitverschiebung |
+| 7 | `<`, `>`, `<=`, `>=` | Größenvergleich |
+| 6 | `==`, `!=` | Gleichheit/Ungleichheit |
+| 5 | `&` | Bit-UND |
+| 4 | `^` | Bit-XOR |
+| 3 | `\|` | Bit-ODER |
+| 2 | `&&` | Logisches UND |
+| 1 | `\|\|` | Logisches ODER |
+| 0 | `?:` | Bedingter Ausdruck |
+
+Binäroperatoren sind linksassoziativ außer `**`; `**` und `?:` sind rechtsassoziativ. Auswertung von Operanden grundsätzlich links nach rechts. `&&`, `||` und `?:` werten nur benötigte Teile aus.
+
+### 6.2 Arithmetik, Bitoperationen und Vergleiche
+
+```bjs
+function main(): i32 {
+    print(7 / 2);               // 3
+    print(7 % 2);               // 1
+    print(7.0 / 2.0);           // 3.500000
+    print(2 ** 3 ** 2);         // 512
+    print(-2 ** 2);             // 4
+    print(255u8 + 1u8);         // 0 (Wrap-around)
+    print(255u8 + 1);           // 256 (i32)
+    print(0b1100 & 0b1010);     // 8
+    print(0b1100 | 0b1010);     // 14
+    print(0b1100 ^ 0b1010);     // 6
+    print(1 << 4);              // 16
+    print(-8 >> 1);             // -4
+    print(10 >= 5);             // true
+    print(false && (1 / 0 == 0)); // false, keine Division
+    print(true ? "ja" : "nein");
+    return 0;
+}
+```
+
+- Integerpromotion: gleiche Signedness → breiterer Typ; gemischte Signedness nur wenn der vorhandene signed Operand strikt breiter ist. Diese Regel gilt auch für Vergleiche und Shifts. `255u8 + 1` nutzt i32, weil `1` ein i32 ist. `u32 + i32` ist dagegen ohne Cast ungültig.
+- `+`, `-`, `*`, `**`, Updates und Bitoperationen normalisieren modulo 2^N; Integerüberlauf löst bei diesen Operatoren keinen Trap aus.
+- Signed Division rundet zur Null. Division oder Rest durch Null sowie signed `MIN / -1` oder `MIN % -1`: Status 70.
+- `**` nur für Integer; negativer signed Exponent: Status 75. `0 ** 0` ergibt 1. Unäre Operatoren binden stärker als `**` (anders als in JS). Schreibe `-(2 ** 2)` für −4.
+- Die Shift-Distanz wird nach der gemeinsamen Ergebnisbreite auf die unteren log2(N) Bits maskiert. `>>` bei signed arithmetisch, bei unsigned logisch; `>>>` immer logisch. Der Ergebnistyp behält seine Signedness.
+- Floats: Operatoren `+ - * /` und Vergleiche; beide Operanden müssen exakt denselben Float-Typ haben. Division durch Null folgt IEEE-Verhalten; NaN ist ungeordnet (Vergleiche außer `!=` falsch).
+- `char` lässt sich mit `char` vergleichen, aber nicht direkt arithmetisch verwenden. Stringgleichheit ist bytegenau; nur `==`/`!=`, kein lexikografisches `<`.
+- `!`, `&&` und `||` erwarten bool. Für `bedingung ? a : b` müssen beide Zweige denselben Nicht-void-Typ haben, auch wenn nur einer ausgewertet wird.
+
+### 6.3 Zuweisung und Updates
+
+```bjs
+function main(): i32 {
+    let n = 5;
+    print(n++); // 5, n danach 6
+    print(++n); // 7
+    n += 3;
+    n *= 2;
+    n -= 1;
+    print(n);   // 19
+    let s = "Bit";
+    s += "JS";
+    print(s);
+    return 0;
+}
+```
+
+`=` und `+= -= *= /= %= **= &= |= ^= <<= >>= >>>=` sind Anweisungen, keine Ausdrücke. Sie arbeiten mit einer benannten, veränderbaren lokalen Bindung (auch Parameter). Seit 0.0.12 werden auch verkettete Feld-/Indexpfade für einfache und Compound-Zuweisungen unterstützt (Kapitel 19/20). Die normale Operatorpromotion gilt; das Ergebnis muss anschließend verlustfrei zum Bindungstyp passen. Bei `u8` also z. B. `n += 1u8`, nicht `n += 1`. `string += string` ist ebenfalls möglich.
+
+`++`/`--` sind auch in Ausdrücken möglich, allerdings nur für mutable Integer-Bindungen. Postfix liefert den alten Wert, Präfix den neuen. Kein Update von Stringindex, char oder Float. Für Integer-Felder/-Elemente seit 0.0.12 Postfix-Anweisung oder for-Update, aber kein Pfad-Update-Ausdruck; const-Klassenreferenzen erlauben Objektmutation.
+
+## 7. Kontrollstrukturen
+
+Bedingungen müssen bool sein. Blöcke mit geschweiften Klammern sind obligatorisch, auch bei einer einzigen Anweisung.
+
+```bjs
+function main(): i32 {
+    let points = 75;
+    if (points >= 90) {
+        print("Sehr gut");
+    } else if (points >= 50) {
+        print("Bestanden");
+    } else {
+        print("Nicht bestanden");
+    }
+    for (let i = 0; i < 5; i++) {
+        if (i == 2) { continue; }
+        if (i == 4) { break; }
+        print(i);
+    }
+    let count = 2;
+    while (count > 0) {
+        print(count--);
+    }
+    do {
+        print("Mindestens einmal");
+    } while (false);
+    return 0;
+}
+```
+
+- `if` prüft die Bedingung, `else if` erlaubt weitere Bedingungen, `else` ist optional.
+- `while` prüft vor dem Schleifenkörper und kann nullmal laufen.
+- `do { ... } while (bedingung);` prüft danach; mindestens ein Durchlauf.
+- `for (init; bedingung; update) { ... }`: Initialisierung einmal, Bedingung vor jedem Durchlauf, Update nach jedem Durchlauf. Initialisierung, Bedingung und Update dürfen leer sein; leere Bedingung bedeutet `true`. Die Init-Bindung ist nur im Schleifenscope gültig.
+- `break` beendet die innerste Schleife, `continue` startet den nächsten Durchlauf (bei `for` zuerst Update). Außerhalb einer Schleife sind beide unzulässig.
+
+## 8. Funktionen
+
+```bjs
+function add(a: i32, b: i32): i32 {
+    return a + b;
+}
+
+function factorial(n: u64): u64 {
+    if (n <= 1u64) {
+        return 1u64;
+    }
+    return n * factorial(n - 1u64);
+}
+
+function greet(name: string): void {
+    print(`Hallo ${name}!`);
+}
+
+function main(): i32 {
+    greet("Ada");
+    print(add(20, 22));
+    print(factorial(10u64));
+    return 0;
+}
+```
+
+Ausgabe: `Hallo Ada!`, `42`, `3628800` (jeweils eine Zeile).
+
+- Signatur: `function name(parameter: Typ, ...): Rueckgabetyp { ... }`.
+- Funktionen müssen vor ihrer Verwendung definiert sein. Direkte Rekursion ist zulässig; wechselseitige Rekursion/Forward-Deklarationen sind noch nicht möglich.
+- Dynamisch verwaltete Parameterliste (durch Frame-/Stackgrenzen begrenzt). Übergabe nach Wert; Strings teilen immutable Inhalte über verwaltete Handles, Arrays haben Wertsemantik (intern Copy-on-Write). Argumente werden links nach rechts ausgewertet.
+- Eine nicht-void-Funktion muss auf allen statisch nachweisbaren Pfaden einen passenden Wert zurückgeben. Eine Schleife zählt konservativ nicht als garantierte Rückgabe.
+- `void`-Funktionen dürfen `return;` schreiben oder am Blockende zurückkehren.
+- Es gibt keine Überladung, optionalen Parameter, Variadics, verschachtelten Funktionen, Closures oder Funktionspointer.
+- `main` beendet den Prozess: Linux beobachtet die unteren 8 Bit des Exitcodes, Windows die unteren 32 Bit. `main(): void` liefert Status 0.
+
+## 9. Strings und Unicode
+
+`string` ist ein immutable UTF-8-Wert. Stringlänge und Indizes beziehen sich auf Unicode-Skalarwerte (Codepoints, nicht Grapheme und nicht UTF-16-Codeunits wie in JavaScript). `char` ist ein einzelner Unicode-Skalar. Ein zusammengesetztes Emoji oder Buchstabe mit separatem Kombinationszeichen kann aus mehreren Skalaren bestehen.
+
+### 9.1 Länge, Index und Verkettung
+
+```bjs
+function main(): i32 {
+    let s = "A🌍ä";
+    print(s.length);       // 3 Skalare
+    print(s.byteLength);   // 7 UTF-8-Bytes
+    print(s[1]);           // 🌍 (char)
+    print(s.charAt(1));    // 🌍 (string)
+    print(s.slice(1, 3));  // 🌍ä
+    print("Hallo" + " Welt");
+    return 0;
+}
+```
+
+Zwei Strings lassen sich mit `+` verketten. `"Wert: " + 42` ist nicht erlaubt; benutze `"Wert: " + (42).toString()` oder Interpolation.
+
+### 9.2 Vollständige Liste der Stringoperationen
+
+| Operation | Rückgabe | Verhalten / Beispiel |
+|---|---|---|
+| `s.length` | i64 | Anzahl Unicode-Skalare |
+| `s.byteLength` | i64 | UTF-8-Byteanzahl ohne Terminator |
+| `s.size()` | i64 | Wie byteLength |
+| `s[i]` | char | Skalar am Index i, 0-basiert |
+| `s.charAt(i)` | string | Ein Skalar als String |
+| `s.substring(a,b)` | string | Halboffener Bereich [a,b), b exklusiv |
+| `s.slice(a,b)` | string | Alias für substring, keine negativen Indizes |
+| `s.includes(t)` | bool | Enthält exakten Text t |
+| `s.contains(t)` | bool | Alias für includes |
+| `s.startsWith(t)` | bool | Beginnt mit t |
+| `s.endsWith(t)` | bool | Endet mit t |
+| `s.indexOf(t)` | i64 | Erster Trefferindex, −1 wenn nicht gefunden |
+| `s.lastIndexOf(t)` | i64 | Letzter Trefferindex, auch überlappende Treffer |
+| `s.replace(t,r)` | string | Ersetzt ersten exakten Treffer |
+| `s.replaceAll(t,r)` | string | Ersetzt alle nicht überlappenden Treffer von links nach rechts |
+| `s.repeat(n)` | string | Wiederholt n-mal, n ≥ 0 |
+| `s.padStart(n,p)` | string | Füllt links bis mindestens n Skalare mit p auf |
+| `s.padEnd(n,p)` | string | Füllt rechts bis mindestens n Skalare mit p auf |
+| `s.split(separator)` | string[] | Literal aufteilen, leere Felder erhalten; leerer Separator → Unicode-Skalare |
+| `s.trim()` | string | Unicode-Leerraum an beiden Enden entfernen |
+| `s.trimStart()` | string | Leerraum links entfernen |
+| `s.trimEnd()` | string | Leerraum rechts entfernen |
+| `s.toUpperCase()` | string | Volle Unicode-Großschreibung |
+| `s.toLowerCase()` | string | Volle Unicode-Kleinschreibung |
+| `s.toString()` | string | Identischer Textwert |
+
+Alle Textargumente müssen `string` sein. Index-, Zähl- und Bereichsargumente erwarten `i64` oder einen verlustfrei implizit nach i64 konvertierbaren Integer. Ungültige Indizes/Bereiche, negative Repeat-/Pad-Anzahlen und Größenüberschreitungen führen zu Status 72. Grenzen: `0 <= a <= b <= s.length` bei substring/slice; Index `0 <= i < s.length`.
+
+Sonderfälle: leeres Suchmuster bei `indexOf` ergibt 0, bei `lastIndexOf` die Länge; `replace("", r)` fügt r am Anfang ein, `replaceAll("", r)` an jeder Skalargrenze einschließlich Anfang/Ende. Leerer Präfix/Suffix gilt als Treffer. Padding benötigt ein explizites Füllargument; leerer Fülltext oder bereits ausreichende Länge lässt den Wert unverändert. Fülltext wird auf Skalargrenzen gekürzt. Suchen/Ersetzen sind literal, keine regulären Ausdrücke.
+
+### 9.3 Methodenbeispiele
+
+```bjs
+function main(): i32 {
+    let text = "  Straße  ";
+    print(text.trim().toUpperCase());    // STRASSE
+    print("BitJS".toLowerCase());        // bitjs
+    print("BitJS".includes("Bit"));      // true
+    print("BitJS".startsWith("B"));      // true
+    print("BitJS".endsWith("JS"));       // true
+    print("banana".indexOf("na"));       // 2
+    print("banana".lastIndexOf("na"));   // 4
+    print("🌍x🌍".replace("🌍", "★")); // ★x🌍
+    print("🌍x🌍".replaceAll("🌍", "★")); // ★x★
+    print("ab".repeat(3));               // ababab
+    print("7".padStart(3, "0"));        // 007
+    print("7".padEnd(3, "."));          // 7..
+    return 0;
+}
+```
+
+Die Groß-/Kleinschreibung verwendet Unicode 15.0.0 Default Case Mappings inklusive Zeichenexpansion und Final Sigma, unabhängig von der Spracheinstellung. `ß` kann z. B. zu `SS` werden. Es gibt keine automatische Normalisierung, kein locale-spezifisches Casing und keine Graphemsegmentierung. `a == b` vergleicht UTF-8 bytegenau; NUL-Bytes innerhalb von Strings sind erlaubt und werden mitverglichen.
+
+### 9.4 Template-Strings
+
+```bjs
+function main(): i32 {
+    let name = "Ada";
+    let n = 21;
+    print(`Hallo ${name}, Ergebnis: ${n * 2}`);
+    print(`Bool: ${true}, Zahl: ${3.125}, Zeichen: ${'🌍'}`);
+    print(`Zeile 1
+Zeile 2`);
+    return 0;
+}
+```
+
+Backticks erlauben Interpolation mit `${ausdruck}` und physische Zeilenumbrüche. Eingebettete Ausdrücke werden einmal von links nach rechts ausgewertet. Auch Funktionsaufrufe und verschachtelte Templates sind möglich. Primitive Werttypen (keine gesamten Arrays) werden nach `.toString()`-Semantik umgewandelt; `void` ist ausgeschlossen. Backtick und Dollar lassen sich per Backslash maskieren.
+
+### 9.5 Automatische Speicherverwaltung
+
+```bjs
+function main(): i32 {
+    let original = "BitJS";
+    let alias = original;
+    original = original.toUpperCase();
+    print(alias);    // BitJS
+    print(original); // BITJS
+    return 0;
+}
+```
+
+Stringmethoden ändern nicht den ursprünglichen Inhalt. Ein neuer Textwert kann neue Heapdaten belegen; einfache Kopien teilen einen Handle. Der Compiler verwaltet Referenzen automatisch und gibt Texte bei Zuweisungen und Scope-Enden sowie `return`, `break`, `continue` frei. Es gibt weder manuelles `free()` noch einen tracing Garbage Collector. Die aktuelle Referenzzählung ist single-threaded; keine atomaren Referenzen oder Thread-Sicherheit. Maximal 64 MiB pro dynamischem String. Normales Programmende prüft die Runtime-Ownership-Invariante. Dies ist kein formaler Nachweis vollständiger Speichersicherheit.
+
+## 10. Eingabe und Ausgabe
+
+| Builtin | Rückgabe | Funktion |
+|---|---|---|
+| `print(expr);` | Anweisung | Einen Wert mit LF ausgeben |
+| `write(expr);` | Anweisung | Einen Wert ohne LF ausgeben |
+| `read()` | string | Ganze Textzeile aus stdin lesen |
+| `readChar()` | char | Nächsten Unicode-Skalar lesen |
+| `readInt()` | i64 | Dezimal-Ganzzahl aus ganzer Zeile lesen |
+| `readFloat()` | f64 | Gleitkommazahl aus ganzer Zeile lesen |
+| `eof()` | bool | Eingabeende prüfen, ohne Daten zu verbrauchen; kann blockieren |
+
+`print`/`write` akzeptieren genau einen primitiven Nicht-void-Wert (kein ganzes Array); mehrere Werte können mit einem Template ausgegeben werden. Alle fünf Eingabebuiltins erwarten genau null Argumente. Prompts über `write`, nicht `read("Prompt")`.
+
+```bjs
+function main(): i32 {
+    write("Dein Name: ");
+    let name = read();
+    write("Dein Alter: ");
+    let age = readInt();
+    write("Kommazahl (mit Punkt): ");
+    let value = readFloat();
+    write("Ein Zeichen: ");
+    let ch = readChar();
+    print(`${name}: ${age}, ${value}, ${ch}`);
+    return 0;
+}
+```
+
+Beispieleingabe (jeweils Enter): `Ada`, `25`, `3.125`, `🌍`. Ausgabe nach den Prompts: `Ada: 25, 3.125000, 🌍`.
+
+### 10.1 Eingaberegeln
+
+- `read()` entfernt LF und ein direkt davor stehendes CR. Eine leere Zeile ist ein gültiger leerer String. Eine letzte nichtleere Zeile ohne LF wird zurückgegeben; dabei bleibt ein abschließendes CR erhalten.
+- `readChar()` liest einen Skalar, nicht einen physischen Tastendruck (Terminal meist zeilenorientiert). CR, LF und NUL sind gültige Zeichen. Alle Leser teilen denselben Eingabestrom; nach `readChar()` liest `read()` den Rest der Zeile.
+- `readInt()` liest genau eine ganze Zeile. Nach ASCII-Whitespace-Trim gilt `[+-]?[0-9]+`; keine Hex-/Binärpräfixe, kein Komma, keine mehreren Zahlen pro Zeile. Bereich signed i64.
+- `readFloat()` liest genau eine Zeile, akzeptiert z. B. `3.125`, `-0`, `.5`, `2.`, `+1e3`. Dezimalpunkt erforderlich statt Komma; kein `nan`, `inf` oder Hex. Exakte binary64-Rundung. Höchstens 768 signifikante Ziffern und Exponent ±1.000.000.
+- Ohne weitere Daten schlägt ein Leseaufruf fehl (Status 76). `eof()` erlaubt sichere Prüfung, verbraucht nichts, kann aber auf Daten bzw. EOF warten. Kein nichtblockierendes Polling.
+- Zeilenlimit: 1 MiB UTF-8 vor LF inklusive ggf. vorhergehendem CR. Ungültiges Unicode → Status 78; falsche Zahl oder Überlauf → 77; Zeile zu groß → 79. Keine Exceptions, `tryRead` oder Wiederaufnahme nach einem Eingabefehler.
+- Linux verwendet native Syscalls. Windows verwendet für echte Konsolen UTF-16-Console-APIs; bei Umleitung UTF-8-Datei-/Pipe-APIs. Die echte Windows-Praxis ist noch abzunehmen. Nur stdin/stdout, keine eigenen Dateihandles auf Sprachebene.
+
+### 10.2 Ausgabeformat
+
+`.toString()` für jeden primitiven Nicht-void-Typ ergibt den gleichen Text wie `write`; `print` fügt zusätzlich LF an.
+
+| Typ | Format |
+|---|---|
+| Integer | Exakter Dezimalwert bis einschließlich u128/i128 |
+| bool | `true`, `false` |
+| char/string | UTF-8-Inhalt einschließlich ggf. eingebetteter NULs |
+| Float | Sechs Nachkommastellen; der Nachkommateil wird mittels binärer Arithmetik skaliert und zur Null gekürzt; kein lossless Roundtrip |
+
+Float-Sonderwerte: `nan`, `inf`, `-inf`, negative Null mit Minus. Für endliche Werte mit Betrag ≥ 10^12 erscheint `<float outside fixed-format range>`. Diese Anzeigegrenze beschränkt die Ausgabedarstellung, nicht die Rechengenauigkeit.
+
+## 11. Vollständige Beispielprogramme
+
+### 11.1 Kleiner Taschenrechner
+
+Datei `calculator.bjs`. Zwei Float-Zahlen und einen Operator einlesen. Nur die Operatoren `+`, `-`, `*`, `/` sind in diesem Beispiel vorgesehen. Beachte den expliziten bool-Vergleich; das Programm benutzt nur eingebaute Funktionen.
+
+```bjs
+function main(): i32 {
+    write("Erste Zahl: ");
+    let a = readFloat();
+    write("Operator (+ - * /): ");
+    let op = read().trim();
+    write("Zweite Zahl: ");
+    let b = readFloat();
+    let result: f64 = 0.0;
+    if (op == "+") {
+        result = a + b;
+    } else if (op == "-") {
+        result = a - b;
+    } else if (op == "*") {
+        result = a * b;
+    } else if (op == "/") {
+        if (b == 0.0) {
+            print("Division durch Null!");
+            return 1;
+        }
+        result = a / b;
+    } else {
+        print("Unbekannter Operator!");
+        return 1;
+    }
+    print(`Ergebnis: ${result}`);
+    return 0;
+}
+```
+
+Eingabe `12.5`, `*`, `4` ergibt `Ergebnis: 50.000000` nach den Prompts. Eine ungültige numerische Zeile beendet die Runtime mit Status 77, nicht mit einer Eingabewiederholung.
+
+### 11.2 Fibonacci mit 128 Bit
+
+Datei `fibonacci.bjs`. Zeigt, wie größere Integer ohne Float-Verlust verwendet werden.
+
+```bjs
+function main(): i32 {
+    let a: u128 = 0u128;
+    let b: u128 = 1u128;
+    for (let i = 0; i < 100; i++) {
+        let next = a + b;
+        a = b;
+        b = next;
+    }
+    print(`F(100) = ${a}`);
+    return 0;
+}
+```
+
+Ergebnis: `F(100) = 354224848179261915075`.
+
+### 11.3 Zeilenfilter (stdin)
+
+Datei `filter.bjs`. Nimmt alle Eingabezeilen entgegen und gibt nichtleere, getrimmte Zeilen nummeriert aus.
+
+```bjs
+function main(): i32 {
+    let count: i64 = 0;
+    while (!eof()) {
+        let line = read().trim();
+        if (line.length == 0) { continue; }
+        count++;
+        print(`${count}: ${line}`);
+    }
+    return 0;
+}
+```
+
+Windows CMD:
+
+```cmd
+bin\bitjs.exe filter.bjs -o filter.exe
+filter.exe < input.txt
+```
+
+Linux:
+
+```bash
+./bin/bitjs filter.bjs -o filter
+./filter < input.txt
+```
+
+Die Umleitung erledigt die Shell, nicht BitJS. Beispieldatei `input.txt` (UTF-8): eine Zeile `  Hallo  `, eine leere Zeile und eine Zeile `Welt`. Ergebnis: `1: Hallo` und `2: Welt`.
+
+## 12. Compiler-Kommandozeile
+
+```text
+bitjs [--target linux-x86_64|windows-x86_64] [-o OUTPUT] [-O0] [--emit-ir] source.bjs
+```
+
+| Option | Bedeutung |
+|---|---|
+| `source.bjs` | Eine BitJS-Quelldatei |
+| `-o OUTPUT` | Zieldatei festlegen (Zielverzeichnis muss existieren) |
+| `--target linux-x86_64` | ELF64 ausgeben |
+| `--target windows-x86_64` | PE32+ ausgeben |
+| `--target=...` | Alternative Schreibweise |
+| `-O0` / `-O 0` | Keine Optimierungsstufe über O0 verfügbar |
+| `--emit-ir` | Interne ASM-Zwischenrepräsentation ausgeben, kein eigenständiges GNU-Assemblyprogramm |
+| `--version` | Compiler-Version anzeigen |
+| `--help` / `-h` | Hilfe anzeigen |
+
+Standardziel ist das Betriebssystem des Compilers. Cross-Compilation funktioniert in beide Richtungen mit demselben Compiler, ohne die GNU-Toolchain nochmals zu starten:
+
+```cmd
+bin\bitjs.exe examples\hello.bjs --target linux-x86_64 -o hello-linux
+bin\bitjs.exe examples\hello.bjs --target windows-x86_64 -o hello.exe
+```
+
+```bash
+./bin/bitjs examples/hello.bjs --target windows-x86_64 -o hello.exe
+./bin/bitjs examples/hello.bjs --target linux-x86_64 -o hello-linux
+```
+
+Der native Compiler ist nicht Self-Hosting und noch kein allgemeiner Assembler oder Linker. `-S` und `-c` sind nur im getrennten Legacy-Pfad verfügbar, nicht im nativen Compiler 0.0.14; die Legacy-Driver benötigen externe GNU-Werkzeuge. Keine externen Objektdateien, Bibliotheken, Debug-Informationen oder Modul-Linker im nativen Modus. Bei vor der Veröffentlichung auftretenden Fehlern bleibt eine vorhandene Ausgabedatei unverändert. Die Programme nutzen unter Linux keine dynamische Bibliothek bzw. keinen ELF-Interpreter; unter Windows die normale System-DLL KERNEL32.
+
+## 13. Fehler, Grenzen und offene Funktionen
+
+### 13.1 Compilerfehler und Laufzeitfehler
+
+Compilerdiagnosen enthalten normalerweise Pfad, Zeile und Byte-Spalte, z. B. `datei.bjs:zeile:spalte: error: ...`. Syntax-, Typ- und Namensfehler werden beim Kompilieren erkannt. Backend-/Dateifehler können eigene Diagnosen verwenden. Laufzeitfehler beenden derzeit das Programm direkt mit stderr-Diagnose und Exitcode (keine Exceptions).
+
+| Code | Ursache |
+|---:|---|
+| 70 | Integerdivision/Modulo ungültig |
+| 71 | String-Ownership-Invariante oder Free fehlgeschlagen |
+| 72 | Ungültiger Stringbereich, Größe oder Allokationsfehler |
+| 73 | Ungültiger numerischer oder char-Cast |
+| 74 | Betriebssystem-I/O fehlgeschlagen |
+| 75 | Negativer signed Integer-Exponent |
+| 76 | Eingabeende bei geforderter Eingabe |
+| 77 | Ungültige Zahl oder Zahlenbereich/Ressourcengrenze |
+| 78 | Ungültige Unicode-Eingabe |
+| 79 | Maximalgröße Eingabezeile überschritten |
+| 80 | Arrayindex außerhalb der Grenzen, Allokationsfehler, leeres Pop oder nicht darstellbare Arraygröße |
+| 81 | Struct-/Objekt-Allokationsfehler oder Ownership-Invariante |
+
+Eigene Rückgabecodes aus main sind möglich; die obigen Codes sind Runtime-Traps. Betriebssystembeendigungen oder Stackoverflow können andere Codes haben.
+
+### 13.2 Aktuelle Ressourcen- und Architekturgrenzen
+
+| Ressource | Grenze seit 0.0.13 |
+|---|---|
+| Quelle, Text-IR, Compiler-Tabellen | dynamisch bis verfügbarer Speicher/Adressraum |
+| Funktions-, Parameter-, Member- und Lokal-Tabellen | dynamisch; Frame-/Code-/Stackgrenzen |
+| Nominale IDs / Arraytyp-IDs | 28 Bit Index / 30 Bit Index; Speicher begrenzt praktisch früher |
+| Aggregattiefe / Parser-Verschachtelung | 64 / 128 Stufen |
+| Logische Typgröße | bis 2^63−1 Bytes (geprüft) |
+| Lokaler Frame | max. 0x7ffffff0 Bytes, praktisch OS-Stack; Stack-Probing |
+| Erzeugter User-Code | dynamisch, signed rel32 / Imageformat-Schranke |
+| Dynamischer String | 64 MiB Inhalt |
+| Eingabezeile | 1 MiB vor LF |
+| Array | fest positiv, dynamisch ab 0; Speicher- und darstellbarer Größenbereich |
+| Float-Parser | 768 signifikante Ziffern, Exponent ±1.000.000 |
+
+Die tatsächliche Rekursionstiefe hängt vom Betriebssystem-Stack ab. Kein automatischer Stackoverflow-Recovery. Keine Produktionsfreigabe für nichtvertrauenswürdige Quellen. Technische Details: DYNAMIC-COMPILER.md.
+
+### 13.3 Noch nicht vorhanden
+
+| Bereich | Offene Funktionalität |
+|---|---|
+| Datenstrukturen | Weitere Collection-Methoden, Slices, rekursive Typdefinitionen, Union/Bitfields, Maps, nullable/Option/Result, globale Variablen |
+| Speicher | Pointer, Adressoperatoren, öffentlicher Heap-Allocator, allgemeine Referenzen/weak references, manuelle Speicherverwaltung |
+| String | `c_str`, Regex, Unicode-Normalisierung, Graphemsegmentierung, allgemeines Text-zu-Zahl-Parsing |
+| Sprache | Destruktoren, readonly, Vererbung, Polymorphie, Interfaces, Generics, Funktionsüberladung, Closures, switch, foreach, Exceptions, `??`, `?.`, allgemeine Lvalues |
+| System | Dateisystem-API, Netzwerk, Prozess-API, Threads, async/await, FFI und C-ABI |
+| Toolchain | Module/import/export, native Objektdateien/externes Linken, Debug-Infos, Optimierungsstufen, Self-Hosting und echte Windows-Abnahme |
+
+Diese Liste ist eine Abgrenzung, keine verbindliche Release-Zusage. BitJS ist aktuell gut geeignet für kleine Konsolenprogramme, algorithmische Experimente, feste Integer-Arithmetik und Unicode-Textverarbeitung. Allgemeine Systemanwendungen mit Dateien, Netzwerk oder externen Bibliotheken sind noch nicht möglich.
+
+## 14. Kompakte Grammatik
+
+Vereinfachte EBNF (Typ- und Präzedenzregeln der Kapitel oben gelten zusätzlich):
+
+```ebnf
+program     = { function | structDecl | enumDecl | classDecl } EOF ;
+classDecl   = "class" ID "{" { fieldDecl } { constructor | method } "}" ;
+fieldDecl   = ID ":" valueType [ "=" expr ] ";" ;
+constructor = "constructor" "(" [ param { "," param } ] ")" block ;
+method      = [ "function" ] ID "(" [ param { "," param } ] ")" ":" type block ;
+newExpr     = "new" ID "(" [ expr { "," expr } ] ")" ;
+root        = ID | "this" ;
+structDecl  = "struct" ID "{" ID ":" valueType ";" { ID ":" valueType ";" } "}" ;
+enumDecl    = "enum" ID ":" integerType "{" enumMember { "," enumMember } [ "," ] "}" ;
+enumMember  = ID "=" [ "-" ] INT ;
+recordLiteral = ID "{" ID ":" expr { "," ID ":" expr } "}" ;
+function    = "function" ID "(" [ param { "," param } ] ")" ":" type block ;
+param       = ID ":" valueType ;
+type        = valueType | "void" ;
+block       = "{" { stmt } "}" ;
+binding     = ("let" | "const") ID [ ":" valueType ] "=" expr ;
+assignment  = root [ path ] ("=" | "+=" | "-=" | "*=" | "/=" | "%=" | "**="
+                  | "&=" | "|=" | "^=" | "<<=" | ">>=" | ">>>=") expr ;
+path        = ( "." ID | "[" expr "]" ) { "." ID | "[" expr "]" } ;
+arrayMutation = root [ path ] "." ( "push" "(" expr ")" | "pop" "(" ")" ) ;
+update      = ("++" | "--") ID | root [ path ] ("++" | "--") ;
+call        = ID "(" [ expr { "," expr } ] ")" ;
+methodCall  = root [ path ] "." ID "(" [ expr { "," expr } ] ")" { access } ;
+inputCall   = ("read" | "readChar" | "readInt" | "readFloat" | "eof") "(" ")" ;
+stmt        = arrayMutation ";" | binding ";" | assignment ";" | update ";" | call ";" | methodCall ";" | newExpr ";" | inputCall ";"
+            | ("print" | "write") "(" expr ")" ";"
+            | "return" [ expr ] ";" | block | ifStmt
+            | "while" "(" expr ")" block
+            | "do" block "while" "(" expr ")" ";"
+            | "for" "(" [ binding | assignment | update | call | arrayMutation ] ";" [ expr ] ";"
+                [ assignment | update | arrayMutation ] ")" block
+            | "break" ";" | "continue" ";" ;
+ifStmt      = "if" "(" expr ")" block [ "else" (block | ifStmt) ] ;
+expr        = unary { binaryOp unary } [ "?" expr ":" expr ] ;
+unary       = ("+" | "-" | "!" | "~") unary | (primary | update) { access } ;
+primary     = recordLiteral | arrayLiteral | INT | FLOAT | CHAR | STRING | template | "true" | "false"
+            | ID | "this" | newExpr | call | inputCall | "(" expr ")"
+            | "cast" "<" type ">" "(" expr ")"
+            | ("sizeof" | "alignof") "(" type ")" ;
+access      = "." ("length" | "byteLength" | ID [ "(" [expr {"," expr}] ")" ])
+            | "[" expr "]" ;
+arrayLiteral = "[" [ expr { "," expr } ] "]" ;
+template    = BACKTICK rawSegment { "${" expr "}" rawSegment } BACKTICK ;
+```
+
+`valueType` sind alle primitiven Werttypen und Aliase aus Kapitel 4 oder T[N]/T[] (Kapitel 16/17) oder deklarierte nominale Struct-/Enum-/Klassentypen (Kapitel 18/20), nicht `void`. Typsuffixe wiederholbar; Arrayelemente und Structfelder können alle Werttypen außer void enthalten (Kapitel 19). `binaryOp` sind die Binäroperatoren aus Kapitel 6. Es handelt sich nicht um die interne Parser-Implementierung, sondern eine Sprachübersicht.
+
+Reservierte Wörter: `function`, `struct`, `enum`, `class`, `constructor`, `this`, `new`, `public`, `private`, `protected`, `static`, `let`, `const`, `return`, `if`, `else`, `while`, `for`, `do`, `break`, `continue`, `true`, `false`, `print`, `write`, `read`, `readChar`, `readInt`, `readFloat`, `eof`, `i8`, `i16`, `i32`, `i64`, `u8`, `u16`, `u32`, `u64`, `i128`, `u128`, `byte`, `short`, `int`, `uint`, `long`, `ulong`, `usize`, `isize`, `bool`, `char`, `f32`, `float`, `f64`, `double`, `string`, `void`, `cast`, `sizeof`, `alignof`, `length`, `byteLength`. Andere Methodennamen werden im Memberkontext erkannt.
+
+## 15. Quellen und Verifikation
+
+Diese Referenz basiert auf dem vorhandenen BitJS-0.0.14-Quellcode und der Sprachspezifikation, nicht auf den geplanten Features einer späteren Version. Relevante Projektdateien für Entwickler:
+
+- `docs/SPEZIFIKATION.md`: normative Semantik von Typen, Syntax, Methoden, Laufzeit.
+- `docs/EINGABE.md`: Eingabeverhalten und numerische Parser.
+- `docs/OWNERSHIP.md`: String-Lifetime und Implementierungsregeln.
+- `docs/NATIVE-BACKEND.md`: native Maschinencodeerzeugung und Binärformate.
+- `docs/WINDOWS.md`, `docs/TESTREPORT.md`, `CHANGELOG.md`: Plattformgrenzen und Teststand.
+- `examples/*.bjs`: Beispiele im Release; `tests/test_bitjs.py`, `tests/test_native_backend.py`, `tests/test_windows_native_mock.py`: optionale Entwicklerregressionen, nicht für das Kompilieren eines BitJS-Programms nötig.
+
+Release-Prüfstand 0.0.14: siehe TESTREPORT.md und das vollständige Prüfprotokoll. Echte Windows-Ausführung dieser Version bleibt offen.
+
+## 16. Feste typisierte Arrays
+
+### 16.1 Sprachvertrag
+
+```bjs
+function change(a: i32[3]): i32[3] {
+    a[0] = 99;
+    return a;
+}
+function main(): i32 {
+    let a: i32[3] = [10, 20, 30];
+    let b = change(a);
+    print(a[0]); // 10
+    print(b[0]); // 99
+    print(a.length); // 3
+    return 0;
+}
+```
+
+- **T[N]** ist ein eigenständiger statischer Werttyp. T darf jeder konkrete Werttyp außer void sein, einschließlich deklarierter Structs/Enums und verschachtelter Arrays (seit 0.0.11), seit 0.0.12 auch Klassenreferenzen. N ist ein unsuffigiertes positives Integerliteral (positive Länge innerhalb des darstellbaren Layoutbereichs). Typaliase gelten identisch. Feste T[N] sind nicht verlängerbar und nicht leer; dynamische T[] siehe DYNAMIC-ARRAYS.md. Mehrdimensionale Arrays siehe AGGREGATES.md bzw. Kapitel 19.
+- **[e1, e2, ...]** ist ein nichtleeres Arrayliteral. Länge und Elementtyp werden inferiert; die Elemente müssen nach normaler Ausdruckstypisierung genau denselben konkreten Typ haben. Auswertung einmal von links nach rechts. Keine implizite elementweise Promotion oder kontextuelle Narrowing-Bindung des Literals. `let a:i64[2]=[1i64,2i64];` ist gültig; `let a:i64[2]=[1,2];` nicht.
+- Zuweisung, Parameter, Rückgabe und bedingte Ausdrücke akzeptieren feste Arrays mit identischem Elementtyp und identischer Länge. Seit 0.0.9 ist T[N] → T[] zulässig, ab 0.0.11 rekursiv in jeder Dimension mit identischem Blatt-Typ. Kein implizites Retyping oder dynamisch → fest. Identitäts-Cast bleibt möglich.
+- **a[i]** liefert den Elementtyp. Der Index muss verlustfrei nach i64 konvertierbar sein (normale Regeln). Nullbasiert; i < 0 oder i >= N: Runtime-Fehler Status 80. Auch temporäre Arraywerte und Funktionsresultate sind lesbar. Ein string-Element kann anschließend wie jeder andere String benutzt werden, etwa `names[0].length` oder `names[0][1]`.
+- **a[i] = expr;** für benannte mutable Bindungen und ihre verschachtelten Array-/Structpfade, einschließlich Funktionsparameter. Index wird einmal, danach RHS einmal ausgewertet; Bounds-Check vor dem Schreiben, nach RHS-Auswertung. RHS muss zum Elementtyp kompatibel sein (einschließlich normaler erlaubter Literal-Konvertierung). Zulässig auch als for-Update. `const` blockiert Element- wie Ganzarrayzuweisung. Seit 0.0.12 auch Index-Compound und Postfix-Update als Anweisung/for-Update (siehe CLASSES.md).
+- **a.length** liefert i64. Kein .byteLength, Array-toString, direkte Ausgabe, Arraygleichheit, Array-Arithmetik, push/pop auf festen Arrays, sort, Slices oder Iteratoren; Elemente lassen sich einzeln ausgeben und vergleichen.
+- **sizeof(T[N])** = N * sizeof(T); **alignof(T[N])** = alignof(T). Das ist die logische Größe des Elementbereichs ohne privaten Header, nicht die tatsächliche Größe der lokalen Handle-Bindung. Noch kein öffentlicher Pointer-/FFI-Layoutvertrag.
+- Wertsemantik: `let b=a; b[0]=...` verändert a nicht. Parameter werden nach Wert übergeben und können unabhängig verändert werden. Ein zurückgegebenes Array überträgt seinen Wert; wenn Originale noch leben, werden die Daten beim Schreiben getrennt.
+
+### 16.2 Implementierung
+
+Der Typcode im Frontend ist seit 0.0.11 TARRAY (0x40000000) + Index eines internierten Arraytyps (Element-ID, Länge, logische Größe/Ausrichtung, Tiefe). Elementbreite und Länge werden statisch geprüft. Lokal-/Parameter-Slots bleiben 16 Byte; Arraywerte benutzen den niedrigen 64-Bit-Handle. Neue Parserlogik in src/arrays.s, Integration in symbols.s, expressions.s, statements.s. Die primitive Typ-Promotion bleibt unverändert. Kein AST-Umbau in diesem Release.
+
+Private Runtime-Daten (runtime/array.s), single threaded:
+
+| Offset | Feld |
+|---:|---|
+| 0 | i64 Referenzzähler (>0) |
+| 8 | u64 Länge |
+| 16 | u64 kanonischer Storage-Tag |
+| 24 | u64 Elementbreite |
+| 32 | u64 Kapazität |
+| 40 | reserviert |
+| 48 | N zusammenhängende aktive Elemente mit natürlicher Elementbreite/Ausrichtung (1/2/4/8/16) |
+
+Die Runtime allocatiert über existierende mmap/munmap (Linux) bzw. VirtualAlloc/VirtualFree (Windows), ausschließlich RW. Beim Auslesen schmaler signed Elemente wird vorzeichenerweitert. i128/u128 werden aus beiden 64-Bit-Worten gelesen bzw. geschrieben. Strings, Structs und Arrays belegen intern einen 64-Bit-Handle pro Zelle. Jede solche Zelle besitzt genau eine Referenz; beim Lesen wird der Wert retained, bevor die temporäre Arrayreferenz released wird. Kein Arrayelement ist uninitialisiert von sicherem BitJS aus zugänglich.
+
+Ein Literal erzeugt alle Werte auf dem Ausdrucksstack, dann eine vollständig initialisierte Arrayallokation; Ownership der Stackwerte wird in die Elemente übertragen. Variable Lesen retained das Array, lokale Initialisierung/Parameter/Rückgabe übernehmen den neuen owned Handle. Scope-Drops, Zuweisung, break/continue/return und verworfene Funktionsresultate releasen Arrays. Bei rc=1 schreibt die Runtime direkt, bei rc>1 erzeugt sie eine unabhängige Kopie (COW), retained dabei verwaltete Zellen und ersetzt nur die Referenz des zugewiesenen Slots. Managed-Elementzuweisung gibt zuerst die alte Zellreferenz frei und übernimmt den bereits ausgewerteten RHS-Handle. Normaler Programmabschluss prüft live_arrays, live_records sowie live_strings; Status 71 bei Verletzung. Kein Exception-Unwinding bei Traps, keine atomaren Referenzen.
+
+Sechs native Array-Runtime-Exporte seit 0.0.8; vier zusätzliche seit 0.0.9 für dynamische Arrays und Split, eingebettete Templates neu erzeugt. Die normale Kompilation startet weiterhin keine externen Buildwerkzeuge oder Interpreter. Der GNU-Legacy-Pfad unterstützt dieselbe Sprachsemantik (Version 0.0.14-oop-access-static-legacy).
+
+### 16.3 Grenzen und Fehler
+
+- Keine feste Elementzahl oder Payload-Kapazität; Adressraum, Elementbreite und Stack für Literale begrenzen die Größe, ohne private Header/OS-Seitenrundung. Stringinhalte sind separat allokiert (weiterhin bis 64 MiB je String).
+- Referenzzählung und COW sind private Implementierungsdetails. Kein allgemeiner Heap-Allocator, Pointer, ABI, Slices, Resize fester Arrays, statische globale Arrays. `split()` und dynamisches Resize siehe DYNAMIC-ARRAYS.md.
+- Bounds- oder Arrayallokationsfehler: Exitcode 80 und stderr; Array-Ownership-Fehler: 71. Quelltyp-/Längenfehler: Compile-Diagnose. COW kann zusätzliche Speicherallokation benötigen.
+- Literal benötigt temporär 16 Byte pro Element auf dem Stack. Maximale Rekursion und kombinierte temporäre Werte bleiben OS-Stack-limitiert; kein Stackoverflow-Recovery.
+- Keine Sicherheitszertifizierung. 0.0.7 Linux/Windows und 0.0.8-Funktion vom Anwender bestätigt. Die 0.0.9-Runtime wurde auf Linux, als PE32+-Cross-Build und Win64-Heap-API-Mock geprüft; echte Windows-Ausführung dieser Version offen.
+
+### 16.4 Test
+
+Linux aus vollständigem Source-Archiv:
+```sh
+./tools/build-native.sh
+./bin/bitjs examples/arrays.bjs -o arrays
+./arrays
+./tests/smoke-native.sh
+```
+
+Windows CMD:
+```cmd
+tools\build-native.cmd
+bin\bitjs.exe examples\arrays.bjs -o arrays.exe
+arrays.exe
+tests\smoke-native.cmd
+```
+
+Erwartete bytegenaue Ausgabe: examples/EXPECTED-ARRAYS.txt. Weitere Tests: sämtliche 15 Elementtypen mit Mutationen und sizeof/alignof, 6000 Elemente, COW und Selbstzuweisung, String-Ownership, Parameter/rekursive Rückgaben/Discard, Schleifen-Scope-Stress unter 64 MiB RLIMIT_AS (Linux), Input-Auswertungsreihenfolge, negative/große Indizes und Compilefehler. Win64-Heap-Mock prüft ABI/Flags, tatsächliche Allokationsfreigaben und bytegenaue Testausgabe, jedoch nicht den echten Windows-Loader oder echte WinAPI-Semantik.
+
+### 16.5 Vollständiges Beispiel
+
+```bjs
+// Fixed-length, statically typed arrays. Copies have value semantics.
+function total(values: i32[4]): i64 {
+    let result: i64 = 0;
+    for (let i = 0; i < values.length; i++) {
+        result += values[i];
+    }
+    return result;
+}
+function change(values: i32[4]): i32[4] {
+    values[0] = 100;
+    return values;
+}
+function main(): i32 {
+    let numbers: i32[4] = [10, 20, 30, 40];
+    let copy = change(numbers);
+    copy[1] = 99;
+    print(numbers[0]);
+    print(copy[0]);
+    print(copy[1]);
+    print(total(numbers));
+    print(numbers.length);
+    print(sizeof(i32[4]));
+    print(alignof(i32[4]));
+    let names = ["Anna", "Béla", "🌍"];
+    let other = names;
+    other[1] = names[0] + "!";
+    print(names[1]);
+    print(other[1]);
+    print(other[2].length);
+    let huge = [2u128 ** 100u128, 5u128];
+    print(huge[0]);
+    return 0;
+}
+```
+
+## 17. Dynamische Arrays und Split
+
+### 17.1 Sprachvertrag
+
+```bjs
+function main(): i32 {
+    let a: i32[] = [];
+    print(a.length);   // 0
+    print(a.push(10)); // 1 (neue Länge)
+    a.push(20);
+    let b = a;
+    print(b.pop());   // 20 (entferntes Element)
+    print(a.length);  // 2
+    print(b.length);  // 1
+    return 0;
+}
+```
+
+- **T[]** ist ein dynamisch langer Werttyp. T ist ein konkreter Werttyp außer void, einschließlich Structs, Enums und Arrays (seit 0.0.11), seit 0.0.12 auch Klassenreferenzen. Länge ab 0, begrenzt durch Speicher und darstellbare Allokationsgröße. Feste **T[N]** (positive Länge innerhalb des darstellbaren Layoutbereichs) behalten alle Regeln der Version 0.0.8.
+- Ein homogener nichtleerer Literalwert [e1,...,eN] hat weiterhin den inferierten festen Typ T[N]. Implizite Konvertierung T[N] → T[] ist verlustfrei und erlaubt, ab 0.0.11 rekursiv bei exakt gleichem Blatt-Typ. Umgekehrte Konvertierung oder elementweise Promotion ist nicht erlaubt. `let a:i64[]=[1i64,2i64];` ist gültig; `let a:i64[]=[1,2];` nicht.
+- **[]** ist ein untypisiertes leeres Literal, das erst in einem erwarteten T[]-Kontext typisiert und allokiert wird: Initialisierung, Ganzarray-Zuweisung, Parameter, Rückgabe oder expliziter Cast. `let a:i32[]=[];` sowie `let a=cast<i32[]>([]);` funktionieren. `let a=[];`, `let a:i32[1]=[];`, direkte Ausgabe/Indexierung von [] bleiben Fehler. Beide ternären Zweige müssen weiterhin denselben statischen Typ haben; deshalb bei gemischten festen/dynamischen Zweigen ggf. cast<T[]> nutzen. Ein ternärer Ausdruck mit zweimal [] kann im T[]-Kontext typisiert werden.
+- **cast<T[]>(fixed)** ist zusätzlich möglich (gleicher Elementtyp). cast<T[]>([]) konstruiert ein leeres dynamisches Array. Typgleichheit von T[N] und T[] bleibt falsch; kein Cast von dynamisch nach fest.
+- **a.length** liefert i64, aktuelle Länge. Indexlesen, einfache Indexzuweisung, Parameter, Rückgabe, Ganzarrayzuweisung und automatische Speicherverwaltung verhalten sich wie bei festen Arrays. Index erwartet i64 oder einen nach den normalen Regeln verlustfrei konvertierbaren Integer, gültiger Bereich 0 bis length-1.
+- **a.push(expr)** erwartet genau ein kompatibles Element, hängt es hinten an und liefert die neue Länge (i64).
+- **a.pop()** erwartet null Argumente, entfernt das letzte Element und liefert dessen Wert (T). Bei leerem Array: Laufzeitfehler 80, kein untypisiertes undefined/null.
+- push/pop sind Ausdrücke oder eigenständige Aufrufanweisungen (auch als for-Update). Mutation benötigt eine benannte mutable Wurzelbindung (Variable oder Parameter) mit dynamischem Array am Ende des Pfads; const, feste T[N], temporäre Werte und Rückgabewerte als mutierende Receiver werden abgelehnt. Beispielsweise `let b=a; b.push(1);` ändert a nicht. Bei `a.push(expr)` wird expr einmal ausgewertet, dann der aktuelle Wert der benannten Bindung geladen und verändert; `a.push(a.pop())` ist damit definiert.
+- **sizeof(T[]) == 8**, **alignof(T[]) == 8** (logische Handle-Größe/Ausrichtung auf x86-64, keine dynamische Speichergrößenabfrage). Feste T[N] behalten sizeof=N*sizeof(T), alignof=alignof(T). Kein öffentlicher Pointer-/FFI-Layoutvertrag.
+- Keine direkte Ausgabe, Arraygleichheit/Arithmetik, toString, insert/remove/clear/find/map/filter/reduce/sort/join, reserve/capacity-API, automatische Schrumpfung oder Slices in dieser Version.
+
+### 17.2 String-Split
+
+```bjs
+function main(): i32 {
+    let fields = "Anna;Béla;🌍;;".split(";");
+    print(fields.length); // 5
+    for (let i = 0; i < fields.length; i++) {
+        print(`[${fields[i]}]`);
+    }
+    let scalars = "a🌍ä".split("");
+    print(scalars.length); // 3
+    print(scalars[1]); // 🌍
+    return 0;
+}
+```
+
+**s.split(separator: string): string[]**: genau ein Argument. Nichtleerer Separator wird bytegenau, nicht überlappend von links nach rechts an Unicode-Skalargrenzen gesucht. Alle Felder bleiben erhalten, auch leere Felder am Anfang/Ende oder zwischen benachbarten Separatoren. `"".split(",")` enthält genau einen leeren String. Leerer Separator teilt in Unicode-Skalare (nicht UTF-16-Codeunits, nicht Grapheme); `"".split("")` liefert ein leeres dynamisches Array. Eingebettete NUL-Bytes sind gewöhnliche Zeichen. Kein Regex, kein optionaler limit-Parameter, keine automatische Unicode-Normalisierung.
+
+Alle Resultate sind eigene verwaltete Strings in einem dynamischen Array. `split(...)[i]` und `split(...).length` dürfen direkt gelesen werden; zum push/pop zunächst in einer mutable Bindung speichern. Keine feste Feld-/Skalarzahl; bei Allokations- oder Größenfehler Status 80. Literale Suche ist naiv und kann O(n*m) benötigen. Kein allgemeines Laufzeit-/DoS-Versprechen.
+
+### 17.3 Private Implementierung
+
+- Frontend: internierte TARRAY+Index-Typen; Länge 0 dynamisch, sonst fest (seit 0.0.11). Pseudotyp TEMPTYARRAY für [] ist kein speicherbarer Werttyp; kompatible T[]-Konvertierung emittiert Allokation. Nichtleere Literale bleiben statisch typisiert. Die Benutzersicht ist Wertsemantik, die private Darstellung ist ein Handle.
+- Der gemeinsame Arrayheader wächst von 32 B (0.0.8) auf 48 B. Offsets: rc=0, len=8, elementType=16, elementWidth=24, cap=32, reserved=40, Payload=48. Alle Felder sind qwords. Payload enthält natürlich ausgerichtete kompakte Elemente. Speicher für cap*elementWidth+48 über OS. len<=cap; cap*elementWidth+48 muss als positive signed-64-Bit-Größe darstellbar sein. 0<=len für dynamische bzw. len=N für feste Werte. Nur aktive Zellen [0,len) besitzen Werte, nicht reservierte Kapazität.
+- Feste Literale beginnen mit Kapazität N; [] mit 0. Wachstum bei voller Kapazität: max(4,2*cap), mit Überlaufprüfung und exakter Mindestkapazität nahe der Adressgrenze. Einzige Referenz und freie Kapazität: push schreibt in vorhandenen Speicher. Bei Bedarf wird ein neuer Bereich angelegt; bei geteiltem Array werden aktive Zellen unabhängig kopiert, verwaltete Kindreferenzen retained. Pop verringert Länge und überträgt Ownership des entfernten Elements an den Aufrufer; keine Schrumpfung, keine doppelte Freigabe. Alte inaktive Zellen werden nicht gelesen oder gedroppt. Bei einem geteilten Array trennt Pop die Werte zunächst per COW. Array-Freigabe verwendet Kapazitätsgröße, droppt aber nur aktive Zellen.
+- Compiler lädt die benannte Slot-Referenz erst nach Push-Argumentauswertung; der Slot überträgt Ownership an Runtime und nimmt anschließend den aktualisierten Handle auf. Push-Rückgabewert i64 und Pop-Rückgabewert T werden getrennt vom Handle übertragen. Verworfenes verwaltetes Pop wird freigegeben. Normales Programmende prüft weiterhin live_arrays/live_records/live_strings.
+- Split baut ein Array mit demselben geometrischen Wachstum auf, kopiert Felder über vorhandenen UTF-8-Span-Helfer, transferiert String-Ownership in jede Zelle und gibt Quelle/Separator frei. Kein libc, kein Interpreter, keine zusätzlichen OS-Imports.
+- Native Exporte: bjs_array_empty, bjs_array_push, bjs_array_pop, bjs_string_split. Private Instruktionstabelle und Runtime-Templates aktualisiert. Der Standalone-Compiler bleibt eine einzelne native Datei, ohne Python oder externe Buildwerkzeuge im normalen Betrieb.
+
+### 17.4 Fehler und Grenzen
+
+| Fall | Diagnose |
+|---|---|
+| Leeres Array ohne Typkontext | Compilefehler |
+| Falscher Elementtyp, dynamisch → fest, const-Resize, feste Resize-Operation | Compilefehler |
+| Index außerhalb [0,len) | Runtime 80 |
+| Pop auf leerem Array | Runtime 80 |
+| Push/Split: Allokations- oder darstellbarer Größenfehler | Runtime 80 |
+| Arrayallokation fehlgeschlagen | Runtime 80 |
+| Ownership-/Free-Invariante verletzt | Runtime 71 |
+
+Dynamischer Elementbereich nach Speicherverfügbarkeit und geprüfter Größenarithmetik, Stringinhalte separat bis 64 MiB pro String. Push geometrisch amortisiert bei einzigartiger Ownership, bei COW ggf. O(n) Kopie. Kapazität bleibt nach Pop erhalten. Kein Threading, keine atomaren Referenzen, kein Exception-Unwinding, kein Stackoverflow-Recovery. Keine Produktions-/AV-Freigabe.
+
+### 17.5 Plattform- und Teststatus
+
+Der Anwender hat am 20.12.2026 nach Auslieferung von 0.0.8 gemeldet, dass die Version funktioniert. Umfang des konkreten Tests nicht angegeben; dies ergänzt die Linux-/Windows-Bestätigung von 0.0.7. 0.0.9 wurde nativ unter Linux, per PE-Cross-Build und Windows-Host-/Runtime-Mocks unter Linux geprüft; erneute reale Windows-Ausführung der neuen Version noch offen.
+
+Beispiel: examples/dynamic-arrays.bjs; bytegenaue Ausgabe examples/EXPECTED-DYNAMIC-ARRAYS.txt. Linux: ./tools/build-native.sh, ./tests/smoke-native.sh. Windows CMD: tools\build-native.cmd, tests\smoke-native.cmd. Details: TESTREPORT.md.
+
+### 17.6 Vollständiges Beispiel
+
+```bjs
+// Dynamic arrays are typed, with the same independent value copies as T[N].
+function collect(): string[] {
+    let parts: string[] = [];
+    parts.push("Bit" + "JS");
+    parts.push("🌍");
+    return parts;
+}
+function main(): i32 {
+    let numbers: i32[] = [];
+    print(numbers.length);
+    print(numbers.push(10));
+    numbers.push(20);
+    numbers.push(30);
+    let copy = numbers;
+    print(copy.pop());
+    copy[0] = 99;
+    print(numbers[0]);
+    print(copy[0]);
+    print(copy.length);
+    print(numbers.length);
+    let fixed = [1, 2];
+    let dynamic: i32[] = fixed;
+    dynamic.push(3);
+    print(fixed.length);
+    print(dynamic.length);
+    let names = collect();
+    print(names.pop());
+    print(names[0]);
+    let fields = "Anna;Béla;🌍;;".split(";");
+    print(fields.length);
+    for (let i = 0; i < fields.length; i++) {
+        print(`[${fields[i]}]`);
+    }
+    let scalars = "a🌍ä".split("");
+    print(scalars.length);
+    print(scalars[1]);
+    let wide: u128[] = [1u128];
+    wide.push(2u128 ** 100u128);
+    print(wide.pop());
+    print(wide.length);
+    return 0;
+}
+```
+
+### Historische Handbuchprüfung 0.0.9
+
+Alle 21 vollständigen bjs-Beispiele wurden mit leerem PATH für Linux und Windows kompiliert. Alle 21 Linux-Programme lieferten Exitcode 0 ohne stderr. Die vorherigen Beispiele waren in früheren Releases geprüft; neue dynamische Ergebnisse stimmen mit den dokumentierten Kommentaren und der Referenzausgabe überein. Windows-Ausgaben kompiliert, nicht unter echtem Windows ausgeführt.
+
+
+## 18. Structs und Enums
+
+### Zweck und Sprachvertrag
+
+BitJS soll objektorientiert werden, nicht nur eine prozedurale Sprache bleiben. Dieser Meilenstein ergänzt nominale Typidentität, deklarierte Felder, natürlich ausgerichtete Layouts und deterministische Ownership strukturierter Werte. **Structs sind Werttypen, keine Klasseninstanzen.** Seit 0.0.12 existieren referenzartige Objekte mit Konstruktoren und Methoden. Destruktoren, Zugriffsschutz, Vererbung und Interfaces folgen.
+
+```bjs
+enum Role: u8 { Guest = 0, Member = 1, Admin = 2 }
+
+struct Person {
+    active: bool;
+    age: i32;
+    name: string;
+    role: Role;
+}
+
+function promote(p: Person): Person {
+    p.role = Role.Admin;
+    return p;
+}
+
+function main(): i32 {
+    let a = Person {
+        active: true,
+        age: 23,
+        name: "Anna 🌍",
+        role: Role.Member
+    };
+    let b = promote(a);
+    b.name = "Béla";
+    print(a.name);
+    print(a.role == Role.Member);
+    print(b.name);
+    print(cast<u8>(b.role));
+    print(sizeof(Person));
+    print(alignof(Person));
+    return 0;
+}
+```
+
+Ausgabe: Anna 🌍, true, Béla, 2, 24, 8 (je eine Zeile).
+
+- Deklarationen stehen auf Dateiebene, vor der ersten Verwendung; Funktionen können zwischen Typdeklarationen stehen. Die bestehenden Funktionen werden weiterhin in Quellreihenfolge kompiliert. Typnamen sind in einer separaten globalen Typnamenstabelle, doppelte Typnamen werden abgewiesen. Lokale Namen haben bei Werteausdrücken Vorrang; einen Typnamen daher nicht mit einer lokalen Bindung verdecken, wenn man seine Literale verwenden möchte.
+- Nominale Typdeklarationen und Membertabellen wachsen nach Bedarf. Structs und Enums benötigen mindestens einen Member. Keine leeren Typen, Forward-Declarations oder generischen Typen. struct und enum sind reserviert. Membernamen folgen den normalen ID-Regeln, keine reservierten Wörter.
+- Seit 0.0.11 sind Structfelder und Arrayelemente alle konkreten Werttypen außer void, einschließlich bereits deklarierter Structs, Enums und verschachtelter Arrays; seit 0.0.12 auch Klassenreferenzen. Keine rekursiven Typen, Union, Bitfields, Tuple oder Pointer. Siehe AGGREGATES.md/Kapitel 19.
+- Konstruktion: `Type { field: expr, ... }`. Alle Felder genau einmal in ihrer Deklarationsreihenfolge; kein ausgelassenes Feld und kein abschließendes Komma. Ausdrücke genau einmal von links nach rechts; normale verlustfreie Integer-/Literal-Konvertierungen. Structdeklarationen selbst benötigen kein abschließendes Semikolon nach der schließenden Klammer; Felder enden mit Semikolon.
+- `value.field` liest aus einer beliebigen Struct-Expression, auch Rückgabe oder temporärem Literal. Folgezugriffe auf den Feldwert (z.B. `p.name.length`) sind möglich.
+- `binding.field = expr;` an einer benannten mutable Wurzelbindung und verketteten Feld-/Indexpfaden; keine Mutation von const oder temporären Lvalues, seit 0.0.12 auch Compound-Assignment und Postfix-Inkrement/Dekrement als Anweisung/for-Update. RHS wird vollständig ausgewertet, bevor der aktuelle Slotwert verändert wird.
+- `let b = a;`, Parameter, Rückgabe, Ganzstructzuweisung und gleichartige ternäre Zweige erhalten unabhängige Wertsemantik. Kein impliziter oder expliziter Cast zwischen unterschiedlichen Structtypen, auch wenn Felder und Layout gleich sind. Identitätscast ist möglich. Keine Struct-Gleichheit, Arithmetik, Direktdruck, toString/Interpolation. Felder einzeln verwenden.
+
+### Enums
+
+```bjs
+enum Status: i8 { Error = -1, Idle = 0, Ready = 1 }
+
+function check(s: Status): bool {
+    return s == Status.Ready;
+}
+
+function main(): i32 {
+    const s: Status = Status.Ready;
+    print(check(s));
+    print(cast<i8>(Status.Error));
+    print(sizeof(Status));
+    return 0;
+}
+```
+
+Ausgabe: true, -1, 1.
+
+- Expliziter underlying-Typ: i8/i16/i32/i64/u8/u16/u32/u64 bzw. entsprechende primitive Aliase. Keine 128-Bit-Enums, keine Float-/String-Enums.
+- Jede Variante benötigt einen expliziten Integerliteralwert, optional mit vorangestelltem Minus. Dezimal/hex/binär/oktal nach Lexerregeln. Der Lexer prüft die Magnitude eines Suffixes; danach prüft die Deklaration den mathematischen vorzeichenbehafteten Wert auf Darstellbarkeit im underlying-Typ. Für große Magnituden (z.B. signed i64-Minimum) `-9223372036854775808u64` verwenden. Kein allgemeiner konstanter Ausdruck, kein Auto-Inkrement, keine doppelten Werte oder Namen. Abschließendes Komma erlaubt.
+- `Type.Variant` liefert Wert vom nominalen Typ, kein Integer. Zwei unterschiedlich benannte Enums bleiben inkompatibel, auch bei gleicher Repräsentation. Nur Zuweisung/Argument/Return desselben Typs, Identitätscast, `==` und `!=` desselben Typs, bedingte Ausdrücke mit identischen Zweigtypen. Kein <, >, Bit-/Arithmetik, ++/--, impliziter Integercast, Cast aus Integer in Enum oder zwischen Enums. Expliziter Cast zum exakt deklarierten underlying-Typ ist erlaubt; anschließend normale numerische Operationen möglich. Direkter Druck/Interpolation ist verboten. Enum-Ausgabe z.B. `print(cast<u8>(Role.Member));`.
+- Enumwerte werden ungeboxt gespeichert; Größe und Ausrichtung wie underlying-Typ. Es gibt keine Runtime-Allokation nur für ein Enum.
+
+### Natürliches Layout
+
+Feldreihenfolge unverändert. Jedes Feld beginnt am nächsten Vielfachen seiner logischen Ausrichtung; Gesamtlänge wird auf die maximale Feldausrichtung aufgerundet. String ist ein 8-Byte-Handle, 128-Bit-Typen haben 16 Byte und Ausrichtung 16. Bool/u8/i8 = 1, i16/u16 = 2, i32/u32/char/f32 = 4, i64/u64/f64 = 8. Enumfelder wie underlying. `sizeof(Person)` ist die logische Payloadgröße, nicht der Heapheader oder Frame-Slot. Seit 0.0.11 speichert die private tatsächliche Payload verschachtelte Aggregate als 8-Byte-Handles. `alignof(Person)` liefert die maximale Feldausrichtung.
+
+| Person-Feld | Offset | Größe | Ausrichtung |
+|---|---:|---:|---:|
+| active | 0 | 1 | 1 |
+| age | 4 | 4 | 4 |
+| name | 8 | 8 | 8 |
+| role | 16 | 1 | 1 |
+| Gesamt | – | 24 | 8 |
+
+Padding: Bytes 1–3 und 17–23. Physische und logische Layoutgrößen werden mit geprüften 64-Bit-Operationen berechnet. Compiler-/Runtime-Layout ist noch **kein öffentliches C-/SysV-/MSVC-ABI**. Keine Adressoperatoren oder Feld-Offset-Builtin.
+
+### Private Implementierung
+
+- src/records.s: nominale Typcodes TENUM=0x10000 + Deklarationsindex bzw. TSTRUCT=0x20000 + Index, getrennt von TARRAY. Deklarationstabelle (64 × 128 Bytes) und Membertabelle (64 × 32 × 32 Bytes) im Compiler-BSS. Eine Deklaration wird erst nach Abschluss sichtbar. Feldtypen und kanonische Speicher-Tags werden getrennt gespeichert. Enumvarianten speichern kanonische 64-Bit-Werte; Range-/Duplikatprüfung im Compiler. Keine Typnamenauflösung durch Runtime.
+- Layoutdeskriptoren werden als Bytefolge in der RX-BitJS-Codesektion ausgegeben: drei u64-Wörter für physische Payloadgröße, Feldzahl und Alignment/Flags; pro Feld u64 Offset und u64 gepackter Storage-Tag (Bits 0–7)/Breite (Bits 8–15). Ein Sprung überspringt Descriptorbytes. Auflösung per RIP-relativem Label durch beide Backends, keine absoluten Adresskonstanten im Code. Descriptor wird im Runtimeheader gespeichert.
+- Structheap: Offset 0 = 64-Bit RC, +8 = Descriptorpointer, +16 = natürlich ausgerichtete Payload. OS-Seitenallokation via mmap/VirtualAlloc; 16-Byte-Startausrichtung. Header ist privat. Frame-/Argument-Slot bleibt 16 Byte (Handle in RAX, high word unbenutzt). Felder nutzen kompakte kanonische Primitive-Repräsentation, inklusive RDX:RAX für 128 Bit. Reuse der array_read_cell/array_write_cell-Helfer.
+- bjs_record_new konsumiert gestapelte Feldwerte, überträgt managed Besitz direkt in die Payload. bjs_record_retain/release verwalten Referenzen; letzte Freigabe dropt alle verwalteten Felder, dann OS-Speicher. bjs_record_get konsumiert den Struct-Haltegriff, behält ein gelesenes managed Feld vor Freigabe des Structs. bjs_record_set konsumiert den Slot-Haltegriff plus RHS: nur falls RC>1 wird die Payload kopiert, dabei jedes managed Feld retained, danach alte Structreferenz released; das zu ersetzende managed Feld wird released, RHS übernommen. Ergebnis ist der neue Slot-Haltegriff.
+- Compile-seitige Ownership an Symbol-, Ausdrucks-, Call-/Return- und Scope-Grenzen, inklusive Discard, break und continue. Live-Record-Zähler muss beim normalen Programmende null sein, ebenso String-/Arrayzähler. RC nicht atomar; keine Threads. Azyklische Typabhängigkeiten und Wertsemantik verhindern zyklische Heapstrukturen.
+- Laufzeitcode 81: Struct-/Objekt-Allokationsfehler oder Ownership-Invariante. Feldnamen/Typen und init-Reihenfolge sind Compilezeitprüfung. Errors terminieren; kein Exception-Unwinding. Keine Sicherheitsfreigabe.
+- Fünf neue native Exporte, ein zusätzliches statisches Instruktionsencoding (mov rcx,rsp), Descriptor-Bytes nutzen bestehenden Encoder. Compiler bleibt handgeschriebenes Assembly, ohne Python-/externe Tool-Abhängigkeit bei normaler Programmkompilation.
+
+### Tests und nächste Etappe
+
+Linux nativ, beide Zielbilder kompiliert; PE-Struktur sowie Win64-Host/Heap-API-Mocks erfolgreich. Volle Tests (optional Python), smoke-native.sh und smoke-native.cmd enthalten die neuen Beispiele, auf realem Windows noch auszuführen. Testprotokoll in TESTREPORT.md.
+
+Seit 0.0.12 sind Klassen mit eigener Referenzsemantik, new/this, Konstruktoren und Methoden implementiert; siehe CLASSES.md/Kapitel 20. Sichtbarkeit und statische Mitglieder seit 0.0.14. Nächster Fokus: readonly, weiterer Lifetime-Ausbau, Vererbung und Interfaces.
+
+
+### Historische Handbuchprüfung 0.0.10
+
+Alle 23 vollständigen bjs-Beispiele dieser Fassung für Linux und Windows mit leerem Compiler-PATH kompiliert. Alle 23 Linux-Programme mit passenden Eingabefixuren ausgeführt, Exitcode 0 ohne stderr. Die beiden neuen Beispiele liefern exakt die oben dokumentierten Ergebnisse. PE-Ausgaben nicht auf realem Windows ausgeführt.
+
+
+## 19. Verschachtelte Aggregate
+
+### Sprachvertrag
+
+Der Entwicklervertrag erweitert 0.0.10 um beliebig kombinierbare, aber azyklische Wertaggregate bis zur dokumentierten Tiefengrenze. Seit 0.0.12 kommen Klassen als Referenztypen hinzu; siehe CLASSES.md bzw. Kapitel 20.
+
+```bjs
+enum Role: u8 { Guest = 0, Admin = 1 }
+struct Position { x: f64; y: f64; }
+struct Player {
+    position: Position;
+    name: string;
+    roles: Role[];
+}
+function main(): i32 {
+    let players: Player[] = [];
+    players.push(Player {
+        position: Position { x: 10.0, y: 20.0 },
+        name: "Max",
+        roles: []
+    });
+    let other = players;
+    other[0].position.x = 50.0;
+    other[0].roles.push(Role.Admin);
+    print(players[0].position.x);
+    print(other[0].position.x);
+    print(players[0].roles.length);
+    print(cast<u8>(other[0].roles.pop()));
+    return 0;
+}
+```
+
+Ausgabe: 10.000000, 50.000000, 0, 1 (jeweils eine Zeile).
+
+- Structfelder und Arrayelemente können alle konkreten Werttypen außer void enthalten, einschließlich zuvor deklarierter Structs, Enums und verschachtelter Arrays sowie seit 0.0.12 Klassenreferenzen. Keine zyklischen oder vorwärts referenzierten Typen: nominale Typen müssen vor ihrer Verwendung vollständig deklariert sein, auch innerhalb dynamischer Arrays. Das schließt self/Mutual-Recursion in Structdeklarationen aus.
+- Structliteral vollständig, exakt in Deklarationsreihenfolge. Arrayliteral homogen, jedes Element muss denselben inferierten Typ haben. Nonempty literal [e1,...,eN] hat statischen Typ T[N].
+- Suffixe werden links nach rechts gebunden: i32[3][2] ist ein äußeres Array mit 2 Elementen vom Typ i32[3]. Index zuerst äußere Dimension. i32[][] ist dynamisches Array dynamischer Arrays; Mischformen i32[3][] (dynamisch viele feste Dreierzeilen), i32[][2] (zwei dynamische Zeilen). Keine besondere Matrix-/Tensor-Runtime, alle Werte typisiert und RC/COW.
+- Eine verlustfreie Array-Konvertierung darf an jeder Dimension feste Länge beibehalten oder von fest zu dynamisch wechseln; Blatt-Typen bleiben exakt identisch nominal bzw. primitiv. Kein dynamisch→fest, keine Änderung fester Länge und keine elementweise numerische Promotion. Die Konvertierung verändert keinen Speicher: kopierte Werte behalten Wertsemantik durch COW.
+- [] bleibt ein untypisierter Pseudowert bis zum erwarteten dynamischen T[]-Kontext (Feldinitialisierung, Zuweisung, Parameter, Return, push-Argument, Cast). Innerhalb eines nichtleeren Arrayliterals muss jedes leere Element explizit getypt werden, z.B. cast<i32[]>([]). Heterogene feste Zeilenlängen müssen einzeln dynamisch gecastet werden.
+- Enumarray-Zellen verwenden die kanonische Repräsentation des underlying Integer, aber statische Typidentität bleibt nominal. Unterschiedliche Enums mit gleicher Repräsentation sind inkompatibel.
+
+### Mehrdimensionale Arrays
+
+```bjs
+function main(): i32 {
+    let fixed: i32[3][2] = [[1, 2, 3], [4, 5, 6]];
+    let dynamic: i32[][] = fixed;
+    dynamic[0].push(7);
+    dynamic[1][0] = 99;
+    print(fixed[1][0]);
+    print(dynamic[1][0]);
+    print(dynamic[0].length);
+    print(sizeof(i32[3][2]));
+    print(alignof(i32[3][2]));
+
+    let ragged: i32[][] = [
+        cast<i32[]>([1]),
+        cast<i32[]>([2, 3]),
+        cast<i32[]>([])
+    ];
+    ragged[2].push(42);
+    print(ragged[2][0]);
+    return 0;
+}
+```
+
+Ausgabe: 4, 99, 4, 24, 4, 42.
+
+### Gekettete Zugriffe, Mutation und Evaluation
+
+- Lesezugriffe auf Structfelder/Arrayindizes sind beliebig verkettbar, auch auf temporären Resultaten. Für eine benannte Aggregat-Wurzel wird der aktuelle Wert vor den Indexausdrücken als owned Snapshot retained. Indexausdrücke genau einmal von links nach rechts; Bounds-Checks bei anschließender Traversierung. Bei allgemeinen temporären Receiver-Ausdrücken werden Index und nächster Zugriff schrittweise verarbeitet.
+- Mutation: root.field[index].field = rhs; für eine benannte mutable lokale Bindung oder Parameter. Pfadindizes einmal von links nach rechts, anschließend RHS einmal, dann Traversierung des aktuellen Root-Slot-Werts und Bounds-Checks. Seit 0.0.12 auch Compound-Zuweisung und Postfix-Update als Anweisung: alter Pfadwert aus retained Snapshot vor RHS, Schreiben gegen aktuellen Root. Const-Array/Structwurzel blockiert direkte Mutation, const-Klassenwurzel erlaubt Objektmutation. Keine Pfadzuweisung auf temporären Resultaten; Methodenaufruf auf temporärer Klasseninstanz möglich.
+- root.arrayField.push(value) und root[0].pop() sind Anweisungen oder Ausdrücke, einschließlich for-Update. Nur dynamische Zielarray-Dimension. Push liefert i64 neue Länge, Pop den entfernten statischen Elementtyp (auch Struct, Array, Enum). Verworfene managed Pop-Resultate werden released. Indexausdrücke vor Argument, dann aktuelle Root-Bindung laden; erfolgreiches Update schreibt den Root-Slot zurück. Die temporäre Snapshot-Referenz einer Resize-Expression wird vor COW freigegeben.
+- Bei jeder Mutation werden entlang des Pfads nur geteilte Wertcontainer kopiert. Klasseninstanzen sind seit 0.0.12 ausdrücklich von COW ausgenommen: deren Identität und Änderungen bleiben geteilt. Keine Benutzer-Pointer.
+
+### Layout und Grenzen
+
+Logisches sizeof/alignof: Structfelder nach ihrer logischen Ausrichtung, Gesamtlänge gerundet auf maximale Ausrichtung. Fixed T[N] = N × sizeof(T), alignof(T); Dynamic T[] = 8/8. Enums wie underlying. Ein nested Struct zählt logisch mit seinem vollen eigenen Layout. Die Größe von Strings bleibt ein 8-Byte-Handle.
+
+**Wichtig: private physische Darstellung ist bei verschachtelten Aggregaten nicht inline.** Array- und Struct-Unterwerte werden als 8-Byte-Handles gespeichert, selbst wenn ihre logische Layoutgröße größer ist. Structs haben deshalb ab 0.0.11 getrennte logische und tatsächliche Payloadgrößen/-ausrichtungen; fixed arrays von Structs haben physisch Handle-Zellen. sizeof/alignof beschreibt das logische Wertlayout, nicht die tatsächliche OS-Allokation oder C-ABI. Primitive/enum-Felder packen weiter natürlich. Öffentliche Adressen, repr(C), gepackte Structs und FFI werden später separat spezifiziert.
+
+| Grenze | Wert |
+|---|---:|
+| Nominale Typen | dynamisch, maximal 2^28 IDs |
+| Felder/Enum-Varianten je Typ | dynamisch; Stack-/Codegrenzen |
+| Unterschiedliche internierte Arraytypen | dynamisch, maximal 2^30 IDs |
+| Statische Aggregattiefe (Arrays/Structs kombiniert) | 64 |
+| Logische Größe eines Werttyps | bis 2^63−1 Bytes, Überlaufprüfung |
+| Elemente pro Arraydimension | fest positiv, dynamisch nichtnegativ; Layout-/Allokationsgrenzen |
+
+Die Tiefengrenze begrenzt die statische Typabhängigkeit und rekursive Drops. Der tatsächliche Speicherverbrauch hängt von Elementen, Sharing, Stringinhalten und OS-Seitenrundung ab. Kein allgemeines Speicherbudget oder Stackoverflow-Recovery. Bounds/Allokation/Pop leer/Growth Fehler 80, Array-Ownership 71, Struct-Allokation/Ownership 81. Ungültige Typen/Pfade, zyklische Definitionen, Depth/Size-Limit, const-Mutation und falsche Konvertierungen sind Compilefehler.
+
+### Private Compiler-/Runtime-Implementierung
+
+- src/arrays.s: TARRAY+index statt Bitpacked Element/Länge. Internierte 32-Byte-Einträge: element type ID, count (0 dynamic), logical size, logical align, depth. Exact interning; Typ-IDs nur Compiler-intern. Rekursive kompatible Konvertierung vergleicht Dimensionen bis zum Blatt. String split erhält denselben internierten Typ wie string[].
+- src/records.s: 160-Byte-Deklarationsrecord (ab 0.0.14) mit logischem Layout (+32/+40), physischem Layout (+64/+72), Depth (+80). Memberrecords behalten statischen Typ und kanonischen Storage-Tag getrennt; Offset bezeichnet physische Zelle. Descriptor seit 0.0.13: u64 Größe, u64 Anzahl, u64 Alignment/Flags und pro Feld u64 Offset/u64 gepackter Storage-Tag und Breite, RIP-relatives Label.
+- Runtime-Storage-Tags 1..16 kanonische Primitive, Enum auf underlying abgebildet; 17 Record-Handle, 18 Array-Handle. Managed tags 6 (String),17,18 werden beim Kopieren retained und bei letzter Freigabe rekursiv released. Arrayheader bleibt 48 B, Elementtypfeld ist jetzt Storage-Tag statt statischem Typ. Recordheader 16 B. Kapazität wächst geometrisch wie bisher; Pop transferiert genau eine aktive Zellreferenz. Kein Zyklus erreichbar.
+- src/arrays.s erfasst generische Pfade aus benannten Wurzeln, Compiler emittiert Index/Fieldnummern auf Stack. runtime/path.s: bjs_path_get konsumiert den retained Root-Snapshot und liest nacheinander (jeder Getter retain Kind und drop Elternwert). bjs_path_update konsumiert aktuellen Root plus RHS und optional Snapshot; detach des jeweiligen Containers, move-up des aktualisierten Kind-Handles beim Rücksprung; Resize-Ergebnis getrennt vom aktualisierten Root. Pfadmutationen nutzen nicht mehrfach die Indexausdrücke.
+- Scope-Drops, Zuweisung, Call/Return und Discard weiterhin 16-Byte-Value-Slots und RDX:RAX. Normales Programmende prüft alle live_arrays/live_records/live_strings. Keine atomare RC, kein Exception-Unwinding.
+- Zwei neue native Runtime-Exporte (81 insgesamt). 106 statische Instruktionsencodings. ELF/PE-Templates frisch erzeugt, beide Buildpfade und optionaler GNU-Legacy-Pfad aktualisiert. Keine Python-/Werkzeugprozesse bei normaler .bjs-Kompilation.
+
+### Prüfungen und Ausblick
+
+Siehe examples/aggregates.bjs, EXPECTED-AGGREGATES.txt, TESTREPORT.md und Smoke-Tests. Linux real ausgeführt, Windows PE und Win64-Mocks geprüft; echter Windows-Lauf für 0.0.11 bleibt offen. 0.0.12 ergänzt echte Klassen mit Referenzsemantik (CLASSES.md/Kapitel 20). Union/Bitfields, generische Typen, Pointer/slices/FFI, Modulgraph und formale Layout-Abnahme bleiben offen.
+
+
+### Handbuchprüfung 0.0.11
+
+Alle 25 vollständigen bjs-Beispiele dieser Fassung für Linux und Windows mit leerem Compiler-PATH kompiliert. Alle 25 Linux-Programme mit passenden Eingabefixuren ausgeführt, Exitcode 0 ohne stderr. Die beiden neuen Beispiele liefern exakt die oben dokumentierten Ergebnisse. PE-Ausgaben nicht auf realem Windows ausgeführt.
+
+## 20. Klassen und Referenzsemantik
+
+
+### 1. Deklaration und Instanziierung
+
+Klassen sind nominale, statisch typisierte Referenztypen. Sie unterscheiden sich ausdrücklich von den wertsemantischen Structs. Das Objekt wird auf dem OS-Heap angelegt, mit Referenzzählung verwaltet und bei der letzten Freigabe mitsamt seinen Feldern zerstört. Kein Garbage Collector, kein Python, kein Interpreter, keine VM.
+
+```bjs
+class Counter {
+    value: i32;
+
+    constructor(start: i32) {
+        this.value = start;
+    }
+
+    increment(): void {
+        this.value++;
+    }
+
+    get(): i32 {
+        return this.value;
+    }
+}
+
+function main(): i32 {
+    let a = new Counter(10);
+    const b = a;
+    b.increment();
+    print(a.get());
+    print(a == b);
+    print(a == new Counter(11));
+    return 0;
+}
+```
+
+Ausgabe: 11, true, false (jeweils eine Zeile).
+
+- Eine Klasse ist eine Top-Level-Deklaration: `class Name { … }`. Felder kommen vor Konstruktor und Methoden. Leere Klassen sind erlaubt.
+- Feld: `name: Typ;` oder `name: Typ = Ausdruck;`. Felder sind standardmäßig öffentlich. Seit 0.0.14 sind public/private/protected und static als Modifikatoren erlaubt; siehe OOP-ACCESS-STATIC.md.
+- Optionaler, einzelner `constructor(parameter: Typ, …) { … }` an beliebiger Position im **Methodenteil**. Kein Rückgabetyp und kein `return wert;`, wohl aber `return;`. Ohne Konstruktor ist `new Name()` der implizite parameterlose Konstruktor.
+- Instanzmethoden: `name(parameter: Typ, …): Rückgabetyp { … }` oder mit vorangestelltem `function`. Alle Methoden sind direkt/statisch aufgelöst; Methodenüberladung und virtuelle Methoden sind noch nicht vorhanden. Seit 0.0.14: statische Methoden ohne this, aufgerufen über den Klassennamen.
+- Alle Signaturen eines Methodenteils werden vor dessen Körpern erfasst. Eine Methode kann daher eine später deklarierte Methode derselben Klasse aufrufen; auch Konstruktoren und gegenseitige Rekursion. Globale Funktionen und andere nominale Typen weiterhin vor Verwendung deklarieren.
+- `this` ist ein eigener, nicht neu zuweisbarer Klassenparameter. Felder/Methoden werden über `this.field` bzw. `this.method(...)` angesprochen. Kein implizites unqualifiziertes Feld oder Methoden-Dispatch. Außerhalb eines Konstruktor-/Instanzmethodenkörpers kein `this`, insbesondere auch nicht in statischen Methoden.
+- Die Parameter-/Rückgabetypen von Methoden dürfen die gerade deklarierte Klasse selbst verwenden. Felder haben dagegen nur bereits vollständig deklarierte Typen.
+- Alle Klassenidentitäten sind nominal: zwei unterschiedliche Klassen mit identischen Feldern sind inkompatibel. Nur exakte Klassentypen sind für Zuweisung und Cast kompatibel; kein Subtyping, strukturelles Typing oder impliziter Cast. Jede Instanz entsteht ausschließlich mit `new`.
+
+### 2. Initialisierung
+
+Alle Felder eines Objekts sind vor Eintritt in den Konstruktor gültig initialisiert. Initialisierer werden pro Objekt, einmal in Felddeklarationsreihenfolge, **vor Auswertung der expliziten Konstruktorargumente** ausgeführt. Diese Reihenfolge ist bewusst spezifiziert. Feldinitialisierer können Literale, vorher deklarierte Funktionen, andere vorher deklarierte Klassen und beliebige kompatible Ausdrücke verwenden, aber weder `this`, noch Konstruktorparameter, noch lokale Variablen anderer Funktionen.
+
+| Feldtyp ohne expliziten Initialisierer | Anfangswert |
+|---|---|
+| Integer, einschließlich 128 Bit | 0 |
+| f32/f64 | +0.0 |
+| bool | false |
+| char | U+0000 |
+| string | leerer String |
+| dynamisches T[] | leeres typisiertes Array |
+| Enum, Struct, festes Array T[N], Klasse | expliziter Initialisierer erforderlich |
+
+Kein null/uninitialisierter Objektzeiger und kein vorausgesetztes Enum-Nullvariant. Jedes explizite Feld erhält seinen passenden Typ. Initialisierung darf frühere Klassen erzeugen, die Felder bleiben in einem azyklischen Typgraph. Statische Felder werden getrennt von Instanzfeldern einmal vor main initialisiert (seit 0.0.14).
+
+```bjs
+struct Location { x: i32; y: i32; }
+class Robot {
+    label: string = "Robot";
+    position: Location = Location { x: 0, y: 0 };
+    checkpoints: i32[] = [1, 2];
+    move(x: i32): Robot {
+        this.position.x += x;
+        this.checkpoints.push(this.position.x);
+        return this;
+    }
+}
+function main(): i32 {
+    let r = new Robot();
+    r.move(5).move(2);
+    print(r.position.x);
+    print(r.checkpoints.length);
+    return 0;
+}
+```
+
+Ausgabe: 7, 4.
+
+### 3. Identität und Lebensdauer
+
+- `let b = a;` bei einer Klasse kopiert die **Referenz**, nicht die Felder. Beide Variablen behalten dieselbe Instanz. `a = new C(...);` bindet nur a neu. `const b` verhindert Neuweisung der Bindung, nicht Objektmutation.
+- Klassenwerte in Parametern, Rückgaben, ternären Ausdrücken, Structfeldern, Arrays und anderen Klassenfeldern behalten ihre Identität. Receiver werden vor den Methodenargumenten ausgewertet und behalten eine eigene lebende Referenz.
+- `==` und `!=` nur zwischen demselben Klassentyp: Objektidentität, keine Feldgleichheit. Beide Operanden werden owned ausgewertet und nach dem Vergleich freigegeben.
+- Structs und Arrays bleiben COW-Wertcontainer. Ein Containercopy ist keine Deep-Clone-Operation für die darin enthaltenen *Klasseninstanzen*. Er übernimmt die Referenzen. Austausch eines Arrayelements bzw. Structfelds trennt den Container wie vorher, Mutation des referenzierten Objekts bleibt geteilt.
+- `const` an einer benannten Struct-/Arraywurzel verbietet Pfadzuweisung bzw. Resize; eine darin enthaltene Klassenreferenz kann aber gelesen und eine Methode darauf aufgerufen werden. `const` an einer Klassenwurzel (auch `this`) erlaubt Feldzuweisung, Resize und Methodenaufruf. Noch kein `readonly` in 0.0.14.
+- Die Lebensdauer ist deterministisch: behalten beim Lesen, Transfer an Parameter/Resultate/Felder, Freigabe bei Scope-Exit, frühem Return, Break/Continue, Neubindung und ungenutzten owned Resultaten. Beim letzten Release werden alle verwalteten Felder rekursiv freigegeben. Keine benutzerdefinierten Destruktoren oder weak references bisher.
+- Klassen dürfen nicht sich selbst oder einen späteren Typ als Feld enthalten, auch nicht verschachtelt über Arrays oder Structs. Diese statische Regel verhindert zyklische Referenzgraphen ohne Garbage Collection. Der Rückgabe-/Parametertyp eigener Methoden darf die Klasse sein.
+- Bei normalem Programmende müssen die Live-Zähler für Records (Structs und Objekte), Arrays und dynamische Strings null sein. Status 81 signalisiert Objekt-/Struct-Allokation oder Ownership-Verletzung. Bei fatalen Runtime-Traps kein Exception-Unwinding.
+
+### 4. Felder, Methoden und Pfadupdates
+
+- `obj.field`, `array[i].method()`, `new C().method()`, `obj.method().otherMethod()` und Feld-/Indexlesen aus temporären Rückgaben. Methoden können beliebige bereits unterstützte Typen oder void liefern. Methodenaufrufe und new dürfen als Anweisungen ihr Resultat verwerfen; es wird ggf. freigegeben.
+- Benannte Wurzel für Feld-/Indexzuweisung und push/pop weiterhin erforderlich. `obj.method().field = …;` oder `new C().field = …;` ist kein Lvalue in dieser Version. Rückgabewert zuerst binden.
+- Neu für alle benannten Aggregate: zusammengesetzte Pfadzuweisungen `+= -= *= /= %= **= &= |= ^= <<= >>= >>>=` mit denselben Binärtypregeln wie vorher; `++`/`--` als **Postfix-Anweisung oder for-Update** auf Integer-Feldern und -Elementen. Keine Präfix- oder Ausdrucksform für Pfadupdates. Normale lokale Integer-Bindungen unterstützen weiterhin beide Formen in Ausdrücken.
+- Einfache Pfadzuweisung und Resize: Wurzelsnapshot vor Indexevaluation, Indizes genau einmal von links nach rechts, RHS einmal, dann Freigabe des Snapshots, Traversierung/Mutation der aktuellen Wurzel. Compound/Postfix: vor RHS wird zusätzlich der alte Pfadwert aus dem Snapshot gelesen; beim Schreiben derselbe Indexpfad gegen aktuelle Wurzel, inklusive Bounds-Checks. Kein zweites Ausführen der Indizes. Array-/Struct-COW an wertsemantischen Eltern, kein COW an Objekteltern. Für Klassen-Snapshot gilt Referenz-, nicht tiefe Snapshot-Semantik.
+
+### 5. ABI, Layout und Grenzen
+
+- X86-64, private BitJS-ABI. Klassenreferenz: 8 Byte, `sizeof(Class)` und `alignof(Class)` jeweils 8. Das ist die Referenz-, nicht die Heapobjektgröße; kein öffentliches C-kompatibles Layout. Array- und Structfelder mit Klassentyp speichern diese Referenz.
+- Runtime-Recordheader (16 Byte): Referenzzähler + unveränderlicher Deskriptorzeiger. Felder folgen in einem privat ausgerichteten Payload; Strings, Arrays, Structs und Klassen als Handles, primitive Werte kanonisch gepackt.
+- Deskriptor: u64 physische Größe, u64 Feldanzahl, u64 Alignment/Flags; Bit 7 der Flags markiert Referenzklasse. Je Feld: u64 physischer Offset, u64 gepackter Storage-Tag/Bytebreite. Leere Objekte besitzen einen eigenen Header ohne Felder. Record-Tag 17 bleibt für Structs und Klassen gemeinsam. `record_unique` prüft das Descriptor-Flag und klont nur Wertstructs.
+- Klassen-Typ-ID 0x30000000+Deklarationsindex, Enum 0x10000000+, Struct 0x20000000+, Array 0x40000000+. Der Compiler separiert Methodennamensraum von globalen Funktionen über den Owner in F-Records. Zweipassige Signaturen verwalten auch Typen von Forward-/Mutual-Calls; Methodenkörper nutzen denselben Parser/Codegenerator wie globale Funktionen. Erste Pass überspringt Blöcke einschließlich verschachtelter Templateinterpolation, zweiter Pass validiert alle Körper.
+- `new` emittiert zunächst Call des privaten Initialisierungslabels: Feldwerte auswerten, `bjs_record_new` aufrufen. Der erzeugte Handle besitzt eine Referenz; falls Konstruktor vorhanden, retain und eigener versteckter erster Parameter. Der Konstruktor konsumiert diesen beim Funktionsende. Die zweite Referenz ist das Resultat von new. Methoden werden direkt per Label aufgerufen. 16-Byte-Value-Slots auf Stack, Return RDX:RAX.
+- Typ-, Member-, Funktions- und Parameterlisten wachsen dynamisch. Verstecktes this belegt einen zusätzlichen Argumentslot. Frame-/Adressbereich, OS-Stack und Speicherkapazität bleiben reale Grenzen. Aggregattiefe 64; Parser-/Scanner-Tiefe 128. Siehe DYNAMIC-COMPILER.md.
+- Ein zusätzlicher Runtime-Export: `bjs_record_eq` (82 insgesamt). Keine zusätzlichen Encoder-Instruktionsmuster nötig. Beide Runtime-Templatebytes aus Linux regeneriert; Windows-Bootstrap via tools/build-native.cmd benutzt den Snapshot. Keine externen Werkzeuge bei normaler Programmkompilation.
+
+### 6. Noch offen
+
+readonly, Destruktoren/RAII-APIs, null/Option, weak references, rekursive Objektgraphen, Vererbung, virtual/override, Interfaces, abstrakte Klassen, generische Typen und Modulgraph. Der aktuelle Stand implementiert Klassen, keine voll ausgebaute OOP-Sprache. Kein öffentliches FFI-ABI. Referenzzählung nicht atomar; keine Threads. Echte Windows-Ausführung 0.0.14 steht aus; PE- und Win64-ABI-Mockprüfungen siehe TESTREPORT.md.
+
+### Handbuchprüfung 0.0.12 (historisch)
+
+Alle 27 vollständigen bjs-Beispiele dieser Fassung mit leerem Compiler-PATH für Linux und Windows kompiliert. Alle 27 Linux-Programme mit passenden Eingaben ausgeführt, Exitcode 0 ohne stderr; beide neuen Klassenbeispiele mit exakt dokumentierter Ausgabe. Windows-PE-Ausgaben nicht auf echtem Windows ausgeführt.
+
+## 21. Dynamische Compilerarchitektur (0.0.13)
+
+# 0.0.13 – Dynamische Compilerarchitektur
+
+## Ziel
+
+Die Kapazitäten des frühen Prototyps sind keine Sprachsemantik. Seit 0.0.13 wachsen Quelle, interne Text-IR, native Image-Puffer, Symboltabellen, Parameterlisten und Labelinformationen nach Bedarf. Auch Arraylängen und der physische Record-Deskriptor sind erweitert. Der Compiler bleibt vollständig in handgeschriebenem x86-64 Assembly; nach einmaligem Bootstrap keine Python-, GNU-Binutils- oder externe Runtime-Abhängigkeit bei normaler Kompilation.
+
+| Ressource | 0.0.12 | 0.0.13 |
+|---|---:|---|
+| Quelltext | 256 KiB | dynamisch, 64-KiB-Lesechunks |
+| Text-IR / generierter User-Code | je 4 MiB | dynamisch; Code durch rel32-/Imageformat begrenzt |
+| Funktionen | 128 | dynamische Tabelle, stabile Funktionsrecords |
+| Parameter | 8 inkl. this | dynamische Typvektoren, Stack-/Framegrenze |
+| Lokale Bindungen | 256 | dynamische Tabelle, Stack-/Framegrenze |
+| Nominale Typen | 64 | dynamische Tabelle, 28-Bit-Index |
+| Member | 32 | dynamischer Vektor, Frame-/Codegrenze |
+| Arraytypen | 8192 | dynamisches Interning, 30-Bit-Index |
+| Arraylänge | 4096 | geprüfte 64-Bit-Größenarithmetik, Speicherverfügbarkeit |
+| Logisches Layout | 64 MiB | maximal signed 64 Bit (2^63−1 Bytes) |
+| Blocklabels / numerische Labels | je 262144 | dynamisch, quantitativ durch Speicher/Code begrenzt |
+
+## Compilerinterner Speichervertrag
+
+- src/memory.s: vector header = pointer und Kapazität in Bytes (je 64 Bit); vec_ensure wächst geometrisch ab 4096 Bytes, kopiert und gibt das alte Mapping frei. Überlauf und OS-Allokationsfehler werden vor Ausgabe mit Exitcode 1 diagnostiziert. Kein RWX-Speicher.
+- Linux mmap/munmap, Windows VirtualAlloc/VirtualFree aus runtime/heap.s. Prozesslebensdauer für verbleibende Compilervektoren. Stabile Function-/Declaration-Objekte in 16-Byte-ausgerichteten Arena-Chunks (64 KiB Granularität, kein Kapazitätslimit). Tabellen enthalten stabile Zeiger. Keine parallelen Compiler-Threads.
+- Quelle wächst während Dateilesen; während lexikalischer Analyse bleibt der Quellzeiger stabil. IR kann bei jedem emit wachsen, out_ptr wird nach einer Relokation neu berechnet. Der native Backend-Encoder hält Labels als Offsets, keine absoluten Imagepointer zwischen Passagen; bei Image-Wachstum werden Codebeginn und Cursor neu berechnet. Zwei Passagen, die erste legt die endgültige Länge fest.
+- Funktionsrecord (96 B): Parametervektor +40/+48, Owner +72, Konstruktorflag +80. Localrecord (40 B) in dichtem Vektor; Slots weiterhin 16 B. Deklarationsrecord (160 B seit 0.0.14): Membervektor +112/+120, statischer Membervektor +128/+136, stabile Klassen-/Konstruktorpointer. Memberrecord (64 B seit 0.0.14) enthält u64 Offset, statischen Typ/Storage-Tag und Modifikatoren.
+- Type-ID-Klassen: Enum 0x10000000 + index, Struct 0x20000000 + index, Klasse 0x30000000 + index, Array 0x40000000 + index. ID 32 Bit; nominale Indexbreite 28 Bit, Arrayindexbreite 30 Bit. Die Indizes sind Compilerinternas, keine öffentliche ABI.
+- Arraytyp-Eintrag (32 B): +0 u32 Element-ID, +4 u32 Tiefe, +8 u64 Länge (0 dynamisch), +16 u64 logische Größe, +24 u64 Alignment. Multiplikation/Alignment mit Überlaufprüfung. sizeof liefert u64, ohne Abschneiden auf 32 Bit.
+- Record-Deskriptor ab 0.0.13: drei u64-Wörter (Payloadgröße, Feldanzahl, Alignment/Flags; Bit 7 = Klasse); pro Feld zwei u64-Wörter (Offset, Storage-Tag in Bits 0–7, Breite in Bits 8–15). Private Laufzeit-ABI bricht bewusst mit 0.0.12; neue Runtime-Templates und Compiler müssen zusammen ausgeliefert werden.
+- Generierte Funktionen reservieren weiterhin den Stackframe vollständig; bjs_stack_probe liest jede berührte Stackseite vor sub rsp, insbesondere wichtig für Windows Guard Pages. Displacement und immediate Größen bleiben im signed disp32-Bereich (Frame maximal 0x7ffffff0). Temporäre Aufruf-/Literalelemente belegen zusätzlichen Stack. Kein Stackoverflow-Recovery.
+- Runtime-Arrayheader bleibt 48 B. len/cap sind qwords. Geometrisches Wachstum, geprüfte Multiplikation und Addition der Elementbreite/Headergröße; nahe der Adressbereichsgrenze exaktes Mindestwachstum. COW, String-/Record-/Array-Retain und Release, Klassenidentität und Pop-Ownership bleiben semantisch unverändert.
+
+## Was bleibt tatsächlich begrenzt?
+
+Die Infrastruktur ist dynamisch, **nicht unendlich**. RAM, virtueller Adressraum, OS-Stack, Typ-ID-Breite, x86-64 signed rel32/disp32 und PE-/ELF-Layout begrenzen Programme weiterhin. Der native Codepuffer wird vor dem Überschreiten des rel32-Spans ab Runtime (knapp unter 2 GiB inkl. Layoutreserve) abgelehnt. Große statische Literale und Argumentlisten benötigen Stack; große Arraywerte liegen dagegen auf dem Heap. Weiterhin feste Schutzgrenzen: Aggregattiefe 64, Parser-/Scanner-Verschachtelung 128, dynamischer String 64 MiB, eingegebene Zeile 1 MiB, Float-Parser-Grenzen, Windows-CLI-Pfad-/Argumentpuffer. Linux-Overcommit oder OS-Stacküberlauf können einen Prozess dennoch von außen beenden. Keine Sicherheitsfreigabe für nicht vertrauenswürdige Produktionsquellen.
+
+Namens-/Typ- und Member-Lookups sind derzeit linear; viele unterschiedliche Deklarationen können quadratische Kompilierzeit verursachen. Dynamische Hash-Tabellen, AST/typisierte IR, weg von kumulativen Stackslots und modulübergreifende Symbolauflösung sind nächste Architekturverbesserungen. Sprachfeatures (private/static und weitere objektorientierte Semantik, Vererbung/Interfaces, Generics, FFI und Self-Hosting) sind weiterhin separat zu entwickeln.
+
+## Praktisches Beispiel
+
+```typescript
+function main(): i32 {
+    let a: i32[] = [];
+    for (let i=0; i<20000; i++) {
+        a.push(i);
+    }
+    let b = a;
+    b[19999] = 42;
+    print(a.length);
+    print(a[19999]);
+    print(b[19999]);
+    print(sizeof(u8[4294967297]));
+    return 0;
+}
+```
+
+Erwartet: 20000, 19999, 42, 4294967297 (je Zeile). sizeof alloziert den beschriebenen Typ nicht. Diese Version unterstützt statische Typgrößen oberhalb von 4 GiB, nicht automatisch reale Allokationen dieser Größe. Das mitgelieferte examples/scaling.bjs ergänzt einen Klassenmethoden-Aufruf mit zwölf expliziten Parametern.
+
+## Bauen / testen
+
+Windows-CMD (MinGW64 x64-Binutils im PATH):
+```cmd
+tools\build-native.cmd
+bin\bitjs.exe --version
+bin\bitjs.exe examples\scaling.bjs -o scaling.exe
+scaling.exe
+tests\smoke-native.cmd
+```
+Linux x86-64:
+```bash
+./tools/build-native.sh
+./bin/bitjs --version
+./bin/bitjs examples/scaling.bjs -o scaling
+./scaling
+./tests/smoke-native.sh
+```
+
+Native Compiler cross-compilieren für beide Targets; --target windows-x86_64 bzw. --target linux-x86_64. Die Binärdistribution benötigt für normale Kompilation keine zusätzlichen Buildwerkzeuge. Python wird nur für optionale automatisierte Tests/Datengeneratoren benutzt.
+
+## Verifikation
+
+Über die alten Grenzen hinaus: 530 globale Zusatzfunktionen, 300 Parameter, 600 weitere lokale Bindungen, 130 nominale Typen, 4200 u128-Felder und 67200 Byte Record-Payload (COW/letztes Feld), 8250 unterschiedliche Arraytypen, 6000-Element-Literal, 20000 dynamische Elemente mit COW, Split über 4096, sizeof über 4 GiB, >256 KiB Quelltext, >4 MiB generiertes Image und über 262144 Block-/numerische Labels. Linux-RLIMIT_AS erzwingt Compiler-Allokationsfehler und kontrolliert, dass eine vorhandene Zieldatei unverändert bleibt. Größenüberläufe werden synthetisch geprüft; tatsächliche Maximalallokationen sind nicht testbar. Windows-PE/Layout und Win64-API-Mocks geprüft, echte Windows-Loader-Ausführung der neuen Version nicht durchgeführt.
+
+**Handbuchprüfung 0.0.13 (historisch):** 28 vollständige Beispiele mit leerem Compiler-PATH für Linux und Windows kompiliert und real auf Linux ausgeführt; 27 Ausgaben bytegenau gegenüber dem vorherigen Release verglichen, das neue Beispiel mit erwarteten Werten. Vollständige Regressionsergebnisse: 294/298 native (4 Skips), 295/298 Legacy (3 Skips), 14/14 Standalone, 17/17 Win64-Mocks. Reale Windows-Ausführung nicht bestätigt.
+
+## 22. Zugriffsschutz und statische Klassenmitglieder (0.0.14)
+# BitJS 0.0.14 – Zugriffsschutz und statische Klassenmitglieder
+
+## 1. Neue Sprachfunktionalität
+
+Klassen erhalten die Schlüsselwörter public, private, protected und static. Sie sind im gesamten Quelltext reserviert. Member ohne Sichtbarkeitsmodifikator bleiben wie bisher public. Structs, Enums und freie Funktionen erhalten keine Klassenmodifikatoren.
+
+| Deklaration | Bedeutung |
+|---|---|
+| public | Zugriff aus jedem Kontext |
+| private | Zugriff ausschließlich aus Instanz- oder statischen Methoden bzw. Konstruktoren derselben deklarierenden Klasse |
+| protected | Derzeit dieselbe Zugriffskontrolle wie private; Nachkommenzugriff folgt mit Vererbung |
+| static | Klassenweiter Speicher bzw. Methode ohne versteckten this-Parameter |
+
+Sichtbarkeit und static sind kombinierbar und dürfen in beliebiger Reihenfolge stehen; höchstens ein Sichtbarkeitsmodifikator und ein static. Doppelte und widersprüchliche Modifikatoren sind Compilefehler. Feld- und Methodennamen teilen einen Namensraum innerhalb der Klasse; derselbe Name kann nicht zugleich ein statischer und ein Instanzmember sein. Keine Überladung. Felder bleiben vor Methoden/Konstruktoren zu deklarieren. Namen lokaler Bindungen verdecken wie bisher nominale Typnamen.
+
+## 2. Instanz- und Klassenzugriff
+
+- Instanzfelder und Instanzmethoden werden über obj.field / obj.method(...) angesprochen. Statische Member ausschließlich über ClassName.field / ClassName.method(...). Falsche Empfängerart ist ein Compilefehler, nicht stillschweigende Umleitung. 
+- Der Zugriffsschutz wird beim Kompilieren aller Feldpfade und Aufrufe geprüft, auch bei temporären Objekten, Array-/Structpfaden, +=, ++, push/pop, Konstruktion, statischem Zugriff und Zugriff aus einer fremden Klasse.
+- Die deklarierende Klasse darf private/protected Member **auch auf anderen Instanzen dieser Klasse** verwenden. Statische Methoden derselben Klasse dürfen private Instanzmember über eine explizite Instanz und private statische Member über den Klassennamen nutzen.
+- Private und geschützte Konstruktoren erlauben kontrollierte Fabrikmethoden. new ClassName(...) außerhalb der deklarierenden Klasse wird abgelehnt. Kein statischer Konstruktor; ein nicht deklarierter Konstruktor bleibt öffentlich und parameterlos.
+- Eine statische Methode erhält kein this. Jeder Zugriff auf this in einer statischen Methode ist ein Fehler. Statische Methoden nehmen typisierte Argumente und besitzen dieselben Rückgabe-, Ownership- und Kontrollflussregeln wie normale Funktionen. Signaturen aller Klassenmethoden werden vor ihren Körpern registriert, daher auch gegenseitige Aufrufe und direkte Rekursion.
+- Keine implizite Namensauflösung auf Klassenmember: auch innerhalb einer Klasse ist ClassName.member oder this.member bzw. ein expliziter Objektwert nötig.
+
+## 3. Statische Felder und Initialisierung
+
+Statische Felder besitzen jeweils einen Prozess-Lifetime-Slot, unabhängig von der Anzahl der Instanzen. Ihr Typ ist ein konkreter, nicht-void Typ. Defaultwerte entsprechen Instanzfeld-Defaults: Integer/Float/Bool/Char nullwertig, string leer, dynamisches Array leer. Enum/Struct/festes Array/Klassenreferenz benötigen einen expliziten Initialisierer. Die bereits bestehenden nominalen Typregeln gelten auch hier.
+
+Alle statischen Felder aller Klassen werden **genau einmal vor main**, in Quelltext-Deklarationsreihenfolge initialisiert, auch wenn niemals eine Instanz der Klasse erstellt wird. Instanzfelder werden wie zuvor erst bei new in Instanzfeldreihenfolge ausgewertet; die statischen Initialisierer werden dabei übersprungen. Statische Felder sind mutabel. Lesen, Zuweisung, Compound- und direkte Präfix-/Postfixupdates, Array-/Structpfade, push/pop und Klassenreferenzen nutzen die bestehenden Typ-, Ownership- und COW-Regeln.
+
+Initialisierer dürfen vorher deklarierte Funktionen und Klassen verwenden. Die gerade deklarierte Klasse wird erst nach Abschluss ihrer Felddeklarationen sichtbar. Daher sind eigene Klassentypen/Fabrikmethoden und Zugriffe auf eigene statische Felder in Feldinitialisierern **noch nicht** erlaubt; in Methodenkörpern sind diese Zugriffe möglich. Dies hält die Initialisierungsabhängigkeiten azyklisch, bis eine gesonderte mehrphasige Modul-/Typinitialisierung implementiert ist. Ebenso bleiben nicht vollständig deklarierte Typen in Feldern unzulässig.
+
+Beim normalen Programmende werden statische owned Werte in umgekehrter Deklarationsreihenfolge freigegeben, danach der statische Speicher. Der Rückgabewert von main bleibt erhalten. Die bestehenden Live-Zähler prüfen anschließend leere managed Heaps. Kein Exception-Unwinding bei fatalen Runtimefehlern. Allgemeine freie globale Variablen oder thread-lokale Statics sind nicht neu eingeführt.
+
+## 4. Beispiel: gekapseltes Konto und Fabrikmethode
+
+```bjs
+class Account {
+    private balance: i64;
+    private static opened: i64;
+    public static history: string[] = ["start"];
+
+    private constructor(initial: i64) {
+        this.balance = initial;
+        Account.opened++;
+        Account.history.push("opened");
+    }
+
+    public static open(initial: i64): Account {
+        return new Account(initial);
+    }
+
+    public deposit(amount: i64): void {
+        this.balance += amount;
+    }
+
+    public getBalance(): i64 {
+        return this.balance;
+    }
+
+    public static count(): i64 {
+        return Account.opened;
+    }
+}
+
+function main(): i32 {
+    let a = Account.open(100);
+    let b = Account.open(50);
+    a.deposit(25);
+    print(a.getBalance());
+    print(b.getBalance());
+    print(Account.count());
+    print(Account.history.length);
+    let snapshot = Account.history;
+    Account.history[0] = "changed";
+    print(snapshot[0]);
+    print(Account.history[0]);
+    return 0;
+}
+```
+
+Erwartete Ausgabe: 125, 50, 2, 3, start, changed (jeweils eine Zeile).
+
+Folgende Ausdrücke sind außerhalb der Klasse Compilefehler: a.balance, Account.opened, new Account(5), a.count(), Account.getBalance(). Das öffentliche history-Array dagegen hat Wertsemantik; das Kopieren und Ändern trennt den Wertcontainer per COW.
+
+## 5. Private Compiler-/Runtime-ABI
+
+- Lexer: vier neue Keyword-Tokens. Memberflags: private 1, protected 2, static 4, explicit public 8; Null = öffentlich. Zugriff im Frontend anhand current_class und des deklarierenden Owners geprüft. Leer bei gewöhnlichen Structs/Enums.
+- D record jetzt 160 B (vorher 128), weiterhin stabil in der Compiler-Arena. +128/+136: Vektor stabiler Static-Member-Pointer, +144 Anzahl. Instanz-Membervektor bleibt separat; M record 64 B (vorher 32), +32 Flags. F record (96 B) +88 Flags; bei statischen Methoden kein versteckter this-Slot.
+- Static-Memberrecord enthält Typ +16, negative Slotkodierung +24 (−(Byteoffset+16)), Flags +32 und Initialisierungslabel +40. Die +20 Const-Eigenschaft ist null. Ein globaler dynamischer Vektor referenziert die stabilen Static-Records in Quellreihenfolge. Gewöhnliche Local-Frame-Slots sind positiv; gemeinsame Compileremitter load_slot/store_slot verzweigen bei negativen Slots auf neue statische Runtime-Helfer. Damit auch Compound- und COW-Pfadoperationen unverändert.
+- Pro statischem Feld wird eine Initialisierungsroutine ausgegeben. Ein Sprung überspringt diese Routine im Instanz-Feldinitialisierer. Hat ein Programm statische Felder, verweist bjs_main auf einen generierten Wrapper. Er allokiert die statischen Slots, ruft Initialisierer, dann die eigentliche main auf, speichert deren Ergebnis, droppt managed Slots rückwärts und gibt den Speicher frei. Ohne statische Felder bleibt bjs_main direkt auf der eigentlichen main.
+- Die Runtime hält Pointer und Größe in BSS; statische Werte liegen in eigener RW/NX-OS-Allokation mit 16 Bytes pro Slot (beide ABI-Wörter, breite Integer eingeschlossen). bjs_static_alloc/load/store/free sind vier neue Runtime-Exporte (87 insgesamt), Speicherfehler Status 81. x86-64 Encoder: neues movabs rcx,imm64; Slotoffset als checked 64-Bit-Wert. PE-/ELF-Runtime mit normaler NX-Speicherverwaltung. Klassendeskriptoren und die Objekt-/Arrayheader bleiben unverändert; Statics werden nicht in die Instanzpayload aufgenommen. Runtime-Templates wurden neu erzeugt.
+- Keine neue Implementierungssprache, keine externen Buildwerkzeuge oder Python zur gewöhnlichen Kompilation. Quellbootstrap weiterhin GNU Binutils.
+
+## 6. Build und Test
+
+Windows CMD:
+```cmd
+tools\build-native.cmd
+bin\bitjs.exe --version
+bin\bitjs.exe examples\oop-access-static.bjs -o oop.exe
+oop.exe
+tests\smoke-native.cmd
+```
+
+Linux:
+```bash
+./tools/build-native.sh
+./bin/bitjs --version
+./bin/bitjs examples/oop-access-static.bjs -o oop
+./oop
+./tests/smoke-native.sh
+```
+
+Das Binärpaket benötigt für gewöhnliche Kompilation keine Build-Werkzeuge. Erwartete Ausgabe im Projekt: examples/EXPECTED-OOP-ACCESS-STATIC.txt.
+
+## 7. Nächste OOP-Meilensteine
+
+readonly, Basisklassen/extends, geschützter Zugriff in Nachkommen, virtuelle/override-Methoden und dynamischer Dispatch; anschließend Interfaces, abstrakte Klassen, Generics, weiterer Objekt-Lifetime-Ausbau. Kein Mehrfacherbe, kein GC, keine zyklischen Heap-Objektgraphen in diesem Release. Keine reale Windows-Abnahme der neuen Version im Testsystem. Windows-Grundfunktion von 0.0.13 wurde vom Anwender am 20.12.2026 bestätigt.
+
+**Handbuchprüfung 0.0.14:** 29 vollständige Beispiele mit leerem Compiler-PATH für beide Ziele kompiliert, real auf Linux ausgeführt. 28 Ausgaben bytegenau gegenüber dem vorherigen Release verglichen; neues Konto-Beispiel exakt wie dokumentiert. 304/308 native und 305/308 Legacy-Regressionen, 15/15 Standalone, 20/20 Win64-Mocks; echte Windows-Ausführung von 0.0.14 bleibt offen.

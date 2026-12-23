@@ -1,0 +1,39 @@
+{"compiler": "BitJS 0.0.21-array-fastpath (standalone backend)", "cc": "gcc (Debian 14.2.0-19) 14.2.0", "system": "Linux-6.18.64-x86_64-with-glibc2.41", "cpu": "AMD EPYC 9V74 80-Core Processor", "runs": 9, "baseline": "BitJS 0.0.20-quality (standalone backend)", "second_baseline": "BitJS 0.0.19-modules (standalone backend)", "compare_o0": true, "max_regression_percent": null, "affinity": [0], "inputs": {"fib": 36, "sieve": 5000000, "matrix": 256, "sort": 300000, "mandelbrot": 512}, "warmups": 1, "timing": "wall time, process launch + stdin/stdout, no compile", "c_flags": "-std=c17 -ffp-contract=off -O0/-O2; checked: -O2 -DCHECK_BOUNDS"}
+fib          BitJS          142.671 ms     69898 bytes  14930352
+fib          C-O0            84.526 ms     16040 bytes  14930352
+fib          C-O2            22.500 ms     16040 bytes  14930352
+fib          BitJS-baseline   178.879 ms     69945 bytes  14930352
+fib          BitJS-second-baseline   180.583 ms     69945 bytes  14930352
+fib          BitJS-O0       176.204 ms     69936 bytes  14930352
+sieve        BitJS           46.681 ms     70451 bytes  348513
+sieve        C-O0            21.519 ms     16112 bytes  348513
+sieve        C-O2             9.584 ms     16112 bytes  348513
+sieve        BitJS-baseline   197.178 ms     70510 bytes  348513
+sieve        BitJS-second-baseline   191.799 ms     70510 bytes  348513
+sieve        BitJS-O0       213.521 ms     70501 bytes  348513
+sieve        C-O2-bounds      9.576 ms     16160 bytes  348513
+matrix       BitJS          103.271 ms     71488 bytes  1660880680
+matrix       C-O0            63.749 ms     16112 bytes  1660880680
+matrix       C-O2            39.769 ms     16112 bytes  1660880680
+matrix       BitJS-baseline   333.465 ms     71622 bytes  1660880680
+matrix       BitJS-second-baseline   324.487 ms     71672 bytes  1660880680
+matrix       BitJS-O0       326.362 ms     71604 bytes  1660880680
+matrix       C-O2-bounds     39.549 ms     16112 bytes  1660880680
+sort         BitJS           74.992 ms     71888 bytes  true;29970173369751640
+sort         C-O0            29.899 ms     16064 bytes  true;29970173369751640
+sort         C-O2            20.718 ms     16064 bytes  true;29970173369751640
+sort         BitJS-baseline   309.602 ms     72061 bytes  true;29970173369751640
+sort         BitJS-second-baseline   309.456 ms     72061 bytes  true;29970173369751640
+sort         BitJS-O0       312.076 ms     72031 bytes  true;29970173369751640
+sort         C-O2-bounds     21.923 ms     16184 bytes  true;29970173369751640
+mandelbrot   BitJS          164.662 ms     70927 bytes  14873709
+mandelbrot   C-O0           128.403 ms     16016 bytes  14873709
+mandelbrot   C-O2            51.288 ms     16016 bytes  14873709
+mandelbrot   BitJS-baseline   165.138 ms     70977 bytes  14873709
+mandelbrot   BitJS-second-baseline   166.059 ms     71057 bytes  14873709
+mandelbrot   BitJS-O0       167.330 ms     70977 bytes  14873709
+Primary five geometric mean BitJS/C-O0: 1.803x
+Primary five geometric mean BitJS/C-O2: 3.925x
+Primary five geometric mean current/baseline: 0.427x
+Primary five geometric mean current/BitJS-second-baseline: 0.430x
+Primary five geometric mean current/BitJS-O0: 0.421x

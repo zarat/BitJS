@@ -1,0 +1,6 @@
+export class List<T> {
+    private items: T[] = [];
+    push(value: T): void { this.items.push(value); }
+    get(index: i64): T { return this.items[index]; }
+    count(): i64 { return this.items.length; }
+}

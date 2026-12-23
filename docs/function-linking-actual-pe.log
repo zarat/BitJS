@@ -1,0 +1,8 @@
+test_error_path (__main__.LinkedPE.test_error_path) ... ok
+test_examples (__main__.LinkedPE.test_examples) ... ok
+test_redirected_input_output (__main__.LinkedPE.test_redirected_input_output) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.406s
+
+OK

@@ -1,0 +1,9 @@
+test_windows_array_runtime_heap_abi (__main__.WindowsHostMock.test_windows_array_runtime_heap_abi) ... ok
+test_windows_compiler_host_arrays (__main__.WindowsHostMock.test_windows_compiler_host_arrays) ... ok
+test_windows_default_target_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_default_target_snapshot_pe_matches_linux_cross) ... ok
+test_windows_host_native_cli_abi (__main__.WindowsHostMock.test_windows_host_native_cli_abi) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.423s
+
+OK

@@ -1,0 +1,14 @@
+test_windows_array_runtime_heap_abi (__main__.WindowsHostMock.test_windows_array_runtime_heap_abi) ... ok
+test_windows_compiler_host_arrays (__main__.WindowsHostMock.test_windows_compiler_host_arrays) ... ok
+test_windows_compiler_host_dynamic_arrays (__main__.WindowsHostMock.test_windows_compiler_host_dynamic_arrays) ... ok
+test_windows_compiler_host_records (__main__.WindowsHostMock.test_windows_compiler_host_records) ... ok
+test_windows_default_target_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_default_target_snapshot_pe_matches_linux_cross) ... ok
+test_windows_dynamic_array_runtime_heap_abi (__main__.WindowsHostMock.test_windows_dynamic_array_runtime_heap_abi) ... ok
+test_windows_host_native_cli_abi (__main__.WindowsHostMock.test_windows_host_native_cli_abi) ... ok
+test_windows_record_runtime_heap_abi (__main__.WindowsHostMock.test_windows_record_runtime_heap_abi) ... ok
+test_windows_records_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_records_snapshot_pe_matches_linux_cross) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.324s
+
+OK

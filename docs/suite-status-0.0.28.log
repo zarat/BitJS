@@ -1,0 +1,15 @@
+native-O1 exit=0
+native-O0 exit=0
+legacy exit=0
+native-backend exit=0
+windows-mock exit=0 (after correcting test fixture expected filename; initial log retained)
+modules exit=0
+typed-ir exit=0
+smoke-cmd exit=0
+folding exit=0
+reg exit=0
+scalar exit=0
+xmm exit=0
+calls exit=0
+smoke exit=0
+encodings exit=0

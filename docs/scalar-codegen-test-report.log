@@ -1,0 +1,12 @@
+test_example_mixed_values (__main__.ScalarCodegen.test_example_mixed_values) ... ok
+test_float_unordered_and_zero (__main__.ScalarCodegen.test_float_unordered_and_zero) ... ok
+test_frame_probe_boundary (__main__.ScalarCodegen.test_frame_probe_boundary) ... ok
+test_materialized_boolean_not_fused (__main__.ScalarCodegen.test_materialized_boolean_not_fused) ... ok
+test_narrow_slot_and_direct_branch_shape (__main__.ScalarCodegen.test_narrow_slot_and_direct_branch_shape) ... ok
+test_signed_unsigned_branch_oracle (__main__.ScalarCodegen.test_signed_unsigned_branch_oracle) ... ok
+test_store_then_widen_and_shadow (__main__.ScalarCodegen.test_store_then_widen_and_shadow) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.165s
+
+OK

@@ -1,0 +1,35 @@
+# String-Ownership und Speicherverwaltung – 0.0.3
+
+## Datenlayout und Invariante
+
+| Offset | Feld |
+|---:|---|
+| 0 | i64 Referenzzähler: -1 statisch/literal, >0 live dynamisch |
+| 8 | u64 Byte-Länge |
+| 16 | UTF-8-Daten, Byte-Länge Bytes, danach NUL |
+
+Handle ist eine interne 64-Bit-Adresse auf den Header; nicht öffentliches Pointer-ABI. Inhalt immutable. Literal im RX-Segment, Lookup-/Case-Tabellen ebenfalls read-only. Heapdaten RW, nicht ausführbar. Normale Stringoperationen bedürfen weder free noch GC.
+
+Jedes String-Ausdrucksergebnis besitzt genau eine Referenz; ein Literal ist immortal, retain/release sind Noops. Der Compiler emittiert Retain beim Lesen einer lokalen Stringbindung, übernimmt Ownership bei Initialisierung, wertet RHS vor Release des alten Handles bei Zuweisung aus. Ein Aufruf überträgt Stringargumente an Parameterslots des Callee, Rückgabe überträgt owned Ergebnis an Caller. Ein ungenutztes String-Aufrufergebnis wird freigegeben. Runtime-Methoden konsumieren owned Argumente; Ergebnis ist owned bzw. ein skalarer Wert. String-Vergleich/print/Länge/Index konsumieren ihre temporären Handles. String-Identität transferiert denselben Handle ohne zusätzliches retain. Short-Circuit überspringt RHS komplett. Bei ?: wird nur der ausgewählte Zweig evaluiert; string += string liest und retained zunächst den alten Wert und ersetzt ihn nach erfolgreicher Konkatenation. Ab 0.0.3 sind lokale und Parameterslots 16 Byte breit, der String-Handle bleibt 64 Bit. 128-Bit-Returnwerte werden vollständig vor einem String-Cleanup gesichert.
+
+## Cleanup-Edges
+
+| Edge | Generierter Vorgang |
+|---|---|
+| Block-Fallthrough | drop_locals ab beim Eintritt gespeicherter Symbolzahl |
+| return | Rückgabewert zuerst vollständig auswerten, auf Maschinenstack sichern, alle aktiven Bindungen inkl. Parameter reverse-droppen, Ergebnis wiederherstellen, leave/ret |
+| void-Fallthrough | Blockdrops, danach Parameterslots, Rückgabe 0 |
+| break/continue | drop_locals ab Schleifen-Entry (bei for nach Init); break springt hinter Körper, continue zu Bedingung/Update |
+| for-Ende | drop_locals für Init-Scope nach Schleifenende, auch bei break |
+| Zuweisung | RHS owned, alten Slot releasen, neuen Slot übernehmen |
+
+Der Compiler verändert beim Erzeugen einer Cleanup-Kante die Symboltabelle nicht; reguläre Blockauflösung setzt lokale Symbolzahl zurück. Der statische Kontrollfluss entscheidet, welcher Cleanup-Code ausgeführt wird. Temporäre String-Werte auf dem Ausdrucksstack werden durch die nachfolgenden Operatoren/Konsumenten übernommen. Self-Assignment alias-sicher: retain des RHS geschieht vor release des LHS. Keine Ausnahmebehandlung/Unwind; bei Laufzeittrap wird Prozess beendet und OS räumt dessen Adressraum auf.
+
+## Runtime-Allocator
+
+str_new prüft Payload ≤64 MiB, alloziert exakt Payload+17 Bytes logisch, initialisiert rc=1, len und NUL; OS rundet auf Seiten. Linux mmap/munmap (private anonymous, read/write); Windows VirtualAlloc(MEM_RESERVE|MEM_COMMIT, PAGE_READWRITE) und VirtualFree(MEM_RELEASE, size=0). Ein OS-Mapping je String ist absichtlich einfach und prüfbar, aber nicht performanter allgemeiner Heap-Allocator. Refs sind nicht atomar; Threading/Sharing fehlt. retain prüft positiven Zähler und Overflow. release dekrementiert, free bei Null, Free-Fehler führt zu Status 71. Ein globaler Zähler live_strings zählt dynamische Objekte, nicht Referenzen. Normaler Programmabschluss verlangt Zähler=0. Das erkennt verbliebene Heap-Objekte, aber ist kein vollständiger Use-after-free-/Leak-/Race-Detektor.
+
+## Validierung
+Regressionen: Alias/Self-Assignment, Parameter-/Return-Transfer, verworfene Resultate, Rekursion, verschachtelte Return-Scopes, for-init/break/continue, while/do-while, Short-Circuit, dynamische Unicode-Methoden. Stresstest: Root 256 KiB, 1200 Schleifeniterationen mit 1200 temporären t und 600 zusätzlichen u; über 450 MiB logisch erzeugte String-Payloads unter 128 MiB RLIMIT_AS; 0 Restobjekte bei normalem Ende. strace-Systemcalltrace wurde versucht, ptrace von Sandbox verweigert; keine unabhängige Mapping-Trace-Verifikation. Keine Windows-Laufzeit- oder Heapprüfung, keine Valgrind-/ASan-Zertifizierung.
+
+Ziel: generalisierter Allocator (kleine Objekte, Alignment, Ressourcenlimits), strukturierte Ownership-IR, atomare/Thread-Transfer-Semantik erst mit Threading, dokumentiertes FFI-Lifetime-Modell. split benötigt Arrays, c_str Pointer-/Lifetime-Konvention.

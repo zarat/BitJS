@@ -1,0 +1,28 @@
+=== wide.bjs ===
+u128 max: 340282366920938463463374607431768211455
+i128 min: -170141183460469231731687303715884105728
+0
+113427455640312821154458202477256070485
+-85070591730234615865843651857942052864
+-2
+1267650600228229401496703205376
+55340232221128654849
+16
+16
+340282366920938463463374607431768211455
+0
+
+=== operators.bjs ===
+10
+10
+12
+24
+512
+gross
+Hallo, BitJS 🌍!
+42
+
+=== console.bjs ===
+Grüße aus Wien 🌍 – Straße, 日本語, ★
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx🌍ääääääääääääääää
+

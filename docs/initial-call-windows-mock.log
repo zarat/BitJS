@@ -1,0 +1,70 @@
+test_publish_missing_directory_diagnostic (__main__.WindowsHostMock.test_publish_missing_directory_diagnostic) ... ok
+test_publish_persistent_access_denied (__main__.WindowsHostMock.test_publish_persistent_access_denied) ... ok
+test_publish_persistent_lock_preserves_destination (__main__.WindowsHostMock.test_publish_persistent_lock_preserves_destination) ... ok
+test_publish_transient_access_denied (__main__.WindowsHostMock.test_publish_transient_access_denied) ... ok
+test_publish_transient_lock_violation (__main__.WindowsHostMock.test_publish_transient_lock_violation) ... ok
+test_publish_transient_sharing_violation (__main__.WindowsHostMock.test_publish_transient_sharing_violation) ... ok
+test_publish_unrelated_error_not_retried (__main__.WindowsHostMock.test_publish_unrelated_error_not_retried) ... ok
+test_register_allocator_cross_target_identical (__main__.WindowsHostMock.test_register_allocator_cross_target_identical) ... ok
+test_windows_aggregate_runtime_heap_abi (__main__.WindowsHostMock.test_windows_aggregate_runtime_heap_abi) ... ok
+test_windows_aggregates_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_aggregates_snapshot_pe_matches_linux_cross) ... ok
+test_windows_array_runtime_heap_abi (__main__.WindowsHostMock.test_windows_array_runtime_heap_abi) ... ok
+test_windows_call_codegen_mock_heap_and_pe (__main__.WindowsHostMock.test_windows_call_codegen_mock_heap_and_pe) ... FAIL
+test_windows_class_runtime_heap_abi (__main__.WindowsHostMock.test_windows_class_runtime_heap_abi) ... ok
+test_windows_classes_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_classes_snapshot_pe_matches_linux_cross) ... ok
+test_windows_compiler_host_aggregates (__main__.WindowsHostMock.test_windows_compiler_host_aggregates) ... ok
+test_windows_compiler_host_arrays (__main__.WindowsHostMock.test_windows_compiler_host_arrays) ... ok
+test_windows_compiler_host_classes (__main__.WindowsHostMock.test_windows_compiler_host_classes) ... ok
+test_windows_compiler_host_dynamic_arrays (__main__.WindowsHostMock.test_windows_compiler_host_dynamic_arrays) ... ok
+test_windows_compiler_host_records (__main__.WindowsHostMock.test_windows_compiler_host_records) ... ok
+test_windows_default_target_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_default_target_snapshot_pe_matches_linux_cross) ... ok
+test_windows_dynamic_array_runtime_heap_abi (__main__.WindowsHostMock.test_windows_dynamic_array_runtime_heap_abi) ... ok
+test_windows_fastpath_mock_heap_and_pe (__main__.WindowsHostMock.test_windows_fastpath_mock_heap_and_pe) ... ok
+test_windows_generics_runtime_heap_balance (__main__.WindowsHostMock.test_windows_generics_runtime_heap_balance) ... ok
+test_windows_generics_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_generics_snapshot_byte_identical) ... ok
+test_windows_global_bindings_runtime_heap_balance (__main__.WindowsHostMock.test_windows_global_bindings_runtime_heap_balance) ... ok
+test_windows_global_bindings_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_global_bindings_snapshot_byte_identical) ... ok
+test_windows_host_growing_source_ir_image (__main__.WindowsHostMock.test_windows_host_growing_source_ir_image) ... ok
+test_windows_host_native_cli_abi (__main__.WindowsHostMock.test_windows_host_native_cli_abi) ... ok
+test_windows_inheritance_cycle_guard_heap_balance (__main__.WindowsHostMock.test_windows_inheritance_cycle_guard_heap_balance) ... ok
+test_windows_modules_runtime_heap_balance (__main__.WindowsHostMock.test_windows_modules_runtime_heap_balance) ... ok
+test_windows_modules_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_modules_snapshot_byte_identical) ... ok
+test_windows_oop_inheritance_runtime_heap_balance (__main__.WindowsHostMock.test_windows_oop_inheritance_runtime_heap_balance) ... ok
+test_windows_oop_inheritance_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_oop_inheritance_snapshot_byte_identical) ... ok
+test_windows_oop_interfaces_runtime_heap_balance (__main__.WindowsHostMock.test_windows_oop_interfaces_runtime_heap_balance) ... ok
+test_windows_oop_interfaces_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_oop_interfaces_snapshot_byte_identical) ... ok
+test_windows_oop_static_compiler_access_rejection (__main__.WindowsHostMock.test_windows_oop_static_compiler_access_rejection) ... ok
+test_windows_oop_static_runtime_heap_balance (__main__.WindowsHostMock.test_windows_oop_static_runtime_heap_balance) ... ok
+test_windows_oop_static_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_oop_static_snapshot_byte_identical) ... ok
+test_windows_quality_scientific_and_context_runtime_heap_balance (__main__.WindowsHostMock.test_windows_quality_scientific_and_context_runtime_heap_balance) ... ok
+test_windows_quality_source_host_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_quality_source_host_pe_matches_linux_cross) ... ok
+test_windows_record_runtime_heap_abi (__main__.WindowsHostMock.test_windows_record_runtime_heap_abi) ... ok
+test_windows_records_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_records_snapshot_pe_matches_linux_cross) ... ok
+test_windows_scalar_codegen_mock_heap_and_pe (__main__.WindowsHostMock.test_windows_scalar_codegen_mock_heap_and_pe) ... ok
+test_windows_scaling_runtime_heap_abi (__main__.WindowsHostMock.test_windows_scaling_runtime_heap_abi) ... ok
+test_windows_typed_ir_dump_matches_linux_host (__main__.WindowsHostMock.test_windows_typed_ir_dump_matches_linux_host) ... ok
+test_windows_xmm_codegen_mock_heap_and_pe (__main__.WindowsHostMock.test_windows_xmm_codegen_mock_heap_and_pe) ... ok
+
+======================================================================
+FAIL: test_windows_call_codegen_mock_heap_and_pe (__main__.WindowsHostMock.test_windows_call_codegen_mock_heap_and_pe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/43136f331061/bitjs-0.0.28/bitjs/tests/test_windows_native_mock.py", line 667, in test_windows_call_codegen_mock_heap_and_pe
+    self.assertEqual((r.returncode,r.stdout,r.stderr),(0,expected,b""))
+AssertionError: Tuples differ: (0, b'42\n81\n7\n144\n416\n2\n-128\n2.500000\n1[53 chars] b'') != (0, b'105.000000\n84.000000\n152.000000\n39.000[64 chars] b'')
+
+First differing element 1:
+b'42\n81\n7\n144\n416\n2\n-128\n2.500000\n1[47 chars]n3\n'
+b'105.000000\n84.000000\n152.000000\n39.000[58 chars]ue\n'
+
+  (0,
+-  b'42\n81\n7\n144\n416\n2\n-128\n2.500000\n1267650600228229401496703205383\n'
+-  b'BitJS\n10\n123\n3\n',
++  b'105.000000\n84.000000\n152.000000\n39.000000\n10.000000\n1267650600228229'
++  b'401496703205376\nBitJS\ntrue\n',
+   b'')
+
+----------------------------------------------------------------------
+Ran 46 tests in 3.612s
+
+FAILED (failures=1)

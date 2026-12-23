@@ -1,0 +1,214 @@
+# BitJS – normative Sprachreferenz
+**Sprachversion 0.0.11-aggregate-types (normativ einschließlich Abschnitte 9–12, ARRAYS.md, DYNAMIC-ARRAYS.md, RECORDS-ENUMS.md und AGGREGATES.md)**
+
+Beschreibt den tatsächlich implementierten Compiler. Ziel-Spezifikation und Phasen: ROADMAP.md. Versionen 0.0.1, 0.0.2 und 0.0.3 bleiben in den jeweiligen history-Verzeichnissen erhalten. Die Erweiterungen sind auf Linux getestet; Windows-PE32+-Dateien dieser Version sind gebaut und strukturell geprüft, nicht auf echtem Windows ausgeführt. Der Anwender hat 0.0.7 auf Linux und Windows und anschließend 0.0.8 als funktionierend bestätigt.
+
+## 1. Quellen und Token
+Eine Kompilation verarbeitet eine UTF-8-Datei mit Endung .bjs. Der CLI-Treiber lehnt ungültiges UTF-8 und NUL-Bytes ab. Bezeichner bestehen aus ASCII-Buchstaben, Unterstrich und (nach dem ersten Zeichen) Dezimalziffern; Groß-/Kleinschreibung ist signifikant. Leerzeichen, Tab, CR/LF trennen Token. Kommentare: // bis Zeilenende und /* ... */ (nicht verschachtelt). Semikolons obligatorisch.
+
+Reserviert: function, struct, enum, let, const, return, if, else, while, for, do, break, continue, true, false, print, write, read, readChar, readInt, readFloat, eof, i8, i16, i32, i64, u8, u16, u32, u64, i128, u128, byte, short, int, uint, long, ulong, usize, isize, bool, char, f32, float, f64, double, string, void, cast, sizeof, alignof, length, byteLength. Andere Methodennamen werden nur nach "." erkannt.
+
+### Literale
+- Integer: dezimale Ziffern, 0x/0X für Hex, 0b/0B für Binär, 0o/0O für Oktal. Mindestens eine gültige Ziffer; keine numerischen Unterstriche. Ohne Suffix i32 bei Wert bis 2³¹−1, ansonsten i64 bis 2⁶³−1. Mit exaktem kleingeschriebenem Suffix i8/i16/i32/i64/i128/u8/u16/u32/u64/u128 ist der Literaltyp explizit und die positive Magnitude muss in dessen Bereich passen. Beispiele: 0xffu8, 0b1100, 18446744073709551615u64. Für 128-Bit-Werte ist ein i128/u128-Suffix oder eine explizite Konvertierung erforderlich; größte positive Magnitude ist 2^128−1 (u128). Unsuffigierte Literale bleiben auf signed i64 begrenzt.
+- Negative Zahlen sind unärer Minusoperator auf dem positiven Literal. Daher ist -128i8 nicht zulässig (128i8 allein zu groß); let x:i8=-128; und cast<i8>(128) sind zulässig. MIN_i64: 9223372036854775807+1 oder cast<i64>(0x8000000000000000u64). Analog MIN_i128: cast<i128>(0x80000000000000000000000000000000u128) oder −MAX_i128−1i128. Ein isoliertes positives signed Literal jenseits seines Maximalwertes bleibt ein Fehler, selbst nach vorangestelltem Minus.
+- Gleitkomma dezimal: Punkt mit nachgestellten Ziffern, e/E mit Ziffern und optionalem Exponentvorzeichen oder kleines f-Suffix. f32 bei Suffix f, sonst f64. Beispiele 2f, 0.5, 2e3, 2.0f. Der native Encoder kodiert den Literalwert exakt als binary32 bzw. binary64 mit Rundung ties-to-even (keine f64-Zwischenrundung bei f32). Bis 768 signifikante Ziffern, Exponent ±1.000.000; Überlauf ist Compilefehler, Unterlauf darf zu Null runden. Legacy verwendet den GNU-Assembler.
+- char: genau ein Unicode-Skalar (keine Graphemcluster-Anforderung) in einfachen Anführungszeichen. Escapes: Backslash mit n, r, t, 0, Backslash, einfachem oder doppeltem Anführungszeichen. Keine physischen Zeilenwechsel.
+- string: doppelte Anführungszeichen, keine physischen Zeilenwechsel, UTF-8 direkt. Escapes: Backslash mit n, r, t, 0, Backslash, doppeltem Anführungszeichen, Backtick oder Dollar.
+- Template-String: Backticks, physische Zeilenumbrüche erlaubt, ${expr} interpoliert einen statisch typisierten Wert. Verschachtelte Templates/aufgerufene Funktionen im Ausdruck erlaubt. Backtick und Dollar können escapet werden. Jeder Ausdruck wird einmal von links nach rechts ausgewertet. Das Resultat ist ein verwalteter string. String, bool, char, alle unterstützten Integer, f32/f64 werden über unten definierte toString-Semantik konvertiert; void ist Fehler.
+
+## 2. Typen und Semantik
+
+| Typ | Alias | Wertemenge/Format | Logische Größe/Ausrichtung |
+|---|---|---|---:|
+| i8 | – | signed Zweierkomplement | 1 Byte |
+| i16 | short | signed Zweierkomplement | 2 Byte |
+| i32 | int | signed Zweierkomplement | 4 Byte |
+| i64 | long, isize (x64) | signed Zweierkomplement | 8 Byte |
+| i128 | – | signed Zweierkomplement −2^127..2^127−1 | 16 Byte |
+| u8 | byte | unsigned 0..255 | 1 Byte |
+| u16 | – | unsigned | 2 Byte |
+| u32 | uint | unsigned | 4 Byte |
+| u64 | ulong, usize (x64) | unsigned | 8 Byte |
+| u128 | – | unsigned 0..2^128−1 | 16 Byte |
+| bool | – | true, false | 1 Byte |
+| char | – | Unicode-Skalarwert 0..0x10FFFF ohne Surrogate | 4 Byte |
+| f32 | float | IEEE 754 binary32 | 4 Byte |
+| f64 | double | IEEE 754 binary64 | 8 Byte |
+| string | – | unveränderlicher UTF-8-Wert, verwalteter Handle | 8 Byte |
+| void | – | keine Wertrepräsentation | – |
+
+Signed-N-Wertemenge: −2^(N−1) bis 2^(N−1)−1; unsigned: 0 bis 2^N−1. sizeof(T) und alignof(T) liefern usize/u64 nach Tabelle (void verboten). Größen sind logische Typ-/Layoutgrößen, nicht tatsächliche Frame-Slots; interne lokale Werte und Parameter haben je einen 16-Byte-Slot. Ein 128-Bit-Wert besteht aus zwei unabhängigen 64-Bit-Wörtern (low/high); die private Rückgabe ist RDX:RAX. Kleinere Werte nutzen nur das niedrige Wort; kein öffentliches Speicher-/FFI-Layout. Signed schmale Integer werden vorzeichenerweitert, unsigned schmale nullerweitert, char in den unteren 32 Bits, bool 0/1, f32 in unteren 32 Bits, f64 und string-Handle 64 Bits. Kein C-ABI-Versprechen.
+
+### Konvertierungen
+- Implizit: Identität, Integer gleicher Signedness von kleinerer zu größerer Breite, unsigned → strikt breiteres signed. Zusätzlich darf ein **unsuffigiertes, als einzelnes Literal erkanntes** positives/negatives Integer-Literal (auch geklammert oder mit unary +/-) in einen erwarteten Integer-Typ passen, wenn Wert darstellbar. Kein implizites Narrowing beliebiger Ausdrücke oder typisierter Literale. Beispiel: let x:u8=42; zulässig; let x:u8=1+2; nicht zulässig, cast<u8>(1+2) verwenden. Keine truthiness oder implizites Float-/Integer-/Char-Mischen.
+- Explizit cast<T>(expr): Identität bei Werttypen; alle Integer ↔ Integer (Zweierkomplement, bei Narrowing niedrige Bits, bei signwechsel gleichem Bitmuster); Integer bis 64 Bit → f32/f64 mit IEEE-Rundung, f32 ↔ f64, Float → Integer bis 64 Bit (truncation zur Null, Ergebnis muss darstellbar sein; NaN/Inf und out-of-range Laufzeitfehler Status 73); Integer → char (0..0x10FFFF, keine D800..DFFF; Laufzeitprüfung Status 73), char → Integer (explizit, Breitenmodulo). 128-Bit↔Float-Casts sind in 0.0.4 noch nicht unterstützt. Keine bool↔Integer-, String↔Zahlen-Casts, Char↔Float. Für Ausgabe: toString() oder Template.
+- void ist ausschließlich Rückgabetyp, nicht speicherbar oder druckbar.
+- Binäre Integer-Operatoren gleicher Signedness nutzen den breiteren Typ. Gemischt signed/unsigned nur wenn der bereits vorhandene signed Operand strikt breiter ist; sonst statischer Fehler (explizite Konvertierung nötig). Diese Regel gilt auch für Shifts und Vergleiche. Keine kontextabhängige Literal-Promotion in binären Operatoren. 255u8+1u8 ergibt 0; 255u8+1 ergibt i32 256. Float-Operatoren erfordern exakt gleichen Typ. char nur Vergleiche char ↔ char.
+
+### Variablen und Speicher
+let name[:Typ] = Ausdruck; bzw. const name[:Typ] = Ausdruck;. Initialisierung obligatorisch, ohne Typannotation wird Ausdruckstyp übernommen. Bindungen bleiben statisch typisiert; const kann nicht zugewiesen werden. Zuweisung ist an eine benannte mutable lokale Bindung oder ein Element einer solchen Arraybindung möglich, als name = Ausdruck; oder Compound-Zuweisung (siehe Operatoren). Prefix-/Postfix-Update ist auch ein Ausdruck; Zuweisungsausdrücke und allgemeine Lvalues fehlen. Index-Lvalues sind auf Arraynamen und einfache Zuweisung begrenzt (Abschnitt 9). Keine globalen/uninitialisierten Variablen. Blöcke öffnen lexikalische Scopes. Doppelte Namen im selben Scope sind Fehler, Shadowing in inneren erlaubt. Parameter leben in einem äußeren Funktionsscope. Initialisierer sieht vorangegangene Bindungen. String-Zuweisung gibt deterministisch die alte Referenz frei, nachdem neuer Wert vollständig ausgewertet ist. Lesen kopiert Handle mit Retain, nicht Inhalt; immutable Inhalt macht Aliasing sicher.
+
+## 3. Operatoren
+
+Absteigende Präzedenz, binäre Operatoren linksassoziativ außer **; ** und ?: rechtsassoziativ. Klammern überschreiben Präzedenz.
+
+| Priorität | Operatoren | Typregel |
+|---:|---|---|
+| 13 | Klammern, Funktionsaufruf, .member, [index], Postfix ++ -- | passende Werte; Update nur mutable Integerbindung |
+| 12 | unär + - ! ~, Präfix ++ --, cast, sizeof, alignof | +/− Zahl, ! bool, ~ und Update Integer |
+| 11 | ** | Integer-Potenz, rechtsassoziativ |
+| 10 | * / % | Zahlen, % nur Integer |
+| 9 | + - | Zahlen; string + string → string |
+| 8 | << >> >>> | Integer |
+| 7 | < > <= >= | Zahlen oder char: bool |
+| 6 | == != | Zahlen, gleichartige bool/char/string: bool |
+| 5 | & | Integer |
+| 4 | ^ | Integer |
+| 3 | \| | Integer |
+| 2 | && | bool |
+| 1 | \|\| | bool |
+| 0 | ?: | bool-Bedingung, identische nicht-void Zweigtypen |
+
+Operanden links→rechts, && und || mit Short-Circuit. Alle Integer +, −, *, **, Negation, ++/-- und Bitoperationen modulo 2^N; signed und unsigned haben den definierten Ergebnisbereich. / und % bei signed runden zur Null; Division durch 0 oder MIN/−1 (auch %) beendet Prozess definiert mit Status 70. Bei unsigned Division/Modulo durch 0 ebenfalls Status 70. Shift-Distanz wird nach Ergebnisbreite auf die unteren log2(N) Bits maskiert (N=8,16,32,64,128); >> bei signed arithmetisch, bei unsigned logisch; >>> logisch. Ergebnis behält gemeinsamen Typ (auch signed). Integervergleiche gemäß signedness. char vergleicht Skalarwerte.
+
+Float-Arithmetik SSE/SSE2, IEEE 754 binary32/binary64, normale CPU-Standardrundung round-to-nearest ties-to-even. Gleitkomma-Division durch Null folgt IEEE-Verhalten; NaN ungeordnet (Vergleiche außer != falsch; != wahr). Keine Garantie für Bit-identische NaN-Payloads. string + string erzeugt dynamischen String; keine implizite Stringkonvertierung im +. ** ist Integer-Potenzierung durch wiederholtes Quadrieren, rechtsassoziativ: 2**3**2 = 512. Anders als in JavaScript binden unäre Operatoren stärker, daher −2**2 = 4; Klammern für −(2**2) = −4. 0**0 = 1. Negative signed Exponenten beenden den Prozess mit Status 75. Gleitkomma-Potenzierung nicht unterstützt.
+
+- ++name/--name liefern den neuen Wert, name++/name-- liefern den alten Wert. Der Name muss eine veränderbare Integerbindung sein, kein const, char, float, Index oder allgemeiner Ausdruck. Updates erfolgen sofort in Links-nach-rechts-Auswertungsreihenfolge und mit definierter Breiten-Normalisierung.
+- Zusammengesetzte Zuweisung: +=, -=, *=, /=, %=, **=, &=, |=, ^=, <<=, >>=, >>>=. Nur als Anweisung oder for-Update; alter Wert vor RHS lesen, RHS einmal auswerten, normale binäre Typregeln anwenden und Ergebnis verlustfrei zuweisen. Z.B. x:u8 mit x+=1u8 zulässig, x+=1 (i32-Promotion) nicht ohne explizite Konvertierung. string += string ist erlaubt und erhält Ownership.
+- Bedingter Ausdruck: boolExpr ? exprA : exprB. Nur ausgewählter Zweig wird ausgewertet; beide Zweige werden statisch geprüft und müssen exakt denselben nicht-void Typ besitzen. Kein gemeinsamer Promotion-Typ, keine kontextuelle Narrowing-Klassifikation des Gesamtausdrucks. Verschachtelte Ausdrücke sind rechtsassoziativ; der Operator bindet schwächer als ||.
+- ??, ?., logische Compound-Zuweisungen, allgemeine Lvalues und Zuweisungsausdrücke bleiben offen.
+
+## 4. Funktionen und Kontrollfluss
+
+`function name(a: Typ, ...): Typ { ... }`. Maximal 8 Parameter. Jeder Parameter wird nach Wert übergeben; string ist ein unveränderlicher, besitzender Handle. Argumente werden links nach rechts ausgewertet. Funktionsnamen sind in dieser Version eindeutig und müssen vor Verwendung definiert sein; direkte Rekursion ist verfügbar, wechselseitige Rekursion noch nicht. Keine verschachtelten Funktionen, Überladung, Standardparameter, Funktionspointer oder Closures.
+
+Genau eine parameterlose `main`-Funktion mit Rückgabetyp i32, i64 oder void ist erforderlich. Ihr Rückgabewert beendet den Prozess (Linux beobachtet die unteren 8 Bit, Windows API die unteren 32 Bit). Void impliziert Status 0. Non-void-Funktionen brauchen auf allen syntaktisch nachweisbaren Pfaden eine Rückgabe; eine Schleife wird dabei konservativ nicht als garantierte Rückgabe gewertet. Void-Funktionen akzeptieren `return;` oder implizites Ende.
+
+- `if (boolExpr) { ... } else if (boolExpr) { ... } else { ... }`: Blöcke obligatorisch; else-Zweige optional.
+- `while (boolExpr) { ... }`: Vorabprüfung.
+- `do { ... } while (boolExpr);`: Nachprüfung, mindestens eine Iteration.
+- `for (init; condition; update) { ... }`: init ist let/const-Bindung, Zuweisung, Funktionsaufruf oder leer; condition ist bool oder leer (=true); update ist namensbasierte Zuweisung, Compound-Zuweisung, Präfix-/Postfix-Update oder leer. init kann auch ein benanntes Update sein. Der Initialisierungsscope endet hinter der Schleife. Continue springt zu update.
+- break/continue betreffen nur die innerste Schleife; außerhalb einer Schleife ist ihre Verwendung ein Fehler.
+- return beendet die Funktion direkt. Der Compiler führt vor jedem normalen/return/break/continue-Scope-Exit die erforderlichen String-Drops aus. Exceptions und deferred cleanup fehlen.
+
+## 5. Native Strings
+
+Strings sind unveränderliche UTF-8-Werte. Ein Stringwert ist ein owned 64-Bit-Handle auf Header und Bytes: 8 Byte signed Referenzzähler (−1 = immortal Literal), 8 Byte unsigned Byte-Länge, Inhalt und trailing NUL (nicht zur Länge gehörend). Eingebettetes NUL erlaubt. VM oder tracing GC nicht nötig. Handle kein C-Pointervertrag; c_str() und Pointer offen.
+
+Statische Literale leben im RX-Segment, dynamische Werte in nicht ausführbarem OS-Speicher. Normale Variablen, Parameter, Rückgaben, verkettete/interpolierte Strings und temporäre Resultate werden automatisch refcount-basiert verwaltet. Referenzzählung derzeit single-threaded, keine atomaren Operationen. Linux mmap/munmap, Windows VirtualAlloc/VirtualFree. Maximaler dynamischer Stringinhalt: 64 MiB; Überschreiten, Allokationsfehler oder Index-Regelverletzung: stderr, Status 72. Bei normalem Prozessende prüft Runtime, dass Zähler lebender Heap-Strings null ist (Ownership-Invariante; Status 71 bei Verletzung). Runtime-Traps beenden Prozess ohne Exception-Unwinding. Details: OWNERSHIP.md.
+
+Alle Indizes und Längen sind Unicode-Skalarwerte (Codepoints, nicht Grapheme), außer byteLength/size(). Alle Bereichsargumente erwarten i64 bzw. einen verlustfrei nach i64 konvertierbaren Integer. Alle Stringargumente sind string. Vergleich ==/!= bytegenau, keine automatische Unicode-Normalisierung.
+
+| Operation | Rückgabetyp | Semantik |
+|---|---|---|
+| s.length | i64 | Zahl der Unicode-Skalare |
+| s.byteLength / s.size() | i64 | UTF-8-Bytes ohne NUL-Terminator |
+| s[i] | char | Skalar an 0-basiertem Index, negativer/zu großer Index: Fehler |
+| s.charAt(i) | string | ein Skalar als neuer String, gleiche Grenzen |
+| s.substring(start,end) / s.slice(start,end) | string | halboffen [start,end), 0 ≤ start ≤ end ≤ length; keine negative Indizierung/Sortierung |
+| s.includes(t) / s.contains(t) | bool | bytegenau enthaltene Skalarsequenz |
+| s.startsWith(t), s.endsWith(t) | bool | exakter Präfix/Suffix, leerer t wahr |
+| s.indexOf(t) | i64 | erster 0-basierter Skalarindex, −1 wenn nicht enthalten; leerer t: 0 |
+| s.lastIndexOf(t) | i64 | letzter Skalarindex (auch überlappende Treffer), −1 wenn nicht enthalten; leerer t: length |
+| s.replace(t,r) | string | ersetzt ersten exakten Treffer, kein Regex; leerer t fügt r am Anfang ein |
+| s.replaceAll(t,r) | string | ersetzt links→rechts nicht überlappende Treffer; leerer t fügt r an allen Skalargrenzen inkl. Anfang/Ende ein |
+| s.repeat(n) | string | n≥0, n Wiederholungen, 0/leer ergeben leeren String |
+| s.padStart(n,p), s.padEnd(n,p) | string | mindestens n Skalare, p repetiert und auf Skalargrenze gekürzt; negativer n Fehler, leeres p oder n≤length: unverändert |
+| s.trim(), trimStart(), trimEnd() | string | entferne Unicode-White_Space an beiden/ersten/letzten Rändern |
+| s.toLowerCase(), toUpperCase() | string | volle locale-neutrale Default-Case-Mappings Unicode 15.0.0 einschließlich Expansion und griechischem Final Sigma; keine sprach-/locale-spezifische Anpassung |
+| s.toString() | string | unveränderter Wert, Ownership-Transfer |
+
+Seit 0.0.9 liefert split(separator) ein dynamisches string[]; exakt ein Separator, nichtüberlappende Suche, leere Felder, leeres Trennzeichen teilt in Skalare (siehe DYNAMIC-ARRAYS.md). c_str() fehlt bis zur typisierten Pointer-/Lifetime-Spezifikation. Case-Folding/Normalisierung und Graphemsegmentierung keine aktuellen Features. Naive literale Suche kann O(n*m) Laufzeit haben; keine Regex oder Leistungs-/DoS-Garantie. Padding erfordert explizites zweites Argument. String-Literalvergleich berücksichtigt eingebettete NUL-Bytes.
+
+## 6. Eingabe, print, write und toString
+print(expr); schreibt einen Wert und LF auf stdout. write(expr); schreibt denselben formatierten Wert ohne LF. Beide sind Anweisungen; void ist unzulässig. .toString() auf allen aktuell unterstützten primitiven Werttypen (außer void) liefert denselben darstellbaren Text ohne LF. Interpolation nutzt gleiche Konvertierung.
+- signed/unsigned Integer: exakte Dezimalausgabe (inkl. min/max).
+- bool: true/false.
+- char: UTF-8-Kodierung des Skalars.
+- string: rohe UTF-8-Bytes einschließlich eingebetteter NULs.
+- f32/f64: feste Ausgabe mit sechs Nachkommastellen; der Nachkommateil wird mittels binärer CPU-Arithmetik skaliert und zur Null gekürzt, kein verlustfreier Roundtrip-Formatter. Werte mit absolutem Betrag >=10^12: <float outside fixed-format range>; NaN/±Inf: nan/inf/-inf. Negative Null mit Minus.
+
+Windows verwendet bei echten Konsolen GetConsoleMode, MultiByteToWideChar (UTF-8 zu UTF-16 an Skalargrenzen) und WriteConsoleW; bei Datei/Pipe schreibt WriteFile unveränderte UTF-8-Bytes. Kein Wechsel der Codepage. Die tatsächliche Schrift-/Terminaldarstellung und Windows-Ausführung bleiben für 0.0.4 ungetestet. Umgeleitete Testausgabe wird als Bytefolge verglichen.
+
+### Eingabe
+
+Die Eingabe-Builtins sind reservierte Namen mit exakt null Argumenten. Sie sind normale typisierte Ausdrücke oder eigenständige Aufrufanweisungen; ein verworfenes read() wird freigegeben.
+
+| Builtin | Typ | Semantik |
+|---|---|---|
+| read() | string | Liest eine Zeile, entfernt LF und ggf. unmittelbar vorhergehendes CR; leere Zeile gültig; eine nichtleere Schlusszeile ohne LF wird zurückgegeben |
+| readChar() | char | Nächster Unicode-Skalar aus demselben Strom; CR/LF und NUL sind normale Zeichen; kein Raw-Key-API |
+| readInt() | i64 | Ganze Zeile, außen ASCII-Whitespace getrimmt, optionales +/- und dezimale Ziffern, exakte signed-i64-Bereichsprüfung |
+| readFloat() | f64 | Ganze Zeile, optionales +/-, Dezimalpunkt/Dezimalexponent; exakte IEEE-754 ties-to-even-Rundung inklusive subnormaler Werte und negativer Null |
+| eof() | bool | Peek auf Eingabestrom, kein Verbrauch; kann warten, bis Daten oder EOF vorliegen |
+
+Alle Leser teilen einen Prozess-statischen 4-KiB-Lese-Puffer; reine UTF-8-Daten bei Linux und umgeleitetem Windows-stdin, echte Windows-Konsolen per ReadConsoleW und WideCharToMultiByte. Unicode-Validierung strikt. Max. 1 MiB UTF-8 pro Zeile vor LF einschließlich eines ggf. vorhandenen CR; bei Überschreitung Status 79. EOF ohne noch zu lesende Daten: read/readChar/readInt/readFloat Status 76. eof() dient zur sicheren Abfrage vor einer Eingabe; leere Zeilen bleiben davon unterscheidbar. Ungültiges Unicode Status 78, Zahlsyntax/Überlauf oder Zahlen-Ressourcengrenze Status 77.
+
+Float-Grammatik: optionales Vorzeichen, mindestens eine Ziffer (auch vor/nach Dezimalpunkt), optionales e/E mit optionalem Vorzeichen und mindestens einer Ziffer; Dezimalpunkt statt Komma, keine NaN/Inf/Hex/Suffixe. Maximal 768 signifikante Dezimalziffern ab der ersten Nichtnull und expliziter Exponent ±1.000.000. Überlauf zu Infinity ist Fehler; kleine Werte können zu signed zero runden. Der bestehende print/write-Formatter ist nicht verlustfrei. Einzelheiten einschließlich Terminalmodus und Implementierung: EINGABE.md.
+
+## 7. Grammatik (vereinfachte EBNF)
+
+```ebnf
+program      = { function | structDecl | enumDecl } EOF ;
+structDecl   = "struct" ID "{" ID ":" valueType ";" { ID ":" valueType ";" } "}" ;
+enumDecl     = "enum" ID ":" primitive "{" enumMember { "," enumMember } [ "," ] "}" ;
+enumMember   = ID "=" [ "-" ] INT ;
+recordLiteral = ID "{" ID ":" expr { "," ID ":" expr } "}" ;
+function     = "function" ID "(" [ param { "," param } ] ")" ":" type block ;
+param        = ID ":" valueType ;
+type         = valueType | "void" ;
+valueType    = ( primitive | ID ) { "[" [ INT ] "]" } ;
+primitive    = "i8" | "i16" | "i32" | "i64" | "u8" | "u16" | "u32" | "u64" | "i128" | "u128"
+             | "byte" | "short" | "int" | "uint" | "long" | "ulong" | "isize" | "usize"
+             | "bool" | "char" | "f32" | "float" | "f64" | "double" | "string" ;
+block        = "{" { stmt } "}" ;
+stmt         = arrayMutation ";" | binding ";" | assignment ";" | update ";" | call ";" | inputCall ";" | ("print" | "write") "(" expr ")" ";"
+             | "return" [ expr ] ";" | block
+             | ifStmt | "while" "(" expr ")" block
+             | "do" block "while" "(" expr ")" ";"
+             | "for" "(" [binding | assignment | update | call | arrayMutation] ";" [expr] ";"
+               [assignment | update | arrayMutation] ")" block | "break" ";" | "continue" ";" ;
+ifStmt       = "if" "(" expr ")" block [ "else" (block | ifStmt) ] ;
+binding      = ("let" | "const") ID [ ":" valueType ] "=" expr ;
+assignment   = ID path "=" expr | ID ("=" | "+=" | "-=" | "*=" | "/=" | "%=" | "**="
+                    | "&=" | "|=" | "^=" | "<<=" | ">>=" | ">>>=") expr ;
+path         = ( "." ID | "[" expr "]" ) { "." ID | "[" expr "]" } ;
+arrayMutation = ID [ path ] "." ( "push" "(" expr ")" | "pop" "(" ")" ) ;
+update       = ("++" | "--") ID | ID ("++" | "--") ;
+call         = ID "(" [ expr { "," expr } ] ")" ;
+expr         = unary { binaryOp unary } [ "?" expr ":" expr ] ; (* Präzedenz nach Tabelle *)
+unary        = ("+" | "-" | "!" | "~") unary | (primary | update) { access } ;
+inputCall    = ("read" | "readChar" | "readInt" | "readFloat" | "eof") "(" ")" ;
+primary      = recordLiteral | arrayLiteral | INT | FLOAT | CHAR | STRING | template | "true" | "false" | ID | call | inputCall
+             | "(" expr ")" | "cast" "<" type ">" "(" expr ")"
+             | ("sizeof" | "alignof") "(" type ")" ;
+access       = "." ( "length" | "byteLength" | ID [ "(" [expr { "," expr }] ")" ] )
+             | "[" expr "]" ;
+arrayLiteral = "[" [ expr { "," expr } ] "]" ;
+template     = BACKTICK rawSegment { "${" expr "}" rawSegment } BACKTICK ;
+```
+
+Methoden- und Konvertierungsregeln sind semantisch einzuhalten. Aufruf-/Zuweisungsanweisungen sind keine allgemeinen Expression-Statements.
+
+## 8. Fehler, Grenzen, Sicherheitsmodell
+
+Quelle max. 256 KiB; emittiertes Assembly max. 4 MiB (ohne Runtime); max. 64 nominale Typen/32 Member, 128 Funktionen, 8 Parameter, 256 lokale Bindungen inkl. Parameter je Funktion (kumuliert auch über getrennte Scopes), max. 128 geschachtelte Ausdrucks-/Block-/Anweisungsstufen. Funktionsframe aus lokalen Slotanzahlen × 16 Byte, max. 4096 Byte; weitere temporäre Stackwerte kommen hinzu. Laufzeitrekursion durch Host-Stack begrenzt; kein automatischer Stackoverflow-Recovery Handler.
+
+Diagnose datei.bjs:zeile:byte-spalte: error: ... am aktuellen Token, ggf. folgendes Token; kein AST-basierter Quellbereich-/Mehrfachdiagnose-Recovery. Native Backend-/Layout- und Datei-I/O-Fehler separat. Vor Veröffentlichung auftretende Fehler lassen die vorhandene Ausgabe unverändert. Runtime-Codes: 70 Integer-Division, 71 Ownership-Invariante/Free-Fehler, 72 String-Grenze/Bereich/Allokation, 73 ungültiger numerischer/char-Cast, 74 OS-I/O-Fehler, 75 negativer Integer-Exponent, 76 Eingabeende, 77 ungültige/nicht darstellbare Zahl, 78 ungültiges Unicode, 79 Eingabezeilenlimit, 80 Array-Bounds/Allokation, leeres Pop, Längenüberschreitung bei Push/Split, 81 Struct-Allokation/Ownership-Invariante. Betriebssystembeendigung oder Stackoverflow können andere Codes haben. Safe Default ohne rohe Pointer/Heap-Zugriff durch BitJS; formales Unsafe-Modell/FFI/Threads noch nicht vorhanden. Keine Sicherheitsfreigabe für nicht vertrauenswürdige Produktionsquellen.
+
+
+## 9. Typisierte Arrays
+
+ARRAYS.md und AGGREGATES.md definieren feste T[N] (1..4096) und homogene Arrayliterale, unabhängige Wertkopien, Indexlesen/-zuweisung, length und natürliche logische Layoutgrößen. Alle konkreten Werttypen außer void als Elemente. Seit 0.0.11 auch Structs, Enums und verschachtelte Arrays. Feste Dimensionen können rekursiv in dynamische Dimensionen umgewandelt werden, wenn Blatt-Typ identisch und alle festen Zieldimensionen unverändert bleiben. Dynamisch→fest und Element-Promotion verboten. Arrayargumente und Rückgaben übernehmen owned Handles; Scope-Drops und Discard geben sie frei. Fehler 80 bei Bounds/Allokation, 71 bei Ownership-Verletzung. Ganze Arrays nicht direkt druck-/interpolierbar oder binär vergleichbar. Mutation nur an benannten mutable Wurzeln, einfache Zuweisung auch über verkettete Pfade.
+
+## 10. Dynamische Arrays
+
+DYNAMIC-ARRAYS.md und AGGREGATES.md definieren T[], typisierte leere Literale, rekursive kompatible Arraykonvertierung, push(expr) → i64, pop() → T. Resize an dynamischer Zieldimension einer benannten mutable Wurzel, auch durch Feld-/Indexpfad. Indizes, dann Argument einmal auswerten, aktuelle Wurzel laden und verändern. COW-Wertsemantik. sizeof/alignof(T[])=8. String.split(separator) → string[] exakt ein Argument, literal/nichtüberlappend, leere Felder erhalten, leerer Separator auf Unicode-Skalarbasis. Max. 4096 Elemente je Dimension, Status 80 für Bounds, Allokation, leeres Pop oder Längenüberschreitung. Kein öffentlicher Kapazitäts-/Layoutvertrag.
+
+## 11. Nominale Structs und Enums
+
+RECORDS-ENUMS.md und AGGREGATES.md definieren nominale Structs mit vollständiger expliziter geordneter Initialisierung, natürlichen logischen Layouts und Feldlesen/-zuweisung. Primitive, Enums, Structs und Arrays als Felder. COW mit rekursiven verwalteten Drops. sizeof/alignof bezieht sich auf logisches Layout, intern nested Werte als Handles. Enums: explicit underlying Integer 8..64 Bit, explizite eindeutige Werte, gleiche Typen per ==/!= und expliziter Cast zum exakt deklarierten underlying-Typ. Keine Umwandlung von Zahlen in Enums. Keine nominale Promotion, kein direkter Druck oder Interpolation. Beide in Funktionsparametern/Rückgaben und ternären Ausdrücken identischer Typen. 64 nominale Typen, 32 Member. Status 81 für Struct-Allokation/Ownership. Klassen mit new/this, Methoden, Konstruktoren und Referenzsemantik sind nächste Priorität, noch nicht implementiert.
+
+## 12. Verschachtelte Aggregate
+
+AGGREGATES.md ist normativ für 0.0.11: Wiederholte Typsuffixe binden von links nach rechts. Verkettete Feld-/Indexzugriffe und mutable Pfadzuweisungen, Resize-Ausdrücke auch in verschachtelten benannten Arrays; rekursive COW-Ownership und transitive Freigabe. Nominale Typen vor Verwendung vollständig deklarieren, rekursive Definitionen verboten. Read-Snapshot benannter Wurzeln vor Indexauswertung; Mutationspfade nach Indizes und RHS gegen aktuellen Root-Slot. 8192 internierte Arraytypen, statische Aggregattiefe 64, logische Typgröße 64 MiB, pro Dimension bis 4096 Elemente. Private aggregierte Werte liegen physisch als 8-Byte-Handles in Elternelementen/-feldern; kein Inline-/FFI-Layoutversprechen. Keine Compound-/Increment-Pfadmutation, ungeprüfter Pointer oder Klassen in 0.0.11.

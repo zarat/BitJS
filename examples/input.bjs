@@ -1,0 +1,17 @@
+// Eingabe mit Prompt (kein Zeilenumbruch durch write()).
+function main(): i32 {
+    write("Wie heisst du? ");
+    let name: string = read();
+
+    write("Wie alt bist du? ");
+    let age: i64 = readInt();
+
+    write("Deine Lieblingszahl (mit Dezimalpunkt): ");
+    let number: f64 = readFloat();
+
+    write("Ein Zeichen oder Emoji: ");
+    let symbol: char = readChar();
+
+    print(`Hallo ${name}! Alter: ${age}, Zahl: ${number}, Zeichen: ${symbol}`);
+    return 0;
+}

@@ -1,0 +1,15 @@
+Regression: output directory removed before final declaration case
+Original packaged CMD rejected by lifecycle guard: 61 not less than 58 : temporary directory was removed before the final test
+Old ordering exit: 1 stderr: bitjs: error: cannot publish output; verify path, permissions and file locks
+Fixed ordering exit: 0 PE bytes: 69120
+Declaration output matches expected bytes on Linux
+test_guard_detects_previous_bug (__main__.SmokeCmdLifecycle.test_guard_detects_previous_bug) ... ok
+test_native_script (__main__.SmokeCmdLifecycle.test_native_script) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+BitJS 0.0.22-declarations (standalone backend)
+PASS: standalone Linux input/output, fixed/dynamic arrays, split, structs/enums, nested aggregates, classes, scaling and access/static OOP, inheritance and virtual dispatch, global bindings and defaults, interfaces and checked casts, generics and multi-file modules and optimized/reference array fastpaths and forward declarations with empty compiler PATH
+Both compiler binaries byte-identical to original 0.0.22 release

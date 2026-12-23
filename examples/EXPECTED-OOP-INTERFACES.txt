@@ -1,0 +1,11 @@
+Square
+25
+4
+Triangle
+6
+3
+true
+true
+false
+true
+25

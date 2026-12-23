@@ -1,0 +1,27 @@
+test_module_comment_and_template_text (__main__.Modules.test_module_comment_and_template_text) ... ok
+test_module_cycles_and_missing_file (__main__.Modules.test_module_cycles_and_missing_file) ... ok
+test_module_diagnostic_locations (__main__.Modules.test_module_diagnostic_locations) ... ok
+test_module_diamond_globals_and_initialization_order (__main__.Modules.test_module_diamond_globals_and_initialization_order) ... ok
+test_module_duplicate_names_and_late_import (__main__.Modules.test_module_duplicate_names_and_late_import) ... ok
+test_module_empty_large_invalid_utf8 (__main__.Modules.test_module_empty_large_invalid_utf8) ... ok
+test_module_example (__main__.Modules.test_module_example) ... ok
+test_module_exports_all_declaration_kinds (__main__.Modules.test_module_exports_all_declaration_kinds) ... ok
+test_module_false_positive_raw_prefilter (__main__.Modules.test_module_false_positive_raw_prefilter) ... ok
+test_module_file_identity_and_fifo (__main__.Modules.test_module_file_identity_and_fifo) ... ok
+test_module_generic_interface_and_cast (__main__.Modules.test_module_generic_interface_and_cast) ... ok
+test_module_generic_private_nominal_argument_does_not_leak (__main__.Modules.test_module_generic_private_nominal_argument_does_not_leak) ... ok
+test_module_generic_same_spelling_different_types (__main__.Modules.test_module_generic_same_spelling_different_types) ... ok
+test_module_generics_cross_namespace_and_alias_identity (__main__.Modules.test_module_generics_cross_namespace_and_alias_identity) ... ok
+test_module_local_shadowing_and_contextual_words (__main__.Modules.test_module_local_shadowing_and_contextual_words) ... ok
+test_module_many_modules (__main__.Modules.test_module_many_modules) ... ok
+test_module_path_relative_to_importer_and_unicode (__main__.Modules.test_module_path_relative_to_importer_and_unicode) ... ok
+test_module_private_and_missing_exports (__main__.Modules.test_module_private_and_missing_exports) ... ok
+test_module_protects_imported_source_and_existing_output (__main__.Modules.test_module_protects_imported_source_and_existing_output) ... ok
+test_module_root_main_only_and_const_import (__main__.Modules.test_module_root_main_only_and_const_import) ... ok
+test_module_separate_namespaces_and_nominal_identity (__main__.Modules.test_module_separate_namespaces_and_nominal_identity) ... ok
+test_module_standalone_cross_pe_and_deterministic (__main__.Modules.test_module_standalone_cross_pe_and_deterministic) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.061s
+
+OK

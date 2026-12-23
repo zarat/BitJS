@@ -1,0 +1,69 @@
+// Classes share identity; structs and arrays themselves remain value types.
+enum Rank: u8 { Guest = 0, Member = 1 }
+struct Point { x: i32; y: i32; }
+
+class Player {
+    name: string;
+    position: Point = Point { x: 0, y: 0 };
+    rank: Rank = Rank.Guest;
+    scores: i32[];
+    totalScore: i32;
+
+    constructor(name: string, x: i32, y: i32) {
+        this.name = name;
+        this.move(x, y); // forward method reference
+    }
+    move(x: i32, y: i32): void {
+        this.position.x = x;
+        this.position.y = y;
+    }
+    function addScore(score: i32): Player {
+        this.scores.push(score);
+        this.totalScore += score;
+        return this;
+    }
+    description(): string {
+        return `${this.name} @ (${this.position.x}, ${this.position.y})`;
+    }
+}
+
+struct Team { players: Player[]; label: string; }
+
+class Match {
+    team: Team = Team { players: [], label: "BitJS" };
+    add(p: Player): void {
+        this.team.players.push(p);
+    }
+    get(i: i32): Player {
+        return this.team.players[i];
+    }
+}
+
+function main(): i32 {
+    let a = new Player("Max 🌍", 10, 20);
+    const alias = a;
+    let match = new Match();
+    match.add(a);
+    match.add(new Player("Lena", 5, 6));
+
+    alias.move(50, 20);
+    match.get(0).addScore(7).addScore(8);
+    print(a.description());
+    print(a.scores.length);
+    print(a.scores[1]);
+    print(a.totalScore);
+    print(a == alias);
+    print(a == match.get(1));
+
+    let old = match.team;
+    match.team.players.push(new Player("Sam", 1, 2));
+    print(old.players.length);
+    print(match.team.players.length);
+    old.players[0].move(100, 200);
+    print(match.get(0).description());
+    print(new Player("Temp", 0, 0).description());
+
+    print(sizeof(Player));
+    print(alignof(Player));
+    return 0;
+}

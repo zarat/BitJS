@@ -1,0 +1,2 @@
+BitJS 0.0.27-xmm-codegen (standalone backend)
+PASS: standalone Linux input/output, fixed/dynamic arrays, split, structs/enums, nested aggregates, classes, scaling and access/static OOP, inheritance and virtual dispatch, global bindings and defaults, interfaces and checked casts, generics and multi-file modules and optimized/reference array fastpaths forward declarations and typed IR, constant folding, local DCE, register allocation and slot reuse, scalar and XMM codegen with empty compiler PATH

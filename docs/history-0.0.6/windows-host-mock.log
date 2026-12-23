@@ -1,0 +1,6 @@
+test_windows_host_native_cli_abi (__main__.WindowsHostMock.test_windows_host_native_cli_abi) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+OK

@@ -1,0 +1,1609 @@
+BitJS 0.0.25-register-allocation: native Linux test host
+User confirmed real 0.0.24 Windows and Linux/WSL.
+GNU assembler (GNU Binutils for Debian) 2.44
+Copyright (C) 2025 Free Software Foundation, Inc.
+gcc (Debian 14.2.0-19) 14.2.0
+BitJS 0.0.25-register-allocation (standalone backend)
+===== native-o1 =====
+Host: Linux-6.18.64-x86_64-with-glibc2.41 (linux-x86_64)
+test_aggregate_cleanup_under_memory_limit (__main__.BitJSTest.test_aggregate_cleanup_under_memory_limit) ... ok
+test_aggregate_deep_depth_and_limits (__main__.BitJSTest.test_aggregate_deep_depth_and_limits) ... ok
+test_aggregate_dynamic_struct_array_growth_pop (__main__.BitJSTest.test_aggregate_dynamic_struct_array_growth_pop) ... ok
+test_aggregate_enum_arrays_all_underlying (__main__.BitJSTest.test_aggregate_enum_arrays_all_underlying) ... ok
+test_aggregate_example (__main__.BitJSTest.test_aggregate_example) ... ok
+test_aggregate_fixed_struct_arrays (__main__.BitJSTest.test_aggregate_fixed_struct_arrays) ... ok
+test_aggregate_layout_logical_vs_runtime (__main__.BitJSTest.test_aggregate_layout_logical_vs_runtime) ... ok
+test_aggregate_multidimensional_fixed_dynamic_widen (__main__.BitJSTest.test_aggregate_multidimensional_fixed_dynamic_widen) ... ok
+test_aggregate_nested_error_paths (__main__.BitJSTest.test_aggregate_nested_error_paths) ... ok
+test_aggregate_nested_struct_value_copies (__main__.BitJSTest.test_aggregate_nested_struct_value_copies) ... ok
+test_aggregate_path_index_rhs_evaluation (__main__.BitJSTest.test_aggregate_path_index_rhs_evaluation) ... ok
+test_aggregate_pe_cross_target (__main__.BitJSTest.test_aggregate_pe_cross_target) ... ok
+test_aggregate_random_path_cow_oracle (__main__.BitJSTest.test_aggregate_random_path_cow_oracle) ... ok
+test_aggregate_recursive_call_and_discard (__main__.BitJSTest.test_aggregate_recursive_call_and_discard) ... ok
+test_aggregate_recursive_type_and_nominal_rejections (__main__.BitJSTest.test_aggregate_recursive_type_and_nominal_rejections) ... ok
+test_aggregate_wide_nested_push_pop (__main__.BitJSTest.test_aggregate_wide_nested_push_pop) ... ok
+test_array_alias_and_self_assignment (__main__.BitJSTest.test_array_alias_and_self_assignment) ... ok
+test_array_all_primitive_types (__main__.BitJSTest.test_array_all_primitive_types) ... ok
+test_array_bounds (__main__.BitJSTest.test_array_bounds) ... ok
+test_array_cross_target (__main__.BitJSTest.test_array_cross_target) ... ok
+test_array_example (__main__.BitJSTest.test_array_example) ... ok
+test_array_for_update_and_narrowing (__main__.BitJSTest.test_array_for_update_and_narrowing) ... ok
+test_array_index_and_literal_evaluation_once (__main__.BitJSTest.test_array_index_and_literal_evaluation_once) ... ok
+test_array_invalid_literal (__main__.BitJSTest.test_array_invalid_literal) ... ok
+test_array_max_length (__main__.BitJSTest.test_array_max_length) ... ok
+test_array_return_parameter_and_discard (__main__.BitJSTest.test_array_return_parameter_and_discard) ... ok
+test_array_scope_cleanup_and_bounded_stress (__main__.BitJSTest.test_array_scope_cleanup_and_bounded_stress) ... ok
+test_array_type_and_operations_rejected (__main__.BitJSTest.test_array_type_and_operations_rejected) ... ok
+test_assembly (__main__.BitJSTest.test_assembly) ... ok
+test_bad_escape (__main__.BitJSTest.test_bad_escape) ... ok
+test_bad_main (__main__.BitJSTest.test_bad_main) ... ok
+test_bit_ops (__main__.BitJSTest.test_bit_ops) ... ok
+test_break_outside_loop (__main__.BitJSTest.test_break_outside_loop) ... ok
+test_char_empty (__main__.BitJSTest.test_char_empty) ... ok
+test_char_escapes (__main__.BitJSTest.test_char_escapes) ... ok
+test_char_invalid_cast (__main__.BitJSTest.test_char_invalid_cast) ... ok
+test_char_invalid_count (__main__.BitJSTest.test_char_invalid_count) ... ok
+test_char_invalid_negative_cast (__main__.BitJSTest.test_char_invalid_negative_cast) ... ok
+test_char_numeric_type_error (__main__.BitJSTest.test_char_numeric_type_error) ... ok
+test_char_utf8 (__main__.BitJSTest.test_char_utf8) ... ok
+test_class_array_identity_and_value_copies (__main__.BitJSTest.test_class_array_identity_and_value_copies) ... ok
+test_class_call_and_type_errors (__main__.BitJSTest.test_class_call_and_type_errors) ... ok
+test_class_cleanup_under_memory_limit (__main__.BitJSTest.test_class_cleanup_under_memory_limit) ... ok
+test_class_compound_and_postfix_path_updates (__main__.BitJSTest.test_class_compound_and_postfix_path_updates) ... ok
+test_class_construction_evaluation_order_and_receiver_once (__main__.BitJSTest.test_class_construction_evaluation_order_and_receiver_once) ... ok
+test_class_constructor_early_return_and_cleanup (__main__.BitJSTest.test_class_constructor_early_return_and_cleanup) ... ok
+test_class_defaults_empty_and_fresh_initializers (__main__.BitJSTest.test_class_defaults_empty_and_fresh_initializers) ... ok
+test_class_fields_must_be_acyclic_and_initialized (__main__.BitJSTest.test_class_fields_must_be_acyclic_and_initialized) ... ok
+test_class_forward_methods_recursive_and_template_scan (__main__.BitJSTest.test_class_forward_methods_recursive_and_template_scan) ... ok
+test_class_independent_namespaces_and_nominality (__main__.BitJSTest.test_class_independent_namespaces_and_nominality) ... ok
+test_class_managed_arguments_and_returns (__main__.BitJSTest.test_class_managed_arguments_and_returns) ... ok
+test_class_nested_value_vs_reference_semantics (__main__.BitJSTest.test_class_nested_value_vs_reference_semantics) ... ok
+test_class_pe_cross_target (__main__.BitJSTest.test_class_pe_cross_target) ... ok
+test_class_random_reference_aliasing (__main__.BitJSTest.test_class_random_reference_aliasing) ... ok
+test_class_reference_copy_and_rebinding (__main__.BitJSTest.test_class_reference_copy_and_rebinding) ... ok
+test_class_seven_explicit_arguments (__main__.BitJSTest.test_class_seven_explicit_arguments) ... ok
+test_classes_example (__main__.BitJSTest.test_classes_example) ... ok
+test_comments (__main__.BitJSTest.test_comments) ... ok
+test_comparisons (__main__.BitJSTest.test_comparisons) ... ok
+test_compound_assignments (__main__.BitJSTest.test_compound_assignments) ... ok
+test_compound_const (__main__.BitJSTest.test_compound_const) ... ok
+test_compound_float (__main__.BitJSTest.test_compound_float) ... ok
+test_compound_no_narrow (__main__.BitJSTest.test_compound_no_narrow) ... ok
+test_compound_requires_compatible_type (__main__.BitJSTest.test_compound_requires_compatible_type) ... ok
+test_compound_self_string (__main__.BitJSTest.test_compound_self_string) ... ok
+test_conditional_bool_required (__main__.BitJSTest.test_conditional_bool_required) ... ok
+test_conditional_lazy (__main__.BitJSTest.test_conditional_lazy) ... ok
+test_conditional_same_type (__main__.BitJSTest.test_conditional_same_type) ... ok
+test_conditional_string_ownership (__main__.BitJSTest.test_conditional_string_ownership) ... ok
+test_conditional_void (__main__.BitJSTest.test_conditional_void) ... ok
+test_const_assignment (__main__.BitJSTest.test_const_assignment) ... ok
+test_core_cache_marker (__main__.BitJSTest.test_core_cache_marker) ... skipped 'no compiler cache in standalone backend'
+test_deep_expression (__main__.BitJSTest.test_deep_expression) ... ok
+test_div_overflow_i64_runtime (__main__.BitJSTest.test_div_overflow_i64_runtime) ... ok
+test_div_overflow_runtime (__main__.BitJSTest.test_div_overflow_runtime) ... ok
+test_div_zero_runtime (__main__.BitJSTest.test_div_zero_runtime) ... ok
+test_do_while (__main__.BitJSTest.test_do_while) ... ok
+test_duplicate_local (__main__.BitJSTest.test_duplicate_local) ... ok
+test_dynamic_array_above_old_capacity (__main__.BitJSTest.test_dynamic_array_above_old_capacity) ... ok
+test_dynamic_array_all_primitive_types (__main__.BitJSTest.test_dynamic_array_all_primitive_types) ... ok
+test_dynamic_array_capacity_stress (__main__.BitJSTest.test_dynamic_array_capacity_stress) ... ok
+test_dynamic_array_context_and_conversions (__main__.BitJSTest.test_dynamic_array_context_and_conversions) ... ok
+test_dynamic_array_cross_target (__main__.BitJSTest.test_dynamic_array_cross_target) ... ok
+test_dynamic_array_errors (__main__.BitJSTest.test_dynamic_array_errors) ... ok
+test_dynamic_array_example (__main__.BitJSTest.test_dynamic_array_example) ... ok
+test_dynamic_array_fixed_copy_and_shared_empty (__main__.BitJSTest.test_dynamic_array_fixed_copy_and_shared_empty) ... ok
+test_dynamic_array_mutation_in_for_update (__main__.BitJSTest.test_dynamic_array_mutation_in_for_update) ... ok
+test_dynamic_array_parameter_return_and_discard (__main__.BitJSTest.test_dynamic_array_parameter_return_and_discard) ... ok
+test_dynamic_array_push_pop_expression_order (__main__.BitJSTest.test_dynamic_array_push_pop_expression_order) ... ok
+test_dynamic_array_randomized_value_oracle (__main__.BitJSTest.test_dynamic_array_randomized_value_oracle) ... ok
+test_dynamic_array_rejected_forms (__main__.BitJSTest.test_dynamic_array_rejected_forms) ... ok
+test_dynamic_array_string_cleanup_stress (__main__.BitJSTest.test_dynamic_array_string_cleanup_stress) ... ok
+test_dynamic_compiler_allocation_failure_preserves_output (__main__.BitJSTest.test_dynamic_compiler_allocation_failure_preserves_output) ... ok
+test_dynamic_compiler_distinct_array_types_and_wide_sizeof (__main__.BitJSTest.test_dynamic_compiler_distinct_array_types_and_wide_sizeof) ... ok
+test_dynamic_compiler_functions_parameters_locals (__main__.BitJSTest.test_dynamic_compiler_functions_parameters_locals) ... ok
+test_dynamic_compiler_method_parameter_table (__main__.BitJSTest.test_dynamic_compiler_method_parameter_table) ... ok
+test_dynamic_frame (__main__.BitJSTest.test_dynamic_frame) ... ok
+test_dynamic_native_ir_image_and_label_tables (__main__.BitJSTest.test_dynamic_native_ir_image_and_label_tables) ... ok
+test_dynamic_string_alias_and_assignment (__main__.BitJSTest.test_dynamic_string_alias_and_assignment) ... ok
+test_dynamic_string_function_and_discard (__main__.BitJSTest.test_dynamic_string_function_and_discard) ... ok
+test_dynamic_string_loop_cleanup (__main__.BitJSTest.test_dynamic_string_loop_cleanup) ... ok
+test_dynamic_string_recursive_return (__main__.BitJSTest.test_dynamic_string_recursive_return) ... ok
+test_dynamic_string_return_nested_scope (__main__.BitJSTest.test_dynamic_string_return_nested_scope) ... ok
+test_dynamic_string_while_do_cleanup (__main__.BitJSTest.test_dynamic_string_while_do_cleanup) ... ok
+test_eight_parameters (__main__.BitJSTest.test_eight_parameters) ... ok
+test_elf_image (__main__.BitJSTest.test_elf_image) ... ok
+test_elf_object (__main__.BitJSTest.test_elf_object) ... skipped 'native relocatable object output deferred; legacy -c tested separately'
+test_empty_string (__main__.BitJSTest.test_empty_string) ... ok
+test_enum_boundaries_and_same_type_equality (__main__.BitJSTest.test_enum_boundaries_and_same_type_equality) ... ok
+test_enum_in_struct_and_function (__main__.BitJSTest.test_enum_in_struct_and_function) ... ok
+test_enum_invalid_declarations (__main__.BitJSTest.test_enum_invalid_declarations) ... ok
+test_enum_nominal_safety (__main__.BitJSTest.test_enum_nominal_safety) ... ok
+test_eof_does_not_consume (__main__.BitJSTest.test_eof_does_not_consume) ... ok
+test_error_preserves_output (__main__.BitJSTest.test_error_preserves_output) ... ok
+test_exit_status (__main__.BitJSTest.test_exit_status) ... ok
+test_explicit_int_casts (__main__.BitJSTest.test_explicit_int_casts) ... ok
+test_expression_narrowing (__main__.BitJSTest.test_expression_narrowing) ... ok
+test_float32_and_float64 (__main__.BitJSTest.test_float32_and_float64) ... ok
+test_float_cast_inf (__main__.BitJSTest.test_float_cast_inf) ... ok
+test_float_cast_nan (__main__.BitJSTest.test_float_cast_nan) ... ok
+test_float_cast_range (__main__.BitJSTest.test_float_cast_range) ... ok
+test_float_cast_unsigned_range (__main__.BitJSTest.test_float_cast_unsigned_range) ... ok
+test_float_ieee (__main__.BitJSTest.test_float_ieee) ... ok
+test_float_mixing (__main__.BitJSTest.test_float_mixing) ... ok
+test_float_negative (__main__.BitJSTest.test_float_negative) ... ok
+test_float_precision (__main__.BitJSTest.test_float_precision) ... ok
+test_float_to_integer (__main__.BitJSTest.test_float_to_integer) ... ok
+test_float_wide_cast_rejected (__main__.BitJSTest.test_float_wide_cast_rejected) ... ok
+test_for (__main__.BitJSTest.test_for) ... ok
+test_for_binding_scope (__main__.BitJSTest.test_for_binding_scope) ... ok
+test_for_empty_parts (__main__.BitJSTest.test_for_empty_parts) ... ok
+test_for_update (__main__.BitJSTest.test_for_update) ... ok
+test_forward_after_generic_check_directive (__main__.BitJSTest.test_forward_after_generic_check_directive) ... ok
+test_forward_call (__main__.BitJSTest.test_forward_call) ... ok
+test_forward_function_signature_and_duplicate (__main__.BitJSTest.test_forward_function_signature_and_duplicate) ... ok
+test_forward_global_initialization_watermark (__main__.BitJSTest.test_forward_global_initialization_watermark) ... ok
+test_forward_mutual_recursion_and_pure_types (__main__.BitJSTest.test_forward_mutual_recursion_and_pure_types) ... ok
+test_forward_nested_record_and_enum (__main__.BitJSTest.test_forward_nested_record_and_enum) ... ok
+test_forward_type_live_locals_and_method_context (__main__.BitJSTest.test_forward_type_live_locals_and_method_context) ... ok
+test_forward_value_type_cycles (__main__.BitJSTest.test_forward_value_type_cycles) ... ok
+test_generics_alias_identity_and_statics (__main__.BitJSTest.test_generics_alias_identity_and_statics) ... ok
+test_generics_checked_cast_different_specialization (__main__.BitJSTest.test_generics_checked_cast_different_specialization) ... ok
+test_generics_comments_aliases_and_raw_strings (__main__.BitJSTest.test_generics_comments_aliases_and_raw_strings) ... ok
+test_generics_concrete_array_canonicalization (__main__.BitJSTest.test_generics_concrete_array_canonicalization) ... ok
+test_generics_default_fields_and_arrays (__main__.BitJSTest.test_generics_default_fields_and_arrays) ... ok
+test_generics_example (__main__.BitJSTest.test_generics_example) ... ok
+test_generics_invalid_arguments_and_types (__main__.BitJSTest.test_generics_invalid_arguments_and_types) ... ok
+test_generics_invalid_declarations_and_cycles (__main__.BitJSTest.test_generics_invalid_declarations_and_cycles) ... ok
+test_generics_multiple_arguments_and_many_specializations (__main__.BitJSTest.test_generics_multiple_arguments_and_many_specializations) ... ok
+test_generics_nested_type_and_shift_tokens (__main__.BitJSTest.test_generics_nested_type_and_shift_tokens) ... ok
+test_generics_pe_cross_target (__main__.BitJSTest.test_generics_pe_cross_target) ... ok
+test_generics_recursive_free_function (__main__.BitJSTest.test_generics_recursive_free_function) ... ok
+test_generics_self_interface_and_self_class_methods (__main__.BitJSTest.test_generics_self_interface_and_self_class_methods) ... ok
+test_generics_source_location (__main__.BitJSTest.test_generics_source_location) ... ok
+test_generics_struct_managed_copy_and_wide (__main__.BitJSTest.test_generics_struct_managed_copy_and_wide) ... ok
+test_generics_subtypes_abstract_final_and_casts (__main__.BitJSTest.test_generics_subtypes_abstract_final_and_casts) ... ok
+test_generics_template_interpolation (__main__.BitJSTest.test_generics_template_interpolation) ... ok
+test_global_binding_array_of_class_default_dynamic (__main__.BitJSTest.test_global_binding_array_of_class_default_dynamic) ... ok
+test_global_binding_class_identity_and_managed_slots (__main__.BitJSTest.test_global_binding_class_identity_and_managed_slots) ... ok
+test_global_binding_const_and_invalid_declarations (__main__.BitJSTest.test_global_binding_const_and_invalid_declarations) ... ok
+test_global_binding_cross_target (__main__.BitJSTest.test_global_binding_cross_target) ... ok
+test_global_binding_default_class_and_static_fields (__main__.BitJSTest.test_global_binding_default_class_and_static_fields) ... ok
+test_global_binding_default_lifetime_local_loops_and_large_fixed (__main__.BitJSTest.test_global_binding_default_lifetime_local_loops_and_large_fixed) ... ok
+test_global_binding_default_struct_enum_and_fixed_array (__main__.BitJSTest.test_global_binding_default_struct_enum_and_fixed_array) ... ok
+test_global_binding_dynamic_count_and_exit_code (__main__.BitJSTest.test_global_binding_dynamic_count_and_exit_code) ... ok
+test_global_binding_initialization_order_with_statics (__main__.BitJSTest.test_global_binding_initialization_order_with_statics) ... ok
+test_global_binding_lexical_shadowing_and_updates (__main__.BitJSTest.test_global_binding_lexical_shadowing_and_updates) ... ok
+test_global_bindings_example (__main__.BitJSTest.test_global_bindings_example) ... ok
+test_global_default_primitives_and_wide_slots (__main__.BitJSTest.test_global_default_primitives_and_wide_slots) ... ok
+test_hash_function_global_and_type_growth (__main__.BitJSTest.test_hash_function_global_and_type_growth) ... ok
+test_hash_scopes_and_growth (__main__.BitJSTest.test_hash_scopes_and_growth) ... ok
+test_i32_wrap (__main__.BitJSTest.test_i32_wrap) ... ok
+test_i64_wrap (__main__.BitJSTest.test_i64_wrap) ... ok
+test_if_else_if (__main__.BitJSTest.test_if_else_if) ... ok
+test_implicit_narrowing (__main__.BitJSTest.test_implicit_narrowing) ... ok
+test_inc_bad_target (__main__.BitJSTest.test_inc_bad_target) ... ok
+test_inc_bad_type (__main__.BitJSTest.test_inc_bad_type) ... ok
+test_inc_const (__main__.BitJSTest.test_inc_const) ... ok
+test_inc_dec_values (__main__.BitJSTest.test_inc_dec_values) ... ok
+test_inc_dec_width_wrap (__main__.BitJSTest.test_inc_dec_width_wrap) ... ok
+test_inference_and_variables (__main__.BitJSTest.test_inference_and_variables) ... ok
+test_inheritance_constructor_and_field_initializer_order (__main__.BitJSTest.test_inheritance_constructor_and_field_initializer_order) ... ok
+test_inheritance_cycle_guard (__main__.BitJSTest.test_inheritance_cycle_guard) ... ok
+test_inheritance_example (__main__.BitJSTest.test_inheritance_example) ... ok
+test_inheritance_implicit_super_and_virtual_calls_in_constructor (__main__.BitJSTest.test_inheritance_implicit_super_and_virtual_calls_in_constructor) ... ok
+test_inheritance_managed_fields_and_virtual_arguments (__main__.BitJSTest.test_inheritance_managed_fields_and_virtual_arguments) ... ok
+test_inheritance_many_slots_and_levels (__main__.BitJSTest.test_inheritance_many_slots_and_levels) ... ok
+test_inheritance_multiple_virtual_slots_and_direct_super (__main__.BitJSTest.test_inheritance_multiple_virtual_slots_and_direct_super) ... ok
+test_inheritance_pe_cross_target (__main__.BitJSTest.test_inheritance_pe_cross_target) ... ok
+test_inheritance_protected_private_and_static (__main__.BitJSTest.test_inheritance_protected_private_and_static) ... ok
+test_inheritance_readonly_constructor_and_reference_field (__main__.BitJSTest.test_inheritance_readonly_constructor_and_reference_field) ... ok
+test_inheritance_reject_invalid_conversion_and_access (__main__.BitJSTest.test_inheritance_reject_invalid_conversion_and_access) ... ok
+test_inheritance_reject_invalid_declarations (__main__.BitJSTest.test_inheritance_reject_invalid_declarations) ... ok
+test_inheritance_vtable_growth (__main__.BitJSTest.test_inheritance_vtable_growth) ... ok
+test_input_args_rejected (__main__.BitJSTest.test_input_args_rejected) ... ok
+test_input_builtin_reserved (__main__.BitJSTest.test_input_builtin_reserved) ... ok
+test_input_cross_target (__main__.BitJSTest.test_input_cross_target) ... ok
+test_input_interactive_does_not_wait_for_eof (__main__.BitJSTest.test_input_interactive_does_not_wait_for_eof) ... ok
+test_input_types (__main__.BitJSTest.test_input_types) ... ok
+test_integer_aliases (__main__.BitJSTest.test_integer_aliases) ... ok
+test_integer_literal_bases (__main__.BitJSTest.test_integer_literal_bases) ... ok
+test_integer_literal_overflow (__main__.BitJSTest.test_integer_literal_overflow) ... ok
+test_integer_precedence (__main__.BitJSTest.test_integer_precedence) ... ok
+test_integer_promotion (__main__.BitJSTest.test_integer_promotion) ... ok
+test_integer_suffix_width (__main__.BitJSTest.test_integer_suffix_width) ... ok
+test_interfaces_abstract_incomplete_contract (__main__.BitJSTest.test_interfaces_abstract_incomplete_contract) ... ok
+test_interfaces_abstract_inheritance (__main__.BitJSTest.test_interfaces_abstract_inheritance) ... ok
+test_interfaces_casts_and_membership (__main__.BitJSTest.test_interfaces_casts_and_membership) ... ok
+test_interfaces_cycle_guard (__main__.BitJSTest.test_interfaces_cycle_guard) ... ok
+test_interfaces_diamond_and_inherited_dispatch (__main__.BitJSTest.test_interfaces_diamond_and_inherited_dispatch) ... ok
+test_interfaces_example (__main__.BitJSTest.test_interfaces_example) ... ok
+test_interfaces_failed_checked_cast (__main__.BitJSTest.test_interfaces_failed_checked_cast) ... ok
+test_interfaces_managed_and_wide_arguments (__main__.BitJSTest.test_interfaces_managed_and_wide_arguments) ... ok
+test_interfaces_membership_growth (__main__.BitJSTest.test_interfaces_membership_growth) ... ok
+test_interfaces_pe_cross_target (__main__.BitJSTest.test_interfaces_pe_cross_target) ... ok
+test_interfaces_reject_bad_contracts (__main__.BitJSTest.test_interfaces_reject_bad_contracts) ... ok
+test_interfaces_reject_invalid_reference_operations (__main__.BitJSTest.test_interfaces_reject_invalid_reference_operations) ... ok
+test_interfaces_self_referencing_signatures (__main__.BitJSTest.test_interfaces_self_referencing_signatures) ... ok
+test_interfaces_table_growth (__main__.BitJSTest.test_interfaces_table_growth) ... ok
+test_invalid_base_digit (__main__.BitJSTest.test_invalid_base_digit) ... ok
+test_invalid_base_empty (__main__.BitJSTest.test_invalid_base_empty) ... ok
+test_invalid_integer_suffix (__main__.BitJSTest.test_invalid_integer_suffix) ... ok
+test_invalid_syntax (__main__.BitJSTest.test_invalid_syntax) ... ok
+test_invalid_utf8 (__main__.BitJSTest.test_invalid_utf8) ... ok
+test_large_source (__main__.BitJSTest.test_large_source) ... ok
+test_linux_execution (__main__.BitJSTest.test_linux_execution) ... ok
+test_literal_context (__main__.BitJSTest.test_literal_context) ... ok
+test_literal_narrowing_range (__main__.BitJSTest.test_literal_narrowing_range) ... ok
+test_long_utf8_redirected (__main__.BitJSTest.test_long_utf8_redirected) ... ok
+test_loop_break_continue (__main__.BitJSTest.test_loop_break_continue) ... ok
+test_missing_main (__main__.BitJSTest.test_missing_main) ... ok
+test_missing_return (__main__.BitJSTest.test_missing_return) ... ok
+test_mixed_int_no_safe_type (__main__.BitJSTest.test_mixed_int_no_safe_type) ... ok
+test_mixed_int_no_safe_type_u64 (__main__.BitJSTest.test_mixed_int_no_safe_type_u64) ... ok
+test_native_minimal (__main__.BitJSTest.test_native_minimal) ... ok
+test_negative_exponent (__main__.BitJSTest.test_negative_exponent) ... ok
+test_negative_unsigned (__main__.BitJSTest.test_negative_unsigned) ... ok
+test_nested_loops (__main__.BitJSTest.test_nested_loops) ... ok
+test_no_python_on_path (__main__.BitJSTest.test_no_python_on_path) ... ok
+test_nominal_declaration_limits (__main__.BitJSTest.test_nominal_declaration_limits) ... ok
+test_non_bool_condition (__main__.BitJSTest.test_non_bool_condition) ... ok
+test_nonliteral_narrowing (__main__.BitJSTest.test_nonliteral_narrowing) ... ok
+test_nul_source (__main__.BitJSTest.test_nul_source) ... ok
+test_oop_access_rejections_all_paths_and_receivers (__main__.BitJSTest.test_oop_access_rejections_all_paths_and_receivers) ... ok
+test_oop_access_same_class_other_object_and_protected (__main__.BitJSTest.test_oop_access_same_class_other_object_and_protected) ... ok
+test_oop_access_static_example (__main__.BitJSTest.test_oop_access_static_example) ... ok
+test_oop_modifier_and_duplicate_rejections (__main__.BitJSTest.test_oop_modifier_and_duplicate_rejections) ... ok
+test_oop_static_initialization_order_once_and_independent_instances (__main__.BitJSTest.test_oop_static_initialization_order_once_and_independent_instances) ... ok
+test_oop_static_instance_namespace_checks (__main__.BitJSTest.test_oop_static_instance_namespace_checks) ... ok
+test_oop_static_methods_forward_recursive_typing (__main__.BitJSTest.test_oop_static_methods_forward_recursive_typing) ... ok
+test_oop_static_pe_cross_target (__main__.BitJSTest.test_oop_static_pe_cross_target) ... ok
+test_oop_static_slots_many_fields_and_managed_cleanup (__main__.BitJSTest.test_oop_static_slots_many_fields_and_managed_cleanup) ... ok
+test_oop_static_slots_updates_wide_strings_paths_and_exit (__main__.BitJSTest.test_oop_static_slots_updates_wide_strings_paths_and_exit) ... ok
+test_output_must_not_overwrite_source (__main__.BitJSTest.test_output_must_not_overwrite_source) ... ok
+test_ownership_stress_memory_limit (__main__.BitJSTest.test_ownership_stress_memory_limit) ... ok
+test_padding_limit (__main__.BitJSTest.test_padding_limit) ... ok
+test_parameter_order_and_nested_calls (__main__.BitJSTest.test_parameter_order_and_nested_calls) ... ok
+test_pe_compiler_structure (__main__.BitJSTest.test_pe_compiler_structure) ... ok
+test_pe_image_structure (__main__.BitJSTest.test_pe_image_structure) ... ok
+test_pe_reproducibility (__main__.BitJSTest.test_pe_reproducibility) ... ok
+test_power_float_unsupported (__main__.BitJSTest.test_power_float_unsupported) ... ok
+test_power_precedence (__main__.BitJSTest.test_power_precedence) ... ok
+test_predec_const (__main__.BitJSTest.test_predec_const) ... ok
+test_quality_context_float_exact_and_no_context_leak (__main__.BitJSTest.test_quality_context_float_exact_and_no_context_leak) ... ok
+test_quality_context_reject_lossy_or_heterogeneous (__main__.BitJSTest.test_quality_context_reject_lossy_or_heterogeneous) ... ok
+test_quality_contexts_and_array_value_semantics (__main__.BitJSTest.test_quality_contexts_and_array_value_semantics) ... ok
+test_quality_cross_target (__main__.BitJSTest.test_quality_cross_target) ... ok
+test_quality_differential_context_arrays_and_integer_arithmetic (__main__.BitJSTest.test_quality_differential_context_arrays_and_integer_arithmetic) ... ok
+test_quality_example (__main__.BitJSTest.test_quality_example) ... ok
+test_quality_minimum_reject_positive_and_outside (__main__.BitJSTest.test_quality_minimum_reject_positive_and_outside) ... ok
+test_quality_scientific_boundary (__main__.BitJSTest.test_quality_scientific_boundary) ... ok
+test_quality_scientific_differential_oracle (__main__.BitJSTest.test_quality_scientific_differential_oracle) ... ok
+test_quality_signed_minimum_all_bases (__main__.BitJSTest.test_quality_signed_minimum_all_bases) ... ok
+test_read_boundary_utf8 (__main__.BitJSTest.test_read_boundary_utf8) ... ok
+test_read_char_and_line_share_buffer (__main__.BitJSTest.test_read_char_and_line_share_buffer) ... ok
+test_read_char_eof_error (__main__.BitJSTest.test_read_char_eof_error) ... ok
+test_read_char_invalid_unicode (__main__.BitJSTest.test_read_char_invalid_unicode) ... ok
+test_read_discard_and_ownership (__main__.BitJSTest.test_read_discard_and_ownership) ... ok
+test_read_empty_line_and_eof (__main__.BitJSTest.test_read_empty_line_and_eof) ... ok
+test_read_eof_error (__main__.BitJSTest.test_read_eof_error) ... ok
+test_read_float_bit_oracle (__main__.BitJSTest.test_read_float_bit_oracle) ... ok
+test_read_float_invalid (__main__.BitJSTest.test_read_float_invalid) ... ok
+test_read_float_syntax (__main__.BitJSTest.test_read_float_syntax) ... ok
+test_read_function_return_and_alias (__main__.BitJSTest.test_read_function_return_and_alias) ... ok
+test_read_int_bounds_and_trim (__main__.BitJSTest.test_read_int_bounds_and_trim) ... ok
+test_read_int_invalid (__main__.BitJSTest.test_read_int_invalid) ... ok
+test_read_int_oracle (__main__.BitJSTest.test_read_int_oracle) ... ok
+test_read_invalid_unicode (__main__.BitJSTest.test_read_invalid_unicode) ... ok
+test_read_invalid_unicode_boundary (__main__.BitJSTest.test_read_invalid_unicode_boundary) ... ok
+test_read_last_cr_not_removed (__main__.BitJSTest.test_read_last_cr_not_removed) ... ok
+test_read_line_limit (__main__.BitJSTest.test_read_line_limit) ... ok
+test_read_line_max (__main__.BitJSTest.test_read_line_max) ... ok
+test_read_numeric_eof_error (__main__.BitJSTest.test_read_numeric_eof_error) ... ok
+test_read_preserves_nul_and_bom (__main__.BitJSTest.test_read_preserves_nul_and_bom) ... ok
+test_read_unicode_lines (__main__.BitJSTest.test_read_unicode_lines) ... ok
+test_records_cross_target (__main__.BitJSTest.test_records_cross_target) ... ok
+test_records_example (__main__.BitJSTest.test_records_example) ... ok
+test_recursion (__main__.BitJSTest.test_recursion) ... ok
+test_scope_and_shadowing (__main__.BitJSTest.test_scope_and_shadowing) ... ok
+test_short_circuit (__main__.BitJSTest.test_short_circuit) ... ok
+test_short_circuit_no_allocation (__main__.BitJSTest.test_short_circuit_no_allocation) ... ok
+test_sizeof_void (__main__.BitJSTest.test_sizeof_void) ... ok
+test_sizes_and_alignments (__main__.BitJSTest.test_sizes_and_alignments) ... ok
+test_small_div_overflow (__main__.BitJSTest.test_small_div_overflow) ... ok
+test_small_signed_modulo (__main__.BitJSTest.test_small_signed_modulo) ... ok
+test_split_dynamic_mutation_and_temporaries (__main__.BitJSTest.test_split_dynamic_mutation_and_temporaries) ... ok
+test_split_max_results (__main__.BitJSTest.test_split_max_results) ... ok
+test_split_randomized_oracle (__main__.BitJSTest.test_split_randomized_oracle) ... ok
+test_split_unicode_and_empty_fields (__main__.BitJSTest.test_split_unicode_and_empty_fields) ... ok
+test_strict_native_utf8_validation (__main__.BitJSTest.test_strict_native_utf8_validation) ... ok
+test_string_concat (__main__.BitJSTest.test_string_concat) ... ok
+test_string_empty_search (__main__.BitJSTest.test_string_empty_search) ... ok
+test_string_escape_and_nul (__main__.BitJSTest.test_string_escape_and_nul) ... ok
+test_string_index (__main__.BitJSTest.test_string_index) ... ok
+test_string_index_negative (__main__.BitJSTest.test_string_index_negative) ... ok
+test_string_index_out_of_bounds (__main__.BitJSTest.test_string_index_out_of_bounds) ... ok
+test_string_method_wrong_count (__main__.BitJSTest.test_string_method_wrong_count) ... ok
+test_string_method_wrong_type (__main__.BitJSTest.test_string_method_wrong_type) ... ok
+test_string_methods (__main__.BitJSTest.test_string_methods) ... ok
+test_string_padding (__main__.BitJSTest.test_string_padding) ... ok
+test_string_repeat_empty (__main__.BitJSTest.test_string_repeat_empty) ... ok
+test_string_repeat_limit (__main__.BitJSTest.test_string_repeat_limit) ... ok
+test_string_repeat_overflow (__main__.BitJSTest.test_string_repeat_overflow) ... ok
+test_string_replace (__main__.BitJSTest.test_string_replace) ... ok
+test_string_return (__main__.BitJSTest.test_string_return) ... ok
+test_string_search_overlap (__main__.BitJSTest.test_string_search_overlap) ... ok
+test_string_slice_bad_range (__main__.BitJSTest.test_string_slice_bad_range) ... ok
+test_string_slice_range (__main__.BitJSTest.test_string_slice_range) ... ok
+test_string_utf8 (__main__.BitJSTest.test_string_utf8) ... ok
+test_struct_all_primitive_fields (__main__.BitJSTest.test_struct_all_primitive_fields) ... ok
+test_struct_bad_initialization_and_mutation (__main__.BitJSTest.test_struct_bad_initialization_and_mutation) ... ok
+test_struct_cow_oracle (__main__.BitJSTest.test_struct_cow_oracle) ... ok
+test_struct_invalid_declarations (__main__.BitJSTest.test_struct_invalid_declarations) ... ok
+test_struct_natural_alignment (__main__.BitJSTest.test_struct_natural_alignment) ... ok
+test_struct_return_recursion_and_scope (__main__.BitJSTest.test_struct_return_recursion_and_scope) ... ok
+test_struct_temporary_and_strings (__main__.BitJSTest.test_struct_temporary_and_strings) ... ok
+test_template_and_multiline (__main__.BitJSTest.test_template_and_multiline) ... ok
+test_template_empty (__main__.BitJSTest.test_template_empty) ... ok
+test_template_invalid (__main__.BitJSTest.test_template_invalid) ... ok
+test_template_invalid_void (__main__.BitJSTest.test_template_invalid_void) ... ok
+test_to_string_primitive (__main__.BitJSTest.test_to_string_primitive) ... ok
+test_tool_failure_preserves_destination (__main__.BitJSTest.test_tool_failure_preserves_destination) ... skipped 'no external tools in standalone backend'
+test_type_mismatch (__main__.BitJSTest.test_type_mismatch) ... ok
+test_typed_literal_overflow (__main__.BitJSTest.test_typed_literal_overflow) ... ok
+test_unclosed_comment (__main__.BitJSTest.test_unclosed_comment) ... ok
+test_unclosed_string (__main__.BitJSTest.test_unclosed_string) ... ok
+test_undefined_local (__main__.BitJSTest.test_undefined_local) ... ok
+test_unicode_case_expansion_context (__main__.BitJSTest.test_unicode_case_expansion_context) ... ok
+test_unicode_case_oracle (__main__.BitJSTest.test_unicode_case_oracle) ... ok
+test_unicode_trim (__main__.BitJSTest.test_unicode_trim) ... ok
+test_unsigned_div_and_comparison (__main__.BitJSTest.test_unsigned_div_and_comparison) ... ok
+test_unsigned_div_zero (__main__.BitJSTest.test_unsigned_div_zero) ... ok
+test_unsigned_literal_overflow (__main__.BitJSTest.test_unsigned_literal_overflow) ... ok
+test_unsigned_to_float_rounding (__main__.BitJSTest.test_unsigned_to_float_rounding) ... ok
+test_unsupported_type (__main__.BitJSTest.test_unsupported_type) ... ok
+test_version (__main__.BitJSTest.test_version) ... ok
+test_void_main (__main__.BitJSTest.test_void_main) ... ok
+test_wide_binding_conditional_update (__main__.BitJSTest.test_wide_binding_conditional_update) ... ok
+test_wide_cast_char_high (__main__.BitJSTest.test_wide_cast_char_high) ... ok
+test_wide_casts (__main__.BitJSTest.test_wide_casts) ... ok
+test_wide_cross_target (__main__.BitJSTest.test_wide_cross_target) ... ok
+test_wide_float_cast_rejected (__main__.BitJSTest.test_wide_float_cast_rejected) ... ok
+test_wide_functions_recursion (__main__.BitJSTest.test_wide_functions_recursion) ... ok
+test_wide_layout (__main__.BitJSTest.test_wide_layout) ... ok
+test_wide_literals_bounds (__main__.BitJSTest.test_wide_literals_bounds) ... ok
+test_wide_mixed_widen (__main__.BitJSTest.test_wide_mixed_widen) ... ok
+test_wide_negative_power (__main__.BitJSTest.test_wide_negative_power) ... ok
+test_wide_oracle (__main__.BitJSTest.test_wide_oracle) ... ok
+test_wide_reject_lossy_implicit (__main__.BitJSTest.test_wide_reject_lossy_implicit) ... ok
+test_wide_reject_mixed_signedness (__main__.BitJSTest.test_wide_reject_mixed_signedness) ... ok
+test_wide_signed_div_zero (__main__.BitJSTest.test_wide_signed_div_zero) ... ok
+test_wide_signed_literal_overflow (__main__.BitJSTest.test_wide_signed_literal_overflow) ... ok
+test_wide_signed_overflow_div (__main__.BitJSTest.test_wide_signed_overflow_div) ... ok
+test_wide_unsigned_div_zero (__main__.BitJSTest.test_wide_unsigned_div_zero) ... ok
+test_wide_unsigned_literal_overflow (__main__.BitJSTest.test_wide_unsigned_literal_overflow) ... ok
+test_windows_console_bridge_mock (__main__.BitJSTest.test_windows_console_bridge_mock) ... ok
+test_windows_execution (__main__.BitJSTest.test_windows_execution) ... skipped 'Windows execution requires Windows host'
+test_windows_input_bridge_mock (__main__.BitJSTest.test_windows_input_bridge_mock) ... ok
+test_write_owned (__main__.BitJSTest.test_write_owned) ... ok
+test_write_primitives (__main__.BitJSTest.test_write_primitives) ... ok
+test_write_void_rejected (__main__.BitJSTest.test_write_void_rejected) ... ok
+test_wrong_arg_count (__main__.BitJSTest.test_wrong_arg_count) ... ok
+test_wrong_arg_type (__main__.BitJSTest.test_wrong_arg_type) ... ok
+
+----------------------------------------------------------------------
+Ran 383 tests in 21.488s
+
+OK (skipped=4)
+===== native-o0 =====
+Host: Linux-6.18.64-x86_64-with-glibc2.41 (linux-x86_64)
+test_aggregate_cleanup_under_memory_limit (__main__.BitJSTest.test_aggregate_cleanup_under_memory_limit) ... ok
+test_aggregate_deep_depth_and_limits (__main__.BitJSTest.test_aggregate_deep_depth_and_limits) ... ok
+test_aggregate_dynamic_struct_array_growth_pop (__main__.BitJSTest.test_aggregate_dynamic_struct_array_growth_pop) ... ok
+test_aggregate_enum_arrays_all_underlying (__main__.BitJSTest.test_aggregate_enum_arrays_all_underlying) ... ok
+test_aggregate_example (__main__.BitJSTest.test_aggregate_example) ... ok
+test_aggregate_fixed_struct_arrays (__main__.BitJSTest.test_aggregate_fixed_struct_arrays) ... ok
+test_aggregate_layout_logical_vs_runtime (__main__.BitJSTest.test_aggregate_layout_logical_vs_runtime) ... ok
+test_aggregate_multidimensional_fixed_dynamic_widen (__main__.BitJSTest.test_aggregate_multidimensional_fixed_dynamic_widen) ... ok
+test_aggregate_nested_error_paths (__main__.BitJSTest.test_aggregate_nested_error_paths) ... ok
+test_aggregate_nested_struct_value_copies (__main__.BitJSTest.test_aggregate_nested_struct_value_copies) ... ok
+test_aggregate_path_index_rhs_evaluation (__main__.BitJSTest.test_aggregate_path_index_rhs_evaluation) ... ok
+test_aggregate_pe_cross_target (__main__.BitJSTest.test_aggregate_pe_cross_target) ... ok
+test_aggregate_random_path_cow_oracle (__main__.BitJSTest.test_aggregate_random_path_cow_oracle) ... ok
+test_aggregate_recursive_call_and_discard (__main__.BitJSTest.test_aggregate_recursive_call_and_discard) ... ok
+test_aggregate_recursive_type_and_nominal_rejections (__main__.BitJSTest.test_aggregate_recursive_type_and_nominal_rejections) ... ok
+test_aggregate_wide_nested_push_pop (__main__.BitJSTest.test_aggregate_wide_nested_push_pop) ... ok
+test_array_alias_and_self_assignment (__main__.BitJSTest.test_array_alias_and_self_assignment) ... ok
+test_array_all_primitive_types (__main__.BitJSTest.test_array_all_primitive_types) ... ok
+test_array_bounds (__main__.BitJSTest.test_array_bounds) ... ok
+test_array_cross_target (__main__.BitJSTest.test_array_cross_target) ... ok
+test_array_example (__main__.BitJSTest.test_array_example) ... ok
+test_array_for_update_and_narrowing (__main__.BitJSTest.test_array_for_update_and_narrowing) ... ok
+test_array_index_and_literal_evaluation_once (__main__.BitJSTest.test_array_index_and_literal_evaluation_once) ... ok
+test_array_invalid_literal (__main__.BitJSTest.test_array_invalid_literal) ... ok
+test_array_max_length (__main__.BitJSTest.test_array_max_length) ... ok
+test_array_return_parameter_and_discard (__main__.BitJSTest.test_array_return_parameter_and_discard) ... ok
+test_array_scope_cleanup_and_bounded_stress (__main__.BitJSTest.test_array_scope_cleanup_and_bounded_stress) ... ok
+test_array_type_and_operations_rejected (__main__.BitJSTest.test_array_type_and_operations_rejected) ... ok
+test_assembly (__main__.BitJSTest.test_assembly) ... ok
+test_bad_escape (__main__.BitJSTest.test_bad_escape) ... ok
+test_bad_main (__main__.BitJSTest.test_bad_main) ... ok
+test_bit_ops (__main__.BitJSTest.test_bit_ops) ... ok
+test_break_outside_loop (__main__.BitJSTest.test_break_outside_loop) ... ok
+test_char_empty (__main__.BitJSTest.test_char_empty) ... ok
+test_char_escapes (__main__.BitJSTest.test_char_escapes) ... ok
+test_char_invalid_cast (__main__.BitJSTest.test_char_invalid_cast) ... ok
+test_char_invalid_count (__main__.BitJSTest.test_char_invalid_count) ... ok
+test_char_invalid_negative_cast (__main__.BitJSTest.test_char_invalid_negative_cast) ... ok
+test_char_numeric_type_error (__main__.BitJSTest.test_char_numeric_type_error) ... ok
+test_char_utf8 (__main__.BitJSTest.test_char_utf8) ... ok
+test_class_array_identity_and_value_copies (__main__.BitJSTest.test_class_array_identity_and_value_copies) ... ok
+test_class_call_and_type_errors (__main__.BitJSTest.test_class_call_and_type_errors) ... ok
+test_class_cleanup_under_memory_limit (__main__.BitJSTest.test_class_cleanup_under_memory_limit) ... ok
+test_class_compound_and_postfix_path_updates (__main__.BitJSTest.test_class_compound_and_postfix_path_updates) ... ok
+test_class_construction_evaluation_order_and_receiver_once (__main__.BitJSTest.test_class_construction_evaluation_order_and_receiver_once) ... ok
+test_class_constructor_early_return_and_cleanup (__main__.BitJSTest.test_class_constructor_early_return_and_cleanup) ... ok
+test_class_defaults_empty_and_fresh_initializers (__main__.BitJSTest.test_class_defaults_empty_and_fresh_initializers) ... ok
+test_class_fields_must_be_acyclic_and_initialized (__main__.BitJSTest.test_class_fields_must_be_acyclic_and_initialized) ... ok
+test_class_forward_methods_recursive_and_template_scan (__main__.BitJSTest.test_class_forward_methods_recursive_and_template_scan) ... ok
+test_class_independent_namespaces_and_nominality (__main__.BitJSTest.test_class_independent_namespaces_and_nominality) ... ok
+test_class_managed_arguments_and_returns (__main__.BitJSTest.test_class_managed_arguments_and_returns) ... ok
+test_class_nested_value_vs_reference_semantics (__main__.BitJSTest.test_class_nested_value_vs_reference_semantics) ... ok
+test_class_pe_cross_target (__main__.BitJSTest.test_class_pe_cross_target) ... ok
+test_class_random_reference_aliasing (__main__.BitJSTest.test_class_random_reference_aliasing) ... ok
+test_class_reference_copy_and_rebinding (__main__.BitJSTest.test_class_reference_copy_and_rebinding) ... ok
+test_class_seven_explicit_arguments (__main__.BitJSTest.test_class_seven_explicit_arguments) ... ok
+test_classes_example (__main__.BitJSTest.test_classes_example) ... ok
+test_comments (__main__.BitJSTest.test_comments) ... ok
+test_comparisons (__main__.BitJSTest.test_comparisons) ... ok
+test_compound_assignments (__main__.BitJSTest.test_compound_assignments) ... ok
+test_compound_const (__main__.BitJSTest.test_compound_const) ... ok
+test_compound_float (__main__.BitJSTest.test_compound_float) ... ok
+test_compound_no_narrow (__main__.BitJSTest.test_compound_no_narrow) ... ok
+test_compound_requires_compatible_type (__main__.BitJSTest.test_compound_requires_compatible_type) ... ok
+test_compound_self_string (__main__.BitJSTest.test_compound_self_string) ... ok
+test_conditional_bool_required (__main__.BitJSTest.test_conditional_bool_required) ... ok
+test_conditional_lazy (__main__.BitJSTest.test_conditional_lazy) ... ok
+test_conditional_same_type (__main__.BitJSTest.test_conditional_same_type) ... ok
+test_conditional_string_ownership (__main__.BitJSTest.test_conditional_string_ownership) ... ok
+test_conditional_void (__main__.BitJSTest.test_conditional_void) ... ok
+test_const_assignment (__main__.BitJSTest.test_const_assignment) ... ok
+test_core_cache_marker (__main__.BitJSTest.test_core_cache_marker) ... skipped 'no compiler cache in standalone backend'
+test_deep_expression (__main__.BitJSTest.test_deep_expression) ... ok
+test_div_overflow_i64_runtime (__main__.BitJSTest.test_div_overflow_i64_runtime) ... ok
+test_div_overflow_runtime (__main__.BitJSTest.test_div_overflow_runtime) ... ok
+test_div_zero_runtime (__main__.BitJSTest.test_div_zero_runtime) ... ok
+test_do_while (__main__.BitJSTest.test_do_while) ... ok
+test_duplicate_local (__main__.BitJSTest.test_duplicate_local) ... ok
+test_dynamic_array_above_old_capacity (__main__.BitJSTest.test_dynamic_array_above_old_capacity) ... ok
+test_dynamic_array_all_primitive_types (__main__.BitJSTest.test_dynamic_array_all_primitive_types) ... ok
+test_dynamic_array_capacity_stress (__main__.BitJSTest.test_dynamic_array_capacity_stress) ... ok
+test_dynamic_array_context_and_conversions (__main__.BitJSTest.test_dynamic_array_context_and_conversions) ... ok
+test_dynamic_array_cross_target (__main__.BitJSTest.test_dynamic_array_cross_target) ... ok
+test_dynamic_array_errors (__main__.BitJSTest.test_dynamic_array_errors) ... ok
+test_dynamic_array_example (__main__.BitJSTest.test_dynamic_array_example) ... ok
+test_dynamic_array_fixed_copy_and_shared_empty (__main__.BitJSTest.test_dynamic_array_fixed_copy_and_shared_empty) ... ok
+test_dynamic_array_mutation_in_for_update (__main__.BitJSTest.test_dynamic_array_mutation_in_for_update) ... ok
+test_dynamic_array_parameter_return_and_discard (__main__.BitJSTest.test_dynamic_array_parameter_return_and_discard) ... ok
+test_dynamic_array_push_pop_expression_order (__main__.BitJSTest.test_dynamic_array_push_pop_expression_order) ... ok
+test_dynamic_array_randomized_value_oracle (__main__.BitJSTest.test_dynamic_array_randomized_value_oracle) ... ok
+test_dynamic_array_rejected_forms (__main__.BitJSTest.test_dynamic_array_rejected_forms) ... ok
+test_dynamic_array_string_cleanup_stress (__main__.BitJSTest.test_dynamic_array_string_cleanup_stress) ... ok
+test_dynamic_compiler_allocation_failure_preserves_output (__main__.BitJSTest.test_dynamic_compiler_allocation_failure_preserves_output) ... ok
+test_dynamic_compiler_distinct_array_types_and_wide_sizeof (__main__.BitJSTest.test_dynamic_compiler_distinct_array_types_and_wide_sizeof) ... ok
+test_dynamic_compiler_functions_parameters_locals (__main__.BitJSTest.test_dynamic_compiler_functions_parameters_locals) ... ok
+test_dynamic_compiler_method_parameter_table (__main__.BitJSTest.test_dynamic_compiler_method_parameter_table) ... ok
+test_dynamic_frame (__main__.BitJSTest.test_dynamic_frame) ... ok
+test_dynamic_native_ir_image_and_label_tables (__main__.BitJSTest.test_dynamic_native_ir_image_and_label_tables) ... ok
+test_dynamic_string_alias_and_assignment (__main__.BitJSTest.test_dynamic_string_alias_and_assignment) ... ok
+test_dynamic_string_function_and_discard (__main__.BitJSTest.test_dynamic_string_function_and_discard) ... ok
+test_dynamic_string_loop_cleanup (__main__.BitJSTest.test_dynamic_string_loop_cleanup) ... ok
+test_dynamic_string_recursive_return (__main__.BitJSTest.test_dynamic_string_recursive_return) ... ok
+test_dynamic_string_return_nested_scope (__main__.BitJSTest.test_dynamic_string_return_nested_scope) ... ok
+test_dynamic_string_while_do_cleanup (__main__.BitJSTest.test_dynamic_string_while_do_cleanup) ... ok
+test_eight_parameters (__main__.BitJSTest.test_eight_parameters) ... ok
+test_elf_image (__main__.BitJSTest.test_elf_image) ... ok
+test_elf_object (__main__.BitJSTest.test_elf_object) ... skipped 'native relocatable object output deferred; legacy -c tested separately'
+test_empty_string (__main__.BitJSTest.test_empty_string) ... ok
+test_enum_boundaries_and_same_type_equality (__main__.BitJSTest.test_enum_boundaries_and_same_type_equality) ... ok
+test_enum_in_struct_and_function (__main__.BitJSTest.test_enum_in_struct_and_function) ... ok
+test_enum_invalid_declarations (__main__.BitJSTest.test_enum_invalid_declarations) ... ok
+test_enum_nominal_safety (__main__.BitJSTest.test_enum_nominal_safety) ... ok
+test_eof_does_not_consume (__main__.BitJSTest.test_eof_does_not_consume) ... ok
+test_error_preserves_output (__main__.BitJSTest.test_error_preserves_output) ... ok
+test_exit_status (__main__.BitJSTest.test_exit_status) ... ok
+test_explicit_int_casts (__main__.BitJSTest.test_explicit_int_casts) ... ok
+test_expression_narrowing (__main__.BitJSTest.test_expression_narrowing) ... ok
+test_float32_and_float64 (__main__.BitJSTest.test_float32_and_float64) ... ok
+test_float_cast_inf (__main__.BitJSTest.test_float_cast_inf) ... ok
+test_float_cast_nan (__main__.BitJSTest.test_float_cast_nan) ... ok
+test_float_cast_range (__main__.BitJSTest.test_float_cast_range) ... ok
+test_float_cast_unsigned_range (__main__.BitJSTest.test_float_cast_unsigned_range) ... ok
+test_float_ieee (__main__.BitJSTest.test_float_ieee) ... ok
+test_float_mixing (__main__.BitJSTest.test_float_mixing) ... ok
+test_float_negative (__main__.BitJSTest.test_float_negative) ... ok
+test_float_precision (__main__.BitJSTest.test_float_precision) ... ok
+test_float_to_integer (__main__.BitJSTest.test_float_to_integer) ... ok
+test_float_wide_cast_rejected (__main__.BitJSTest.test_float_wide_cast_rejected) ... ok
+test_for (__main__.BitJSTest.test_for) ... ok
+test_for_binding_scope (__main__.BitJSTest.test_for_binding_scope) ... ok
+test_for_empty_parts (__main__.BitJSTest.test_for_empty_parts) ... ok
+test_for_update (__main__.BitJSTest.test_for_update) ... ok
+test_forward_after_generic_check_directive (__main__.BitJSTest.test_forward_after_generic_check_directive) ... ok
+test_forward_call (__main__.BitJSTest.test_forward_call) ... ok
+test_forward_function_signature_and_duplicate (__main__.BitJSTest.test_forward_function_signature_and_duplicate) ... ok
+test_forward_global_initialization_watermark (__main__.BitJSTest.test_forward_global_initialization_watermark) ... ok
+test_forward_mutual_recursion_and_pure_types (__main__.BitJSTest.test_forward_mutual_recursion_and_pure_types) ... ok
+test_forward_nested_record_and_enum (__main__.BitJSTest.test_forward_nested_record_and_enum) ... ok
+test_forward_type_live_locals_and_method_context (__main__.BitJSTest.test_forward_type_live_locals_and_method_context) ... ok
+test_forward_value_type_cycles (__main__.BitJSTest.test_forward_value_type_cycles) ... ok
+test_generics_alias_identity_and_statics (__main__.BitJSTest.test_generics_alias_identity_and_statics) ... ok
+test_generics_checked_cast_different_specialization (__main__.BitJSTest.test_generics_checked_cast_different_specialization) ... ok
+test_generics_comments_aliases_and_raw_strings (__main__.BitJSTest.test_generics_comments_aliases_and_raw_strings) ... ok
+test_generics_concrete_array_canonicalization (__main__.BitJSTest.test_generics_concrete_array_canonicalization) ... ok
+test_generics_default_fields_and_arrays (__main__.BitJSTest.test_generics_default_fields_and_arrays) ... ok
+test_generics_example (__main__.BitJSTest.test_generics_example) ... ok
+test_generics_invalid_arguments_and_types (__main__.BitJSTest.test_generics_invalid_arguments_and_types) ... ok
+test_generics_invalid_declarations_and_cycles (__main__.BitJSTest.test_generics_invalid_declarations_and_cycles) ... ok
+test_generics_multiple_arguments_and_many_specializations (__main__.BitJSTest.test_generics_multiple_arguments_and_many_specializations) ... ok
+test_generics_nested_type_and_shift_tokens (__main__.BitJSTest.test_generics_nested_type_and_shift_tokens) ... ok
+test_generics_pe_cross_target (__main__.BitJSTest.test_generics_pe_cross_target) ... ok
+test_generics_recursive_free_function (__main__.BitJSTest.test_generics_recursive_free_function) ... ok
+test_generics_self_interface_and_self_class_methods (__main__.BitJSTest.test_generics_self_interface_and_self_class_methods) ... ok
+test_generics_source_location (__main__.BitJSTest.test_generics_source_location) ... ok
+test_generics_struct_managed_copy_and_wide (__main__.BitJSTest.test_generics_struct_managed_copy_and_wide) ... ok
+test_generics_subtypes_abstract_final_and_casts (__main__.BitJSTest.test_generics_subtypes_abstract_final_and_casts) ... ok
+test_generics_template_interpolation (__main__.BitJSTest.test_generics_template_interpolation) ... ok
+test_global_binding_array_of_class_default_dynamic (__main__.BitJSTest.test_global_binding_array_of_class_default_dynamic) ... ok
+test_global_binding_class_identity_and_managed_slots (__main__.BitJSTest.test_global_binding_class_identity_and_managed_slots) ... ok
+test_global_binding_const_and_invalid_declarations (__main__.BitJSTest.test_global_binding_const_and_invalid_declarations) ... ok
+test_global_binding_cross_target (__main__.BitJSTest.test_global_binding_cross_target) ... ok
+test_global_binding_default_class_and_static_fields (__main__.BitJSTest.test_global_binding_default_class_and_static_fields) ... ok
+test_global_binding_default_lifetime_local_loops_and_large_fixed (__main__.BitJSTest.test_global_binding_default_lifetime_local_loops_and_large_fixed) ... ok
+test_global_binding_default_struct_enum_and_fixed_array (__main__.BitJSTest.test_global_binding_default_struct_enum_and_fixed_array) ... ok
+test_global_binding_dynamic_count_and_exit_code (__main__.BitJSTest.test_global_binding_dynamic_count_and_exit_code) ... ok
+test_global_binding_initialization_order_with_statics (__main__.BitJSTest.test_global_binding_initialization_order_with_statics) ... ok
+test_global_binding_lexical_shadowing_and_updates (__main__.BitJSTest.test_global_binding_lexical_shadowing_and_updates) ... ok
+test_global_bindings_example (__main__.BitJSTest.test_global_bindings_example) ... ok
+test_global_default_primitives_and_wide_slots (__main__.BitJSTest.test_global_default_primitives_and_wide_slots) ... ok
+test_hash_function_global_and_type_growth (__main__.BitJSTest.test_hash_function_global_and_type_growth) ... ok
+test_hash_scopes_and_growth (__main__.BitJSTest.test_hash_scopes_and_growth) ... ok
+test_i32_wrap (__main__.BitJSTest.test_i32_wrap) ... ok
+test_i64_wrap (__main__.BitJSTest.test_i64_wrap) ... ok
+test_if_else_if (__main__.BitJSTest.test_if_else_if) ... ok
+test_implicit_narrowing (__main__.BitJSTest.test_implicit_narrowing) ... ok
+test_inc_bad_target (__main__.BitJSTest.test_inc_bad_target) ... ok
+test_inc_bad_type (__main__.BitJSTest.test_inc_bad_type) ... ok
+test_inc_const (__main__.BitJSTest.test_inc_const) ... ok
+test_inc_dec_values (__main__.BitJSTest.test_inc_dec_values) ... ok
+test_inc_dec_width_wrap (__main__.BitJSTest.test_inc_dec_width_wrap) ... ok
+test_inference_and_variables (__main__.BitJSTest.test_inference_and_variables) ... ok
+test_inheritance_constructor_and_field_initializer_order (__main__.BitJSTest.test_inheritance_constructor_and_field_initializer_order) ... ok
+test_inheritance_cycle_guard (__main__.BitJSTest.test_inheritance_cycle_guard) ... ok
+test_inheritance_example (__main__.BitJSTest.test_inheritance_example) ... ok
+test_inheritance_implicit_super_and_virtual_calls_in_constructor (__main__.BitJSTest.test_inheritance_implicit_super_and_virtual_calls_in_constructor) ... ok
+test_inheritance_managed_fields_and_virtual_arguments (__main__.BitJSTest.test_inheritance_managed_fields_and_virtual_arguments) ... ok
+test_inheritance_many_slots_and_levels (__main__.BitJSTest.test_inheritance_many_slots_and_levels) ... ok
+test_inheritance_multiple_virtual_slots_and_direct_super (__main__.BitJSTest.test_inheritance_multiple_virtual_slots_and_direct_super) ... ok
+test_inheritance_pe_cross_target (__main__.BitJSTest.test_inheritance_pe_cross_target) ... ok
+test_inheritance_protected_private_and_static (__main__.BitJSTest.test_inheritance_protected_private_and_static) ... ok
+test_inheritance_readonly_constructor_and_reference_field (__main__.BitJSTest.test_inheritance_readonly_constructor_and_reference_field) ... ok
+test_inheritance_reject_invalid_conversion_and_access (__main__.BitJSTest.test_inheritance_reject_invalid_conversion_and_access) ... ok
+test_inheritance_reject_invalid_declarations (__main__.BitJSTest.test_inheritance_reject_invalid_declarations) ... ok
+test_inheritance_vtable_growth (__main__.BitJSTest.test_inheritance_vtable_growth) ... ok
+test_input_args_rejected (__main__.BitJSTest.test_input_args_rejected) ... ok
+test_input_builtin_reserved (__main__.BitJSTest.test_input_builtin_reserved) ... ok
+test_input_cross_target (__main__.BitJSTest.test_input_cross_target) ... ok
+test_input_interactive_does_not_wait_for_eof (__main__.BitJSTest.test_input_interactive_does_not_wait_for_eof) ... ok
+test_input_types (__main__.BitJSTest.test_input_types) ... ok
+test_integer_aliases (__main__.BitJSTest.test_integer_aliases) ... ok
+test_integer_literal_bases (__main__.BitJSTest.test_integer_literal_bases) ... ok
+test_integer_literal_overflow (__main__.BitJSTest.test_integer_literal_overflow) ... ok
+test_integer_precedence (__main__.BitJSTest.test_integer_precedence) ... ok
+test_integer_promotion (__main__.BitJSTest.test_integer_promotion) ... ok
+test_integer_suffix_width (__main__.BitJSTest.test_integer_suffix_width) ... ok
+test_interfaces_abstract_incomplete_contract (__main__.BitJSTest.test_interfaces_abstract_incomplete_contract) ... ok
+test_interfaces_abstract_inheritance (__main__.BitJSTest.test_interfaces_abstract_inheritance) ... ok
+test_interfaces_casts_and_membership (__main__.BitJSTest.test_interfaces_casts_and_membership) ... ok
+test_interfaces_cycle_guard (__main__.BitJSTest.test_interfaces_cycle_guard) ... ok
+test_interfaces_diamond_and_inherited_dispatch (__main__.BitJSTest.test_interfaces_diamond_and_inherited_dispatch) ... ok
+test_interfaces_example (__main__.BitJSTest.test_interfaces_example) ... ok
+test_interfaces_failed_checked_cast (__main__.BitJSTest.test_interfaces_failed_checked_cast) ... ok
+test_interfaces_managed_and_wide_arguments (__main__.BitJSTest.test_interfaces_managed_and_wide_arguments) ... ok
+test_interfaces_membership_growth (__main__.BitJSTest.test_interfaces_membership_growth) ... ok
+test_interfaces_pe_cross_target (__main__.BitJSTest.test_interfaces_pe_cross_target) ... ok
+test_interfaces_reject_bad_contracts (__main__.BitJSTest.test_interfaces_reject_bad_contracts) ... ok
+test_interfaces_reject_invalid_reference_operations (__main__.BitJSTest.test_interfaces_reject_invalid_reference_operations) ... ok
+test_interfaces_self_referencing_signatures (__main__.BitJSTest.test_interfaces_self_referencing_signatures) ... ok
+test_interfaces_table_growth (__main__.BitJSTest.test_interfaces_table_growth) ... ok
+test_invalid_base_digit (__main__.BitJSTest.test_invalid_base_digit) ... ok
+test_invalid_base_empty (__main__.BitJSTest.test_invalid_base_empty) ... ok
+test_invalid_integer_suffix (__main__.BitJSTest.test_invalid_integer_suffix) ... ok
+test_invalid_syntax (__main__.BitJSTest.test_invalid_syntax) ... ok
+test_invalid_utf8 (__main__.BitJSTest.test_invalid_utf8) ... ok
+test_large_source (__main__.BitJSTest.test_large_source) ... ok
+test_linux_execution (__main__.BitJSTest.test_linux_execution) ... ok
+test_literal_context (__main__.BitJSTest.test_literal_context) ... ok
+test_literal_narrowing_range (__main__.BitJSTest.test_literal_narrowing_range) ... ok
+test_long_utf8_redirected (__main__.BitJSTest.test_long_utf8_redirected) ... ok
+test_loop_break_continue (__main__.BitJSTest.test_loop_break_continue) ... ok
+test_missing_main (__main__.BitJSTest.test_missing_main) ... ok
+test_missing_return (__main__.BitJSTest.test_missing_return) ... ok
+test_mixed_int_no_safe_type (__main__.BitJSTest.test_mixed_int_no_safe_type) ... ok
+test_mixed_int_no_safe_type_u64 (__main__.BitJSTest.test_mixed_int_no_safe_type_u64) ... ok
+test_native_minimal (__main__.BitJSTest.test_native_minimal) ... ok
+test_negative_exponent (__main__.BitJSTest.test_negative_exponent) ... ok
+test_negative_unsigned (__main__.BitJSTest.test_negative_unsigned) ... ok
+test_nested_loops (__main__.BitJSTest.test_nested_loops) ... ok
+test_no_python_on_path (__main__.BitJSTest.test_no_python_on_path) ... ok
+test_nominal_declaration_limits (__main__.BitJSTest.test_nominal_declaration_limits) ... ok
+test_non_bool_condition (__main__.BitJSTest.test_non_bool_condition) ... ok
+test_nonliteral_narrowing (__main__.BitJSTest.test_nonliteral_narrowing) ... ok
+test_nul_source (__main__.BitJSTest.test_nul_source) ... ok
+test_oop_access_rejections_all_paths_and_receivers (__main__.BitJSTest.test_oop_access_rejections_all_paths_and_receivers) ... ok
+test_oop_access_same_class_other_object_and_protected (__main__.BitJSTest.test_oop_access_same_class_other_object_and_protected) ... ok
+test_oop_access_static_example (__main__.BitJSTest.test_oop_access_static_example) ... ok
+test_oop_modifier_and_duplicate_rejections (__main__.BitJSTest.test_oop_modifier_and_duplicate_rejections) ... ok
+test_oop_static_initialization_order_once_and_independent_instances (__main__.BitJSTest.test_oop_static_initialization_order_once_and_independent_instances) ... ok
+test_oop_static_instance_namespace_checks (__main__.BitJSTest.test_oop_static_instance_namespace_checks) ... ok
+test_oop_static_methods_forward_recursive_typing (__main__.BitJSTest.test_oop_static_methods_forward_recursive_typing) ... ok
+test_oop_static_pe_cross_target (__main__.BitJSTest.test_oop_static_pe_cross_target) ... ok
+test_oop_static_slots_many_fields_and_managed_cleanup (__main__.BitJSTest.test_oop_static_slots_many_fields_and_managed_cleanup) ... ok
+test_oop_static_slots_updates_wide_strings_paths_and_exit (__main__.BitJSTest.test_oop_static_slots_updates_wide_strings_paths_and_exit) ... ok
+test_output_must_not_overwrite_source (__main__.BitJSTest.test_output_must_not_overwrite_source) ... ok
+test_ownership_stress_memory_limit (__main__.BitJSTest.test_ownership_stress_memory_limit) ... ok
+test_padding_limit (__main__.BitJSTest.test_padding_limit) ... ok
+test_parameter_order_and_nested_calls (__main__.BitJSTest.test_parameter_order_and_nested_calls) ... ok
+test_pe_compiler_structure (__main__.BitJSTest.test_pe_compiler_structure) ... ok
+test_pe_image_structure (__main__.BitJSTest.test_pe_image_structure) ... ok
+test_pe_reproducibility (__main__.BitJSTest.test_pe_reproducibility) ... ok
+test_power_float_unsupported (__main__.BitJSTest.test_power_float_unsupported) ... ok
+test_power_precedence (__main__.BitJSTest.test_power_precedence) ... ok
+test_predec_const (__main__.BitJSTest.test_predec_const) ... ok
+test_quality_context_float_exact_and_no_context_leak (__main__.BitJSTest.test_quality_context_float_exact_and_no_context_leak) ... ok
+test_quality_context_reject_lossy_or_heterogeneous (__main__.BitJSTest.test_quality_context_reject_lossy_or_heterogeneous) ... ok
+test_quality_contexts_and_array_value_semantics (__main__.BitJSTest.test_quality_contexts_and_array_value_semantics) ... ok
+test_quality_cross_target (__main__.BitJSTest.test_quality_cross_target) ... ok
+test_quality_differential_context_arrays_and_integer_arithmetic (__main__.BitJSTest.test_quality_differential_context_arrays_and_integer_arithmetic) ... ok
+test_quality_example (__main__.BitJSTest.test_quality_example) ... ok
+test_quality_minimum_reject_positive_and_outside (__main__.BitJSTest.test_quality_minimum_reject_positive_and_outside) ... ok
+test_quality_scientific_boundary (__main__.BitJSTest.test_quality_scientific_boundary) ... ok
+test_quality_scientific_differential_oracle (__main__.BitJSTest.test_quality_scientific_differential_oracle) ... ok
+test_quality_signed_minimum_all_bases (__main__.BitJSTest.test_quality_signed_minimum_all_bases) ... ok
+test_read_boundary_utf8 (__main__.BitJSTest.test_read_boundary_utf8) ... ok
+test_read_char_and_line_share_buffer (__main__.BitJSTest.test_read_char_and_line_share_buffer) ... ok
+test_read_char_eof_error (__main__.BitJSTest.test_read_char_eof_error) ... ok
+test_read_char_invalid_unicode (__main__.BitJSTest.test_read_char_invalid_unicode) ... ok
+test_read_discard_and_ownership (__main__.BitJSTest.test_read_discard_and_ownership) ... ok
+test_read_empty_line_and_eof (__main__.BitJSTest.test_read_empty_line_and_eof) ... ok
+test_read_eof_error (__main__.BitJSTest.test_read_eof_error) ... ok
+test_read_float_bit_oracle (__main__.BitJSTest.test_read_float_bit_oracle) ... ok
+test_read_float_invalid (__main__.BitJSTest.test_read_float_invalid) ... ok
+test_read_float_syntax (__main__.BitJSTest.test_read_float_syntax) ... ok
+test_read_function_return_and_alias (__main__.BitJSTest.test_read_function_return_and_alias) ... ok
+test_read_int_bounds_and_trim (__main__.BitJSTest.test_read_int_bounds_and_trim) ... ok
+test_read_int_invalid (__main__.BitJSTest.test_read_int_invalid) ... ok
+test_read_int_oracle (__main__.BitJSTest.test_read_int_oracle) ... ok
+test_read_invalid_unicode (__main__.BitJSTest.test_read_invalid_unicode) ... ok
+test_read_invalid_unicode_boundary (__main__.BitJSTest.test_read_invalid_unicode_boundary) ... ok
+test_read_last_cr_not_removed (__main__.BitJSTest.test_read_last_cr_not_removed) ... ok
+test_read_line_limit (__main__.BitJSTest.test_read_line_limit) ... ok
+test_read_line_max (__main__.BitJSTest.test_read_line_max) ... ok
+test_read_numeric_eof_error (__main__.BitJSTest.test_read_numeric_eof_error) ... ok
+test_read_preserves_nul_and_bom (__main__.BitJSTest.test_read_preserves_nul_and_bom) ... ok
+test_read_unicode_lines (__main__.BitJSTest.test_read_unicode_lines) ... ok
+test_records_cross_target (__main__.BitJSTest.test_records_cross_target) ... ok
+test_records_example (__main__.BitJSTest.test_records_example) ... ok
+test_recursion (__main__.BitJSTest.test_recursion) ... ok
+test_scope_and_shadowing (__main__.BitJSTest.test_scope_and_shadowing) ... ok
+test_short_circuit (__main__.BitJSTest.test_short_circuit) ... ok
+test_short_circuit_no_allocation (__main__.BitJSTest.test_short_circuit_no_allocation) ... ok
+test_sizeof_void (__main__.BitJSTest.test_sizeof_void) ... ok
+test_sizes_and_alignments (__main__.BitJSTest.test_sizes_and_alignments) ... ok
+test_small_div_overflow (__main__.BitJSTest.test_small_div_overflow) ... ok
+test_small_signed_modulo (__main__.BitJSTest.test_small_signed_modulo) ... ok
+test_split_dynamic_mutation_and_temporaries (__main__.BitJSTest.test_split_dynamic_mutation_and_temporaries) ... ok
+test_split_max_results (__main__.BitJSTest.test_split_max_results) ... ok
+test_split_randomized_oracle (__main__.BitJSTest.test_split_randomized_oracle) ... ok
+test_split_unicode_and_empty_fields (__main__.BitJSTest.test_split_unicode_and_empty_fields) ... ok
+test_strict_native_utf8_validation (__main__.BitJSTest.test_strict_native_utf8_validation) ... ok
+test_string_concat (__main__.BitJSTest.test_string_concat) ... ok
+test_string_empty_search (__main__.BitJSTest.test_string_empty_search) ... ok
+test_string_escape_and_nul (__main__.BitJSTest.test_string_escape_and_nul) ... ok
+test_string_index (__main__.BitJSTest.test_string_index) ... ok
+test_string_index_negative (__main__.BitJSTest.test_string_index_negative) ... ok
+test_string_index_out_of_bounds (__main__.BitJSTest.test_string_index_out_of_bounds) ... ok
+test_string_method_wrong_count (__main__.BitJSTest.test_string_method_wrong_count) ... ok
+test_string_method_wrong_type (__main__.BitJSTest.test_string_method_wrong_type) ... ok
+test_string_methods (__main__.BitJSTest.test_string_methods) ... ok
+test_string_padding (__main__.BitJSTest.test_string_padding) ... ok
+test_string_repeat_empty (__main__.BitJSTest.test_string_repeat_empty) ... ok
+test_string_repeat_limit (__main__.BitJSTest.test_string_repeat_limit) ... ok
+test_string_repeat_overflow (__main__.BitJSTest.test_string_repeat_overflow) ... ok
+test_string_replace (__main__.BitJSTest.test_string_replace) ... ok
+test_string_return (__main__.BitJSTest.test_string_return) ... ok
+test_string_search_overlap (__main__.BitJSTest.test_string_search_overlap) ... ok
+test_string_slice_bad_range (__main__.BitJSTest.test_string_slice_bad_range) ... ok
+test_string_slice_range (__main__.BitJSTest.test_string_slice_range) ... ok
+test_string_utf8 (__main__.BitJSTest.test_string_utf8) ... ok
+test_struct_all_primitive_fields (__main__.BitJSTest.test_struct_all_primitive_fields) ... ok
+test_struct_bad_initialization_and_mutation (__main__.BitJSTest.test_struct_bad_initialization_and_mutation) ... ok
+test_struct_cow_oracle (__main__.BitJSTest.test_struct_cow_oracle) ... ok
+test_struct_invalid_declarations (__main__.BitJSTest.test_struct_invalid_declarations) ... ok
+test_struct_natural_alignment (__main__.BitJSTest.test_struct_natural_alignment) ... ok
+test_struct_return_recursion_and_scope (__main__.BitJSTest.test_struct_return_recursion_and_scope) ... ok
+test_struct_temporary_and_strings (__main__.BitJSTest.test_struct_temporary_and_strings) ... ok
+test_template_and_multiline (__main__.BitJSTest.test_template_and_multiline) ... ok
+test_template_empty (__main__.BitJSTest.test_template_empty) ... ok
+test_template_invalid (__main__.BitJSTest.test_template_invalid) ... ok
+test_template_invalid_void (__main__.BitJSTest.test_template_invalid_void) ... ok
+test_to_string_primitive (__main__.BitJSTest.test_to_string_primitive) ... ok
+test_tool_failure_preserves_destination (__main__.BitJSTest.test_tool_failure_preserves_destination) ... skipped 'no external tools in standalone backend'
+test_type_mismatch (__main__.BitJSTest.test_type_mismatch) ... ok
+test_typed_literal_overflow (__main__.BitJSTest.test_typed_literal_overflow) ... ok
+test_unclosed_comment (__main__.BitJSTest.test_unclosed_comment) ... ok
+test_unclosed_string (__main__.BitJSTest.test_unclosed_string) ... ok
+test_undefined_local (__main__.BitJSTest.test_undefined_local) ... ok
+test_unicode_case_expansion_context (__main__.BitJSTest.test_unicode_case_expansion_context) ... ok
+test_unicode_case_oracle (__main__.BitJSTest.test_unicode_case_oracle) ... ok
+test_unicode_trim (__main__.BitJSTest.test_unicode_trim) ... ok
+test_unsigned_div_and_comparison (__main__.BitJSTest.test_unsigned_div_and_comparison) ... ok
+test_unsigned_div_zero (__main__.BitJSTest.test_unsigned_div_zero) ... ok
+test_unsigned_literal_overflow (__main__.BitJSTest.test_unsigned_literal_overflow) ... ok
+test_unsigned_to_float_rounding (__main__.BitJSTest.test_unsigned_to_float_rounding) ... ok
+test_unsupported_type (__main__.BitJSTest.test_unsupported_type) ... ok
+test_version (__main__.BitJSTest.test_version) ... ok
+test_void_main (__main__.BitJSTest.test_void_main) ... ok
+test_wide_binding_conditional_update (__main__.BitJSTest.test_wide_binding_conditional_update) ... ok
+test_wide_cast_char_high (__main__.BitJSTest.test_wide_cast_char_high) ... ok
+test_wide_casts (__main__.BitJSTest.test_wide_casts) ... ok
+test_wide_cross_target (__main__.BitJSTest.test_wide_cross_target) ... ok
+test_wide_float_cast_rejected (__main__.BitJSTest.test_wide_float_cast_rejected) ... ok
+test_wide_functions_recursion (__main__.BitJSTest.test_wide_functions_recursion) ... ok
+test_wide_layout (__main__.BitJSTest.test_wide_layout) ... ok
+test_wide_literals_bounds (__main__.BitJSTest.test_wide_literals_bounds) ... ok
+test_wide_mixed_widen (__main__.BitJSTest.test_wide_mixed_widen) ... ok
+test_wide_negative_power (__main__.BitJSTest.test_wide_negative_power) ... ok
+test_wide_oracle (__main__.BitJSTest.test_wide_oracle) ... ok
+test_wide_reject_lossy_implicit (__main__.BitJSTest.test_wide_reject_lossy_implicit) ... ok
+test_wide_reject_mixed_signedness (__main__.BitJSTest.test_wide_reject_mixed_signedness) ... ok
+test_wide_signed_div_zero (__main__.BitJSTest.test_wide_signed_div_zero) ... ok
+test_wide_signed_literal_overflow (__main__.BitJSTest.test_wide_signed_literal_overflow) ... ok
+test_wide_signed_overflow_div (__main__.BitJSTest.test_wide_signed_overflow_div) ... ok
+test_wide_unsigned_div_zero (__main__.BitJSTest.test_wide_unsigned_div_zero) ... ok
+test_wide_unsigned_literal_overflow (__main__.BitJSTest.test_wide_unsigned_literal_overflow) ... ok
+test_windows_console_bridge_mock (__main__.BitJSTest.test_windows_console_bridge_mock) ... ok
+test_windows_execution (__main__.BitJSTest.test_windows_execution) ... skipped 'Windows execution requires Windows host'
+test_windows_input_bridge_mock (__main__.BitJSTest.test_windows_input_bridge_mock) ... ok
+test_write_owned (__main__.BitJSTest.test_write_owned) ... ok
+test_write_primitives (__main__.BitJSTest.test_write_primitives) ... ok
+test_write_void_rejected (__main__.BitJSTest.test_write_void_rejected) ... ok
+test_wrong_arg_count (__main__.BitJSTest.test_wrong_arg_count) ... ok
+test_wrong_arg_type (__main__.BitJSTest.test_wrong_arg_type) ... ok
+
+----------------------------------------------------------------------
+Ran 383 tests in 22.313s
+
+OK (skipped=4)
+===== legacy =====
+Host: Linux-6.18.64-x86_64-with-glibc2.41 (linux-x86_64)
+test_aggregate_cleanup_under_memory_limit (__main__.BitJSTest.test_aggregate_cleanup_under_memory_limit) ... ok
+test_aggregate_deep_depth_and_limits (__main__.BitJSTest.test_aggregate_deep_depth_and_limits) ... ok
+test_aggregate_dynamic_struct_array_growth_pop (__main__.BitJSTest.test_aggregate_dynamic_struct_array_growth_pop) ... ok
+test_aggregate_enum_arrays_all_underlying (__main__.BitJSTest.test_aggregate_enum_arrays_all_underlying) ... ok
+test_aggregate_example (__main__.BitJSTest.test_aggregate_example) ... ok
+test_aggregate_fixed_struct_arrays (__main__.BitJSTest.test_aggregate_fixed_struct_arrays) ... ok
+test_aggregate_layout_logical_vs_runtime (__main__.BitJSTest.test_aggregate_layout_logical_vs_runtime) ... ok
+test_aggregate_multidimensional_fixed_dynamic_widen (__main__.BitJSTest.test_aggregate_multidimensional_fixed_dynamic_widen) ... ok
+test_aggregate_nested_error_paths (__main__.BitJSTest.test_aggregate_nested_error_paths) ... ok
+test_aggregate_nested_struct_value_copies (__main__.BitJSTest.test_aggregate_nested_struct_value_copies) ... ok
+test_aggregate_path_index_rhs_evaluation (__main__.BitJSTest.test_aggregate_path_index_rhs_evaluation) ... ok
+test_aggregate_pe_cross_target (__main__.BitJSTest.test_aggregate_pe_cross_target) ... ok
+test_aggregate_random_path_cow_oracle (__main__.BitJSTest.test_aggregate_random_path_cow_oracle) ... ok
+test_aggregate_recursive_call_and_discard (__main__.BitJSTest.test_aggregate_recursive_call_and_discard) ... ok
+test_aggregate_recursive_type_and_nominal_rejections (__main__.BitJSTest.test_aggregate_recursive_type_and_nominal_rejections) ... ok
+test_aggregate_wide_nested_push_pop (__main__.BitJSTest.test_aggregate_wide_nested_push_pop) ... ok
+test_array_alias_and_self_assignment (__main__.BitJSTest.test_array_alias_and_self_assignment) ... ok
+test_array_all_primitive_types (__main__.BitJSTest.test_array_all_primitive_types) ... ok
+test_array_bounds (__main__.BitJSTest.test_array_bounds) ... ok
+test_array_cross_target (__main__.BitJSTest.test_array_cross_target) ... ok
+test_array_example (__main__.BitJSTest.test_array_example) ... ok
+test_array_for_update_and_narrowing (__main__.BitJSTest.test_array_for_update_and_narrowing) ... ok
+test_array_index_and_literal_evaluation_once (__main__.BitJSTest.test_array_index_and_literal_evaluation_once) ... ok
+test_array_invalid_literal (__main__.BitJSTest.test_array_invalid_literal) ... ok
+test_array_max_length (__main__.BitJSTest.test_array_max_length) ... ok
+test_array_return_parameter_and_discard (__main__.BitJSTest.test_array_return_parameter_and_discard) ... ok
+test_array_scope_cleanup_and_bounded_stress (__main__.BitJSTest.test_array_scope_cleanup_and_bounded_stress) ... ok
+test_array_type_and_operations_rejected (__main__.BitJSTest.test_array_type_and_operations_rejected) ... ok
+test_assembly (__main__.BitJSTest.test_assembly) ... ok
+test_bad_escape (__main__.BitJSTest.test_bad_escape) ... ok
+test_bad_main (__main__.BitJSTest.test_bad_main) ... ok
+test_bit_ops (__main__.BitJSTest.test_bit_ops) ... ok
+test_break_outside_loop (__main__.BitJSTest.test_break_outside_loop) ... ok
+test_char_empty (__main__.BitJSTest.test_char_empty) ... ok
+test_char_escapes (__main__.BitJSTest.test_char_escapes) ... ok
+test_char_invalid_cast (__main__.BitJSTest.test_char_invalid_cast) ... ok
+test_char_invalid_count (__main__.BitJSTest.test_char_invalid_count) ... ok
+test_char_invalid_negative_cast (__main__.BitJSTest.test_char_invalid_negative_cast) ... ok
+test_char_numeric_type_error (__main__.BitJSTest.test_char_numeric_type_error) ... ok
+test_char_utf8 (__main__.BitJSTest.test_char_utf8) ... ok
+test_class_array_identity_and_value_copies (__main__.BitJSTest.test_class_array_identity_and_value_copies) ... ok
+test_class_call_and_type_errors (__main__.BitJSTest.test_class_call_and_type_errors) ... ok
+test_class_cleanup_under_memory_limit (__main__.BitJSTest.test_class_cleanup_under_memory_limit) ... ok
+test_class_compound_and_postfix_path_updates (__main__.BitJSTest.test_class_compound_and_postfix_path_updates) ... ok
+test_class_construction_evaluation_order_and_receiver_once (__main__.BitJSTest.test_class_construction_evaluation_order_and_receiver_once) ... ok
+test_class_constructor_early_return_and_cleanup (__main__.BitJSTest.test_class_constructor_early_return_and_cleanup) ... ok
+test_class_defaults_empty_and_fresh_initializers (__main__.BitJSTest.test_class_defaults_empty_and_fresh_initializers) ... ok
+test_class_fields_must_be_acyclic_and_initialized (__main__.BitJSTest.test_class_fields_must_be_acyclic_and_initialized) ... ok
+test_class_forward_methods_recursive_and_template_scan (__main__.BitJSTest.test_class_forward_methods_recursive_and_template_scan) ... ok
+test_class_independent_namespaces_and_nominality (__main__.BitJSTest.test_class_independent_namespaces_and_nominality) ... ok
+test_class_managed_arguments_and_returns (__main__.BitJSTest.test_class_managed_arguments_and_returns) ... ok
+test_class_nested_value_vs_reference_semantics (__main__.BitJSTest.test_class_nested_value_vs_reference_semantics) ... ok
+test_class_pe_cross_target (__main__.BitJSTest.test_class_pe_cross_target) ... ok
+test_class_random_reference_aliasing (__main__.BitJSTest.test_class_random_reference_aliasing) ... ok
+test_class_reference_copy_and_rebinding (__main__.BitJSTest.test_class_reference_copy_and_rebinding) ... ok
+test_class_seven_explicit_arguments (__main__.BitJSTest.test_class_seven_explicit_arguments) ... ok
+test_classes_example (__main__.BitJSTest.test_classes_example) ... ok
+test_comments (__main__.BitJSTest.test_comments) ... ok
+test_comparisons (__main__.BitJSTest.test_comparisons) ... ok
+test_compound_assignments (__main__.BitJSTest.test_compound_assignments) ... ok
+test_compound_const (__main__.BitJSTest.test_compound_const) ... ok
+test_compound_float (__main__.BitJSTest.test_compound_float) ... ok
+test_compound_no_narrow (__main__.BitJSTest.test_compound_no_narrow) ... ok
+test_compound_requires_compatible_type (__main__.BitJSTest.test_compound_requires_compatible_type) ... ok
+test_compound_self_string (__main__.BitJSTest.test_compound_self_string) ... ok
+test_conditional_bool_required (__main__.BitJSTest.test_conditional_bool_required) ... ok
+test_conditional_lazy (__main__.BitJSTest.test_conditional_lazy) ... ok
+test_conditional_same_type (__main__.BitJSTest.test_conditional_same_type) ... ok
+test_conditional_string_ownership (__main__.BitJSTest.test_conditional_string_ownership) ... ok
+test_conditional_void (__main__.BitJSTest.test_conditional_void) ... ok
+test_const_assignment (__main__.BitJSTest.test_const_assignment) ... ok
+test_core_cache_marker (__main__.BitJSTest.test_core_cache_marker) ... ok
+test_deep_expression (__main__.BitJSTest.test_deep_expression) ... ok
+test_div_overflow_i64_runtime (__main__.BitJSTest.test_div_overflow_i64_runtime) ... ok
+test_div_overflow_runtime (__main__.BitJSTest.test_div_overflow_runtime) ... ok
+test_div_zero_runtime (__main__.BitJSTest.test_div_zero_runtime) ... ok
+test_do_while (__main__.BitJSTest.test_do_while) ... ok
+test_duplicate_local (__main__.BitJSTest.test_duplicate_local) ... ok
+test_dynamic_array_above_old_capacity (__main__.BitJSTest.test_dynamic_array_above_old_capacity) ... ok
+test_dynamic_array_all_primitive_types (__main__.BitJSTest.test_dynamic_array_all_primitive_types) ... ok
+test_dynamic_array_capacity_stress (__main__.BitJSTest.test_dynamic_array_capacity_stress) ... ok
+test_dynamic_array_context_and_conversions (__main__.BitJSTest.test_dynamic_array_context_and_conversions) ... ok
+test_dynamic_array_cross_target (__main__.BitJSTest.test_dynamic_array_cross_target) ... ok
+test_dynamic_array_errors (__main__.BitJSTest.test_dynamic_array_errors) ... ok
+test_dynamic_array_example (__main__.BitJSTest.test_dynamic_array_example) ... ok
+test_dynamic_array_fixed_copy_and_shared_empty (__main__.BitJSTest.test_dynamic_array_fixed_copy_and_shared_empty) ... ok
+test_dynamic_array_mutation_in_for_update (__main__.BitJSTest.test_dynamic_array_mutation_in_for_update) ... ok
+test_dynamic_array_parameter_return_and_discard (__main__.BitJSTest.test_dynamic_array_parameter_return_and_discard) ... ok
+test_dynamic_array_push_pop_expression_order (__main__.BitJSTest.test_dynamic_array_push_pop_expression_order) ... ok
+test_dynamic_array_randomized_value_oracle (__main__.BitJSTest.test_dynamic_array_randomized_value_oracle) ... ok
+test_dynamic_array_rejected_forms (__main__.BitJSTest.test_dynamic_array_rejected_forms) ... ok
+test_dynamic_array_string_cleanup_stress (__main__.BitJSTest.test_dynamic_array_string_cleanup_stress) ... ok
+test_dynamic_compiler_allocation_failure_preserves_output (__main__.BitJSTest.test_dynamic_compiler_allocation_failure_preserves_output) ... skipped 'native Linux RLIMIT_AS'
+test_dynamic_compiler_distinct_array_types_and_wide_sizeof (__main__.BitJSTest.test_dynamic_compiler_distinct_array_types_and_wide_sizeof) ... ok
+test_dynamic_compiler_functions_parameters_locals (__main__.BitJSTest.test_dynamic_compiler_functions_parameters_locals) ... ok
+test_dynamic_compiler_method_parameter_table (__main__.BitJSTest.test_dynamic_compiler_method_parameter_table) ... ok
+test_dynamic_frame (__main__.BitJSTest.test_dynamic_frame) ... ok
+test_dynamic_native_ir_image_and_label_tables (__main__.BitJSTest.test_dynamic_native_ir_image_and_label_tables) ... skipped 'native Linux encoder stress'
+test_dynamic_string_alias_and_assignment (__main__.BitJSTest.test_dynamic_string_alias_and_assignment) ... ok
+test_dynamic_string_function_and_discard (__main__.BitJSTest.test_dynamic_string_function_and_discard) ... ok
+test_dynamic_string_loop_cleanup (__main__.BitJSTest.test_dynamic_string_loop_cleanup) ... ok
+test_dynamic_string_recursive_return (__main__.BitJSTest.test_dynamic_string_recursive_return) ... ok
+test_dynamic_string_return_nested_scope (__main__.BitJSTest.test_dynamic_string_return_nested_scope) ... ok
+test_dynamic_string_while_do_cleanup (__main__.BitJSTest.test_dynamic_string_while_do_cleanup) ... ok
+test_eight_parameters (__main__.BitJSTest.test_eight_parameters) ... ok
+test_elf_image (__main__.BitJSTest.test_elf_image) ... ok
+test_elf_object (__main__.BitJSTest.test_elf_object) ... ok
+test_empty_string (__main__.BitJSTest.test_empty_string) ... ok
+test_enum_boundaries_and_same_type_equality (__main__.BitJSTest.test_enum_boundaries_and_same_type_equality) ... ok
+test_enum_in_struct_and_function (__main__.BitJSTest.test_enum_in_struct_and_function) ... ok
+test_enum_invalid_declarations (__main__.BitJSTest.test_enum_invalid_declarations) ... ok
+test_enum_nominal_safety (__main__.BitJSTest.test_enum_nominal_safety) ... ok
+test_eof_does_not_consume (__main__.BitJSTest.test_eof_does_not_consume) ... ok
+test_error_preserves_output (__main__.BitJSTest.test_error_preserves_output) ... ok
+test_exit_status (__main__.BitJSTest.test_exit_status) ... ok
+test_explicit_int_casts (__main__.BitJSTest.test_explicit_int_casts) ... ok
+test_expression_narrowing (__main__.BitJSTest.test_expression_narrowing) ... ok
+test_float32_and_float64 (__main__.BitJSTest.test_float32_and_float64) ... ok
+test_float_cast_inf (__main__.BitJSTest.test_float_cast_inf) ... ok
+test_float_cast_nan (__main__.BitJSTest.test_float_cast_nan) ... ok
+test_float_cast_range (__main__.BitJSTest.test_float_cast_range) ... ok
+test_float_cast_unsigned_range (__main__.BitJSTest.test_float_cast_unsigned_range) ... ok
+test_float_ieee (__main__.BitJSTest.test_float_ieee) ... ok
+test_float_mixing (__main__.BitJSTest.test_float_mixing) ... ok
+test_float_negative (__main__.BitJSTest.test_float_negative) ... ok
+test_float_precision (__main__.BitJSTest.test_float_precision) ... ok
+test_float_to_integer (__main__.BitJSTest.test_float_to_integer) ... ok
+test_float_wide_cast_rejected (__main__.BitJSTest.test_float_wide_cast_rejected) ... ok
+test_for (__main__.BitJSTest.test_for) ... ok
+test_for_binding_scope (__main__.BitJSTest.test_for_binding_scope) ... ok
+test_for_empty_parts (__main__.BitJSTest.test_for_empty_parts) ... ok
+test_for_update (__main__.BitJSTest.test_for_update) ... ok
+test_forward_after_generic_check_directive (__main__.BitJSTest.test_forward_after_generic_check_directive) ... ok
+test_forward_call (__main__.BitJSTest.test_forward_call) ... ok
+test_forward_function_signature_and_duplicate (__main__.BitJSTest.test_forward_function_signature_and_duplicate) ... ok
+test_forward_global_initialization_watermark (__main__.BitJSTest.test_forward_global_initialization_watermark) ... ok
+test_forward_mutual_recursion_and_pure_types (__main__.BitJSTest.test_forward_mutual_recursion_and_pure_types) ... ok
+test_forward_nested_record_and_enum (__main__.BitJSTest.test_forward_nested_record_and_enum) ... ok
+test_forward_type_live_locals_and_method_context (__main__.BitJSTest.test_forward_type_live_locals_and_method_context) ... ok
+test_forward_value_type_cycles (__main__.BitJSTest.test_forward_value_type_cycles) ... ok
+test_generics_alias_identity_and_statics (__main__.BitJSTest.test_generics_alias_identity_and_statics) ... ok
+test_generics_checked_cast_different_specialization (__main__.BitJSTest.test_generics_checked_cast_different_specialization) ... ok
+test_generics_comments_aliases_and_raw_strings (__main__.BitJSTest.test_generics_comments_aliases_and_raw_strings) ... ok
+test_generics_concrete_array_canonicalization (__main__.BitJSTest.test_generics_concrete_array_canonicalization) ... ok
+test_generics_default_fields_and_arrays (__main__.BitJSTest.test_generics_default_fields_and_arrays) ... ok
+test_generics_example (__main__.BitJSTest.test_generics_example) ... ok
+test_generics_invalid_arguments_and_types (__main__.BitJSTest.test_generics_invalid_arguments_and_types) ... ok
+test_generics_invalid_declarations_and_cycles (__main__.BitJSTest.test_generics_invalid_declarations_and_cycles) ... ok
+test_generics_multiple_arguments_and_many_specializations (__main__.BitJSTest.test_generics_multiple_arguments_and_many_specializations) ... ok
+test_generics_nested_type_and_shift_tokens (__main__.BitJSTest.test_generics_nested_type_and_shift_tokens) ... ok
+test_generics_pe_cross_target (__main__.BitJSTest.test_generics_pe_cross_target) ... ok
+test_generics_recursive_free_function (__main__.BitJSTest.test_generics_recursive_free_function) ... ok
+test_generics_self_interface_and_self_class_methods (__main__.BitJSTest.test_generics_self_interface_and_self_class_methods) ... ok
+test_generics_source_location (__main__.BitJSTest.test_generics_source_location) ... ok
+test_generics_struct_managed_copy_and_wide (__main__.BitJSTest.test_generics_struct_managed_copy_and_wide) ... ok
+test_generics_subtypes_abstract_final_and_casts (__main__.BitJSTest.test_generics_subtypes_abstract_final_and_casts) ... ok
+test_generics_template_interpolation (__main__.BitJSTest.test_generics_template_interpolation) ... ok
+test_global_binding_array_of_class_default_dynamic (__main__.BitJSTest.test_global_binding_array_of_class_default_dynamic) ... ok
+test_global_binding_class_identity_and_managed_slots (__main__.BitJSTest.test_global_binding_class_identity_and_managed_slots) ... ok
+test_global_binding_const_and_invalid_declarations (__main__.BitJSTest.test_global_binding_const_and_invalid_declarations) ... ok
+test_global_binding_cross_target (__main__.BitJSTest.test_global_binding_cross_target) ... ok
+test_global_binding_default_class_and_static_fields (__main__.BitJSTest.test_global_binding_default_class_and_static_fields) ... ok
+test_global_binding_default_lifetime_local_loops_and_large_fixed (__main__.BitJSTest.test_global_binding_default_lifetime_local_loops_and_large_fixed) ... ok
+test_global_binding_default_struct_enum_and_fixed_array (__main__.BitJSTest.test_global_binding_default_struct_enum_and_fixed_array) ... ok
+test_global_binding_dynamic_count_and_exit_code (__main__.BitJSTest.test_global_binding_dynamic_count_and_exit_code) ... ok
+test_global_binding_initialization_order_with_statics (__main__.BitJSTest.test_global_binding_initialization_order_with_statics) ... ok
+test_global_binding_lexical_shadowing_and_updates (__main__.BitJSTest.test_global_binding_lexical_shadowing_and_updates) ... ok
+test_global_bindings_example (__main__.BitJSTest.test_global_bindings_example) ... ok
+test_global_default_primitives_and_wide_slots (__main__.BitJSTest.test_global_default_primitives_and_wide_slots) ... ok
+test_hash_function_global_and_type_growth (__main__.BitJSTest.test_hash_function_global_and_type_growth) ... ok
+test_hash_scopes_and_growth (__main__.BitJSTest.test_hash_scopes_and_growth) ... ok
+test_i32_wrap (__main__.BitJSTest.test_i32_wrap) ... ok
+test_i64_wrap (__main__.BitJSTest.test_i64_wrap) ... ok
+test_if_else_if (__main__.BitJSTest.test_if_else_if) ... ok
+test_implicit_narrowing (__main__.BitJSTest.test_implicit_narrowing) ... ok
+test_inc_bad_target (__main__.BitJSTest.test_inc_bad_target) ... ok
+test_inc_bad_type (__main__.BitJSTest.test_inc_bad_type) ... ok
+test_inc_const (__main__.BitJSTest.test_inc_const) ... ok
+test_inc_dec_values (__main__.BitJSTest.test_inc_dec_values) ... ok
+test_inc_dec_width_wrap (__main__.BitJSTest.test_inc_dec_width_wrap) ... ok
+test_inference_and_variables (__main__.BitJSTest.test_inference_and_variables) ... ok
+test_inheritance_constructor_and_field_initializer_order (__main__.BitJSTest.test_inheritance_constructor_and_field_initializer_order) ... ok
+test_inheritance_cycle_guard (__main__.BitJSTest.test_inheritance_cycle_guard) ... ok
+test_inheritance_example (__main__.BitJSTest.test_inheritance_example) ... ok
+test_inheritance_implicit_super_and_virtual_calls_in_constructor (__main__.BitJSTest.test_inheritance_implicit_super_and_virtual_calls_in_constructor) ... ok
+test_inheritance_managed_fields_and_virtual_arguments (__main__.BitJSTest.test_inheritance_managed_fields_and_virtual_arguments) ... ok
+test_inheritance_many_slots_and_levels (__main__.BitJSTest.test_inheritance_many_slots_and_levels) ... ok
+test_inheritance_multiple_virtual_slots_and_direct_super (__main__.BitJSTest.test_inheritance_multiple_virtual_slots_and_direct_super) ... ok
+test_inheritance_pe_cross_target (__main__.BitJSTest.test_inheritance_pe_cross_target) ... ok
+test_inheritance_protected_private_and_static (__main__.BitJSTest.test_inheritance_protected_private_and_static) ... ok
+test_inheritance_readonly_constructor_and_reference_field (__main__.BitJSTest.test_inheritance_readonly_constructor_and_reference_field) ... ok
+test_inheritance_reject_invalid_conversion_and_access (__main__.BitJSTest.test_inheritance_reject_invalid_conversion_and_access) ... ok
+test_inheritance_reject_invalid_declarations (__main__.BitJSTest.test_inheritance_reject_invalid_declarations) ... ok
+test_inheritance_vtable_growth (__main__.BitJSTest.test_inheritance_vtable_growth) ... ok
+test_input_args_rejected (__main__.BitJSTest.test_input_args_rejected) ... ok
+test_input_builtin_reserved (__main__.BitJSTest.test_input_builtin_reserved) ... ok
+test_input_cross_target (__main__.BitJSTest.test_input_cross_target) ... ok
+test_input_interactive_does_not_wait_for_eof (__main__.BitJSTest.test_input_interactive_does_not_wait_for_eof) ... ok
+test_input_types (__main__.BitJSTest.test_input_types) ... ok
+test_integer_aliases (__main__.BitJSTest.test_integer_aliases) ... ok
+test_integer_literal_bases (__main__.BitJSTest.test_integer_literal_bases) ... ok
+test_integer_literal_overflow (__main__.BitJSTest.test_integer_literal_overflow) ... ok
+test_integer_precedence (__main__.BitJSTest.test_integer_precedence) ... ok
+test_integer_promotion (__main__.BitJSTest.test_integer_promotion) ... ok
+test_integer_suffix_width (__main__.BitJSTest.test_integer_suffix_width) ... ok
+test_interfaces_abstract_incomplete_contract (__main__.BitJSTest.test_interfaces_abstract_incomplete_contract) ... ok
+test_interfaces_abstract_inheritance (__main__.BitJSTest.test_interfaces_abstract_inheritance) ... ok
+test_interfaces_casts_and_membership (__main__.BitJSTest.test_interfaces_casts_and_membership) ... ok
+test_interfaces_cycle_guard (__main__.BitJSTest.test_interfaces_cycle_guard) ... ok
+test_interfaces_diamond_and_inherited_dispatch (__main__.BitJSTest.test_interfaces_diamond_and_inherited_dispatch) ... ok
+test_interfaces_example (__main__.BitJSTest.test_interfaces_example) ... ok
+test_interfaces_failed_checked_cast (__main__.BitJSTest.test_interfaces_failed_checked_cast) ... ok
+test_interfaces_managed_and_wide_arguments (__main__.BitJSTest.test_interfaces_managed_and_wide_arguments) ... ok
+test_interfaces_membership_growth (__main__.BitJSTest.test_interfaces_membership_growth) ... ok
+test_interfaces_pe_cross_target (__main__.BitJSTest.test_interfaces_pe_cross_target) ... ok
+test_interfaces_reject_bad_contracts (__main__.BitJSTest.test_interfaces_reject_bad_contracts) ... ok
+test_interfaces_reject_invalid_reference_operations (__main__.BitJSTest.test_interfaces_reject_invalid_reference_operations) ... ok
+test_interfaces_self_referencing_signatures (__main__.BitJSTest.test_interfaces_self_referencing_signatures) ... ok
+test_interfaces_table_growth (__main__.BitJSTest.test_interfaces_table_growth) ... ok
+test_invalid_base_digit (__main__.BitJSTest.test_invalid_base_digit) ... ok
+test_invalid_base_empty (__main__.BitJSTest.test_invalid_base_empty) ... ok
+test_invalid_integer_suffix (__main__.BitJSTest.test_invalid_integer_suffix) ... ok
+test_invalid_syntax (__main__.BitJSTest.test_invalid_syntax) ... ok
+test_invalid_utf8 (__main__.BitJSTest.test_invalid_utf8) ... ok
+test_large_source (__main__.BitJSTest.test_large_source) ... ok
+test_linux_execution (__main__.BitJSTest.test_linux_execution) ... ok
+test_literal_context (__main__.BitJSTest.test_literal_context) ... ok
+test_literal_narrowing_range (__main__.BitJSTest.test_literal_narrowing_range) ... ok
+test_long_utf8_redirected (__main__.BitJSTest.test_long_utf8_redirected) ... ok
+test_loop_break_continue (__main__.BitJSTest.test_loop_break_continue) ... ok
+test_missing_main (__main__.BitJSTest.test_missing_main) ... ok
+test_missing_return (__main__.BitJSTest.test_missing_return) ... ok
+test_mixed_int_no_safe_type (__main__.BitJSTest.test_mixed_int_no_safe_type) ... ok
+test_mixed_int_no_safe_type_u64 (__main__.BitJSTest.test_mixed_int_no_safe_type_u64) ... ok
+test_native_minimal (__main__.BitJSTest.test_native_minimal) ... ok
+test_negative_exponent (__main__.BitJSTest.test_negative_exponent) ... ok
+test_negative_unsigned (__main__.BitJSTest.test_negative_unsigned) ... ok
+test_nested_loops (__main__.BitJSTest.test_nested_loops) ... ok
+test_no_python_on_path (__main__.BitJSTest.test_no_python_on_path) ... ok
+test_nominal_declaration_limits (__main__.BitJSTest.test_nominal_declaration_limits) ... ok
+test_non_bool_condition (__main__.BitJSTest.test_non_bool_condition) ... ok
+test_nonliteral_narrowing (__main__.BitJSTest.test_nonliteral_narrowing) ... ok
+test_nul_source (__main__.BitJSTest.test_nul_source) ... ok
+test_oop_access_rejections_all_paths_and_receivers (__main__.BitJSTest.test_oop_access_rejections_all_paths_and_receivers) ... ok
+test_oop_access_same_class_other_object_and_protected (__main__.BitJSTest.test_oop_access_same_class_other_object_and_protected) ... ok
+test_oop_access_static_example (__main__.BitJSTest.test_oop_access_static_example) ... ok
+test_oop_modifier_and_duplicate_rejections (__main__.BitJSTest.test_oop_modifier_and_duplicate_rejections) ... ok
+test_oop_static_initialization_order_once_and_independent_instances (__main__.BitJSTest.test_oop_static_initialization_order_once_and_independent_instances) ... ok
+test_oop_static_instance_namespace_checks (__main__.BitJSTest.test_oop_static_instance_namespace_checks) ... ok
+test_oop_static_methods_forward_recursive_typing (__main__.BitJSTest.test_oop_static_methods_forward_recursive_typing) ... ok
+test_oop_static_pe_cross_target (__main__.BitJSTest.test_oop_static_pe_cross_target) ... ok
+test_oop_static_slots_many_fields_and_managed_cleanup (__main__.BitJSTest.test_oop_static_slots_many_fields_and_managed_cleanup) ... ok
+test_oop_static_slots_updates_wide_strings_paths_and_exit (__main__.BitJSTest.test_oop_static_slots_updates_wide_strings_paths_and_exit) ... ok
+test_output_must_not_overwrite_source (__main__.BitJSTest.test_output_must_not_overwrite_source) ... ok
+test_ownership_stress_memory_limit (__main__.BitJSTest.test_ownership_stress_memory_limit) ... ok
+test_padding_limit (__main__.BitJSTest.test_padding_limit) ... ok
+test_parameter_order_and_nested_calls (__main__.BitJSTest.test_parameter_order_and_nested_calls) ... ok
+test_pe_compiler_structure (__main__.BitJSTest.test_pe_compiler_structure) ... ok
+test_pe_image_structure (__main__.BitJSTest.test_pe_image_structure) ... ok
+test_pe_reproducibility (__main__.BitJSTest.test_pe_reproducibility) ... ok
+test_power_float_unsupported (__main__.BitJSTest.test_power_float_unsupported) ... ok
+test_power_precedence (__main__.BitJSTest.test_power_precedence) ... ok
+test_predec_const (__main__.BitJSTest.test_predec_const) ... ok
+test_quality_context_float_exact_and_no_context_leak (__main__.BitJSTest.test_quality_context_float_exact_and_no_context_leak) ... ok
+test_quality_context_reject_lossy_or_heterogeneous (__main__.BitJSTest.test_quality_context_reject_lossy_or_heterogeneous) ... ok
+test_quality_contexts_and_array_value_semantics (__main__.BitJSTest.test_quality_contexts_and_array_value_semantics) ... ok
+test_quality_cross_target (__main__.BitJSTest.test_quality_cross_target) ... ok
+test_quality_differential_context_arrays_and_integer_arithmetic (__main__.BitJSTest.test_quality_differential_context_arrays_and_integer_arithmetic) ... ok
+test_quality_example (__main__.BitJSTest.test_quality_example) ... ok
+test_quality_minimum_reject_positive_and_outside (__main__.BitJSTest.test_quality_minimum_reject_positive_and_outside) ... ok
+test_quality_scientific_boundary (__main__.BitJSTest.test_quality_scientific_boundary) ... ok
+test_quality_scientific_differential_oracle (__main__.BitJSTest.test_quality_scientific_differential_oracle) ... ok
+test_quality_signed_minimum_all_bases (__main__.BitJSTest.test_quality_signed_minimum_all_bases) ... ok
+test_read_boundary_utf8 (__main__.BitJSTest.test_read_boundary_utf8) ... ok
+test_read_char_and_line_share_buffer (__main__.BitJSTest.test_read_char_and_line_share_buffer) ... ok
+test_read_char_eof_error (__main__.BitJSTest.test_read_char_eof_error) ... ok
+test_read_char_invalid_unicode (__main__.BitJSTest.test_read_char_invalid_unicode) ... ok
+test_read_discard_and_ownership (__main__.BitJSTest.test_read_discard_and_ownership) ... ok
+test_read_empty_line_and_eof (__main__.BitJSTest.test_read_empty_line_and_eof) ... ok
+test_read_eof_error (__main__.BitJSTest.test_read_eof_error) ... ok
+test_read_float_bit_oracle (__main__.BitJSTest.test_read_float_bit_oracle) ... ok
+test_read_float_invalid (__main__.BitJSTest.test_read_float_invalid) ... ok
+test_read_float_syntax (__main__.BitJSTest.test_read_float_syntax) ... ok
+test_read_function_return_and_alias (__main__.BitJSTest.test_read_function_return_and_alias) ... ok
+test_read_int_bounds_and_trim (__main__.BitJSTest.test_read_int_bounds_and_trim) ... ok
+test_read_int_invalid (__main__.BitJSTest.test_read_int_invalid) ... ok
+test_read_int_oracle (__main__.BitJSTest.test_read_int_oracle) ... ok
+test_read_invalid_unicode (__main__.BitJSTest.test_read_invalid_unicode) ... ok
+test_read_invalid_unicode_boundary (__main__.BitJSTest.test_read_invalid_unicode_boundary) ... ok
+test_read_last_cr_not_removed (__main__.BitJSTest.test_read_last_cr_not_removed) ... ok
+test_read_line_limit (__main__.BitJSTest.test_read_line_limit) ... ok
+test_read_line_max (__main__.BitJSTest.test_read_line_max) ... ok
+test_read_numeric_eof_error (__main__.BitJSTest.test_read_numeric_eof_error) ... ok
+test_read_preserves_nul_and_bom (__main__.BitJSTest.test_read_preserves_nul_and_bom) ... ok
+test_read_unicode_lines (__main__.BitJSTest.test_read_unicode_lines) ... ok
+test_records_cross_target (__main__.BitJSTest.test_records_cross_target) ... ok
+test_records_example (__main__.BitJSTest.test_records_example) ... ok
+test_recursion (__main__.BitJSTest.test_recursion) ... ok
+test_scope_and_shadowing (__main__.BitJSTest.test_scope_and_shadowing) ... ok
+test_short_circuit (__main__.BitJSTest.test_short_circuit) ... ok
+test_short_circuit_no_allocation (__main__.BitJSTest.test_short_circuit_no_allocation) ... ok
+test_sizeof_void (__main__.BitJSTest.test_sizeof_void) ... ok
+test_sizes_and_alignments (__main__.BitJSTest.test_sizes_and_alignments) ... ok
+test_small_div_overflow (__main__.BitJSTest.test_small_div_overflow) ... ok
+test_small_signed_modulo (__main__.BitJSTest.test_small_signed_modulo) ... ok
+test_split_dynamic_mutation_and_temporaries (__main__.BitJSTest.test_split_dynamic_mutation_and_temporaries) ... ok
+test_split_max_results (__main__.BitJSTest.test_split_max_results) ... ok
+test_split_randomized_oracle (__main__.BitJSTest.test_split_randomized_oracle) ... ok
+test_split_unicode_and_empty_fields (__main__.BitJSTest.test_split_unicode_and_empty_fields) ... ok
+test_strict_native_utf8_validation (__main__.BitJSTest.test_strict_native_utf8_validation) ... ok
+test_string_concat (__main__.BitJSTest.test_string_concat) ... ok
+test_string_empty_search (__main__.BitJSTest.test_string_empty_search) ... ok
+test_string_escape_and_nul (__main__.BitJSTest.test_string_escape_and_nul) ... ok
+test_string_index (__main__.BitJSTest.test_string_index) ... ok
+test_string_index_negative (__main__.BitJSTest.test_string_index_negative) ... ok
+test_string_index_out_of_bounds (__main__.BitJSTest.test_string_index_out_of_bounds) ... ok
+test_string_method_wrong_count (__main__.BitJSTest.test_string_method_wrong_count) ... ok
+test_string_method_wrong_type (__main__.BitJSTest.test_string_method_wrong_type) ... ok
+test_string_methods (__main__.BitJSTest.test_string_methods) ... ok
+test_string_padding (__main__.BitJSTest.test_string_padding) ... ok
+test_string_repeat_empty (__main__.BitJSTest.test_string_repeat_empty) ... ok
+test_string_repeat_limit (__main__.BitJSTest.test_string_repeat_limit) ... ok
+test_string_repeat_overflow (__main__.BitJSTest.test_string_repeat_overflow) ... ok
+test_string_replace (__main__.BitJSTest.test_string_replace) ... ok
+test_string_return (__main__.BitJSTest.test_string_return) ... ok
+test_string_search_overlap (__main__.BitJSTest.test_string_search_overlap) ... ok
+test_string_slice_bad_range (__main__.BitJSTest.test_string_slice_bad_range) ... ok
+test_string_slice_range (__main__.BitJSTest.test_string_slice_range) ... ok
+test_string_utf8 (__main__.BitJSTest.test_string_utf8) ... ok
+test_struct_all_primitive_fields (__main__.BitJSTest.test_struct_all_primitive_fields) ... ok
+test_struct_bad_initialization_and_mutation (__main__.BitJSTest.test_struct_bad_initialization_and_mutation) ... ok
+test_struct_cow_oracle (__main__.BitJSTest.test_struct_cow_oracle) ... ok
+test_struct_invalid_declarations (__main__.BitJSTest.test_struct_invalid_declarations) ... ok
+test_struct_natural_alignment (__main__.BitJSTest.test_struct_natural_alignment) ... ok
+test_struct_return_recursion_and_scope (__main__.BitJSTest.test_struct_return_recursion_and_scope) ... ok
+test_struct_temporary_and_strings (__main__.BitJSTest.test_struct_temporary_and_strings) ... ok
+test_template_and_multiline (__main__.BitJSTest.test_template_and_multiline) ... ok
+test_template_empty (__main__.BitJSTest.test_template_empty) ... ok
+test_template_invalid (__main__.BitJSTest.test_template_invalid) ... ok
+test_template_invalid_void (__main__.BitJSTest.test_template_invalid_void) ... ok
+test_to_string_primitive (__main__.BitJSTest.test_to_string_primitive) ... ok
+test_tool_failure_preserves_destination (__main__.BitJSTest.test_tool_failure_preserves_destination) ... ok
+test_type_mismatch (__main__.BitJSTest.test_type_mismatch) ... ok
+test_typed_literal_overflow (__main__.BitJSTest.test_typed_literal_overflow) ... ok
+test_unclosed_comment (__main__.BitJSTest.test_unclosed_comment) ... ok
+test_unclosed_string (__main__.BitJSTest.test_unclosed_string) ... ok
+test_undefined_local (__main__.BitJSTest.test_undefined_local) ... ok
+test_unicode_case_expansion_context (__main__.BitJSTest.test_unicode_case_expansion_context) ... ok
+test_unicode_case_oracle (__main__.BitJSTest.test_unicode_case_oracle) ... ok
+test_unicode_trim (__main__.BitJSTest.test_unicode_trim) ... ok
+test_unsigned_div_and_comparison (__main__.BitJSTest.test_unsigned_div_and_comparison) ... ok
+test_unsigned_div_zero (__main__.BitJSTest.test_unsigned_div_zero) ... ok
+test_unsigned_literal_overflow (__main__.BitJSTest.test_unsigned_literal_overflow) ... ok
+test_unsigned_to_float_rounding (__main__.BitJSTest.test_unsigned_to_float_rounding) ... ok
+test_unsupported_type (__main__.BitJSTest.test_unsupported_type) ... ok
+test_version (__main__.BitJSTest.test_version) ... ok
+test_void_main (__main__.BitJSTest.test_void_main) ... ok
+test_wide_binding_conditional_update (__main__.BitJSTest.test_wide_binding_conditional_update) ... ok
+test_wide_cast_char_high (__main__.BitJSTest.test_wide_cast_char_high) ... ok
+test_wide_casts (__main__.BitJSTest.test_wide_casts) ... ok
+test_wide_cross_target (__main__.BitJSTest.test_wide_cross_target) ... ok
+test_wide_float_cast_rejected (__main__.BitJSTest.test_wide_float_cast_rejected) ... ok
+test_wide_functions_recursion (__main__.BitJSTest.test_wide_functions_recursion) ... ok
+test_wide_layout (__main__.BitJSTest.test_wide_layout) ... ok
+test_wide_literals_bounds (__main__.BitJSTest.test_wide_literals_bounds) ... ok
+test_wide_mixed_widen (__main__.BitJSTest.test_wide_mixed_widen) ... ok
+test_wide_negative_power (__main__.BitJSTest.test_wide_negative_power) ... ok
+test_wide_oracle (__main__.BitJSTest.test_wide_oracle) ... ok
+test_wide_reject_lossy_implicit (__main__.BitJSTest.test_wide_reject_lossy_implicit) ... ok
+test_wide_reject_mixed_signedness (__main__.BitJSTest.test_wide_reject_mixed_signedness) ... ok
+test_wide_signed_div_zero (__main__.BitJSTest.test_wide_signed_div_zero) ... ok
+test_wide_signed_literal_overflow (__main__.BitJSTest.test_wide_signed_literal_overflow) ... ok
+test_wide_signed_overflow_div (__main__.BitJSTest.test_wide_signed_overflow_div) ... ok
+test_wide_unsigned_div_zero (__main__.BitJSTest.test_wide_unsigned_div_zero) ... ok
+test_wide_unsigned_literal_overflow (__main__.BitJSTest.test_wide_unsigned_literal_overflow) ... ok
+test_windows_console_bridge_mock (__main__.BitJSTest.test_windows_console_bridge_mock) ... ok
+test_windows_execution (__main__.BitJSTest.test_windows_execution) ... skipped 'Windows execution requires Windows host'
+test_windows_input_bridge_mock (__main__.BitJSTest.test_windows_input_bridge_mock) ... ok
+test_write_owned (__main__.BitJSTest.test_write_owned) ... ok
+test_write_primitives (__main__.BitJSTest.test_write_primitives) ... ok
+test_write_void_rejected (__main__.BitJSTest.test_write_void_rejected) ... ok
+test_wrong_arg_count (__main__.BitJSTest.test_wrong_arg_count) ... ok
+test_wrong_arg_type (__main__.BitJSTest.test_wrong_arg_type) ... ok
+
+----------------------------------------------------------------------
+Ran 383 tests in 43.173s
+
+OK (skipped=3)
+===== backend =====
+test_default_name_and_spaces (__main__.NativeBackend.test_default_name_and_spaces) ... ok
+test_error_preserves_output (__main__.NativeBackend.test_error_preserves_output) ... ok
+test_float_literal_exact_f32_rounding (__main__.NativeBackend.test_float_literal_exact_f32_rounding) ... ok
+test_ir_and_cli_flags (__main__.NativeBackend.test_ir_and_cli_flags) ... ok
+test_isolated_aggregates_both_targets (__main__.NativeBackend.test_isolated_aggregates_both_targets) ... ok
+test_isolated_arrays_both_targets (__main__.NativeBackend.test_isolated_arrays_both_targets) ... ok
+test_isolated_both_targets (__main__.NativeBackend.test_isolated_both_targets) ... ok
+test_isolated_classes_both_targets (__main__.NativeBackend.test_isolated_classes_both_targets) ... ok
+test_isolated_dynamic_arrays_both_targets (__main__.NativeBackend.test_isolated_dynamic_arrays_both_targets) ... ok
+test_isolated_generics_both_targets (__main__.NativeBackend.test_isolated_generics_both_targets) ... ok
+test_isolated_global_bindings_both_targets (__main__.NativeBackend.test_isolated_global_bindings_both_targets) ... ok
+test_isolated_interfaces_both_targets (__main__.NativeBackend.test_isolated_interfaces_both_targets) ... ok
+test_isolated_modules_both_targets (__main__.NativeBackend.test_isolated_modules_both_targets) ... ok
+test_isolated_oop_access_static_both_targets (__main__.NativeBackend.test_isolated_oop_access_static_both_targets) ... ok
+test_isolated_oop_inheritance_both_targets (__main__.NativeBackend.test_isolated_oop_inheritance_both_targets) ... ok
+test_isolated_records_both_targets (__main__.NativeBackend.test_isolated_records_both_targets) ... ok
+test_o1_bounds_fail_equally_before_store (__main__.NativeBackend.test_o1_bounds_fail_equally_before_store) ... ok
+test_o1_fastpath_codegen_and_o0_reference (__main__.NativeBackend.test_o1_fastpath_codegen_and_o0_reference) ... ok
+test_o1_peephole_immediates_preserve_wide_and_flags (__main__.NativeBackend.test_o1_peephole_immediates_preserve_wide_and_flags) ... ok
+test_o1_primitives_cow_snapshots_both_targets (__main__.NativeBackend.test_o1_primitives_cow_snapshots_both_targets) ... ok
+test_o1_random_primitive_cow_differential (__main__.NativeBackend.test_o1_random_primitive_cow_differential) ... ok
+test_output_failure_preserves_directory (__main__.NativeBackend.test_output_failure_preserves_directory) ... ok
+test_pe_expands_past_page_boundary (__main__.NativeBackend.test_pe_expands_past_page_boundary) ... ok
+test_result_is_deterministic (__main__.NativeBackend.test_result_is_deterministic) ... ok
+test_same_file_and_hardlink_rejected (__main__.NativeBackend.test_same_file_and_hardlink_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.174s
+
+OK
+===== winmock =====
+test_publish_missing_directory_diagnostic (__main__.WindowsHostMock.test_publish_missing_directory_diagnostic) ... ok
+test_publish_persistent_access_denied (__main__.WindowsHostMock.test_publish_persistent_access_denied) ... ok
+test_publish_persistent_lock_preserves_destination (__main__.WindowsHostMock.test_publish_persistent_lock_preserves_destination) ... ok
+test_publish_transient_access_denied (__main__.WindowsHostMock.test_publish_transient_access_denied) ... ok
+test_publish_transient_lock_violation (__main__.WindowsHostMock.test_publish_transient_lock_violation) ... ok
+test_publish_transient_sharing_violation (__main__.WindowsHostMock.test_publish_transient_sharing_violation) ... ok
+test_publish_unrelated_error_not_retried (__main__.WindowsHostMock.test_publish_unrelated_error_not_retried) ... ok
+test_register_allocator_cross_target_identical (__main__.WindowsHostMock.test_register_allocator_cross_target_identical) ... ok
+test_windows_aggregate_runtime_heap_abi (__main__.WindowsHostMock.test_windows_aggregate_runtime_heap_abi) ... ok
+test_windows_aggregates_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_aggregates_snapshot_pe_matches_linux_cross) ... ok
+test_windows_array_runtime_heap_abi (__main__.WindowsHostMock.test_windows_array_runtime_heap_abi) ... ok
+test_windows_class_runtime_heap_abi (__main__.WindowsHostMock.test_windows_class_runtime_heap_abi) ... ok
+test_windows_classes_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_classes_snapshot_pe_matches_linux_cross) ... ok
+test_windows_compiler_host_aggregates (__main__.WindowsHostMock.test_windows_compiler_host_aggregates) ... ok
+test_windows_compiler_host_arrays (__main__.WindowsHostMock.test_windows_compiler_host_arrays) ... ok
+test_windows_compiler_host_classes (__main__.WindowsHostMock.test_windows_compiler_host_classes) ... ok
+test_windows_compiler_host_dynamic_arrays (__main__.WindowsHostMock.test_windows_compiler_host_dynamic_arrays) ... ok
+test_windows_compiler_host_records (__main__.WindowsHostMock.test_windows_compiler_host_records) ... ok
+test_windows_default_target_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_default_target_snapshot_pe_matches_linux_cross) ... ok
+test_windows_dynamic_array_runtime_heap_abi (__main__.WindowsHostMock.test_windows_dynamic_array_runtime_heap_abi) ... ok
+test_windows_fastpath_mock_heap_and_pe (__main__.WindowsHostMock.test_windows_fastpath_mock_heap_and_pe) ... ok
+test_windows_generics_runtime_heap_balance (__main__.WindowsHostMock.test_windows_generics_runtime_heap_balance) ... ok
+test_windows_generics_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_generics_snapshot_byte_identical) ... ok
+test_windows_global_bindings_runtime_heap_balance (__main__.WindowsHostMock.test_windows_global_bindings_runtime_heap_balance) ... ok
+test_windows_global_bindings_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_global_bindings_snapshot_byte_identical) ... ok
+test_windows_host_growing_source_ir_image (__main__.WindowsHostMock.test_windows_host_growing_source_ir_image) ... ok
+test_windows_host_native_cli_abi (__main__.WindowsHostMock.test_windows_host_native_cli_abi) ... ok
+test_windows_inheritance_cycle_guard_heap_balance (__main__.WindowsHostMock.test_windows_inheritance_cycle_guard_heap_balance) ... ok
+test_windows_modules_runtime_heap_balance (__main__.WindowsHostMock.test_windows_modules_runtime_heap_balance) ... ok
+test_windows_modules_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_modules_snapshot_byte_identical) ... ok
+test_windows_oop_inheritance_runtime_heap_balance (__main__.WindowsHostMock.test_windows_oop_inheritance_runtime_heap_balance) ... ok
+test_windows_oop_inheritance_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_oop_inheritance_snapshot_byte_identical) ... ok
+test_windows_oop_interfaces_runtime_heap_balance (__main__.WindowsHostMock.test_windows_oop_interfaces_runtime_heap_balance) ... ok
+test_windows_oop_interfaces_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_oop_interfaces_snapshot_byte_identical) ... ok
+test_windows_oop_static_compiler_access_rejection (__main__.WindowsHostMock.test_windows_oop_static_compiler_access_rejection) ... ok
+test_windows_oop_static_runtime_heap_balance (__main__.WindowsHostMock.test_windows_oop_static_runtime_heap_balance) ... ok
+test_windows_oop_static_snapshot_byte_identical (__main__.WindowsHostMock.test_windows_oop_static_snapshot_byte_identical) ... ok
+test_windows_quality_scientific_and_context_runtime_heap_balance (__main__.WindowsHostMock.test_windows_quality_scientific_and_context_runtime_heap_balance) ... ok
+test_windows_quality_source_host_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_quality_source_host_pe_matches_linux_cross) ... ok
+test_windows_record_runtime_heap_abi (__main__.WindowsHostMock.test_windows_record_runtime_heap_abi) ... ok
+test_windows_records_snapshot_pe_matches_linux_cross (__main__.WindowsHostMock.test_windows_records_snapshot_pe_matches_linux_cross) ... ok
+test_windows_scaling_runtime_heap_abi (__main__.WindowsHostMock.test_windows_scaling_runtime_heap_abi) ... ok
+test_windows_typed_ir_dump_matches_linux_host (__main__.WindowsHostMock.test_windows_typed_ir_dump_matches_linux_host) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 3.345s
+
+OK
+===== modules =====
+test_module_comment_and_template_text (__main__.Modules.test_module_comment_and_template_text) ... ok
+test_module_cycles_and_missing_file (__main__.Modules.test_module_cycles_and_missing_file) ... ok
+test_module_diagnostic_locations (__main__.Modules.test_module_diagnostic_locations) ... ok
+test_module_diamond_globals_and_initialization_order (__main__.Modules.test_module_diamond_globals_and_initialization_order) ... ok
+test_module_duplicate_names_and_late_import (__main__.Modules.test_module_duplicate_names_and_late_import) ... ok
+test_module_empty_large_invalid_utf8 (__main__.Modules.test_module_empty_large_invalid_utf8) ... ok
+test_module_example (__main__.Modules.test_module_example) ... ok
+test_module_exports_all_declaration_kinds (__main__.Modules.test_module_exports_all_declaration_kinds) ... ok
+test_module_false_positive_raw_prefilter (__main__.Modules.test_module_false_positive_raw_prefilter) ... ok
+test_module_file_identity_and_fifo (__main__.Modules.test_module_file_identity_and_fifo) ... ok
+test_module_forward_functions_and_value_types (__main__.Modules.test_module_forward_functions_and_value_types) ... ok
+test_module_forward_private_name_stays_private (__main__.Modules.test_module_forward_private_name_stays_private) ... ok
+test_module_generic_interface_and_cast (__main__.Modules.test_module_generic_interface_and_cast) ... ok
+test_module_generic_private_nominal_argument_does_not_leak (__main__.Modules.test_module_generic_private_nominal_argument_does_not_leak) ... ok
+test_module_generic_same_spelling_different_types (__main__.Modules.test_module_generic_same_spelling_different_types) ... ok
+test_module_generics_cross_namespace_and_alias_identity (__main__.Modules.test_module_generics_cross_namespace_and_alias_identity) ... ok
+test_module_local_shadowing_and_contextual_words (__main__.Modules.test_module_local_shadowing_and_contextual_words) ... ok
+test_module_many_modules (__main__.Modules.test_module_many_modules) ... ok
+test_module_path_relative_to_importer_and_unicode (__main__.Modules.test_module_path_relative_to_importer_and_unicode) ... ok
+test_module_private_and_missing_exports (__main__.Modules.test_module_private_and_missing_exports) ... ok
+test_module_protects_imported_source_and_existing_output (__main__.Modules.test_module_protects_imported_source_and_existing_output) ... ok
+test_module_root_main_only_and_const_import (__main__.Modules.test_module_root_main_only_and_const_import) ... ok
+test_module_separate_namespaces_and_nominal_identity (__main__.Modules.test_module_separate_namespaces_and_nominal_identity) ... ok
+test_module_standalone_cross_pe_and_deterministic (__main__.Modules.test_module_standalone_cross_pe_and_deterministic) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.064s
+
+OK
+===== typed-ir =====
+test_binary_flags_and_wide_lanes (__main__.TypedIR.test_binary_flags_and_wide_lanes) ... ok
+test_differential_integer_operations (__main__.TypedIR.test_differential_integer_operations) ... ok
+test_exact_contextual_f32_rewrite (__main__.TypedIR.test_exact_contextual_f32_rewrite) ... ok
+test_invalid_operation_preserves_existing_destination (__main__.TypedIR.test_invalid_operation_preserves_existing_destination) ... ok
+test_mixed_ownership_and_array_effect_proof (__main__.TypedIR.test_mixed_ownership_and_array_effect_proof) ... ok
+test_typed_dump_and_legacy_asm_dump_distinct (__main__.TypedIR.test_typed_dump_and_legacy_asm_dump_distinct) ... ok
+test_zero_records (__main__.TypedIR.test_zero_records) ... ok
+test_malformed_records_and_stream (__main__.VerifierMutation.test_malformed_records_and_stream) ... ok
+test_valid_records (__main__.VerifierMutation.test_valid_records) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.058s
+
+OK
+===== smoke-cmd =====
+test_cleanup_retries_without_failing_successful_tests (__main__.SmokeCmdLifecycle.test_cleanup_retries_without_failing_successful_tests) ... ok
+test_guard_detects_fastpath_reuse (__main__.SmokeCmdLifecycle.test_guard_detects_fastpath_reuse) ... ok
+test_guard_detects_previous_bug (__main__.SmokeCmdLifecycle.test_guard_detects_previous_bug) ... ok
+test_native_script (__main__.SmokeCmdLifecycle.test_native_script) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+===== folding =====
+test_bool_char_and_raw_barriers (__main__.Folding.test_bool_char_and_raw_barriers) ... ok
+test_branch_dce_and_typecheck_unreachable (__main__.Folding.test_branch_dce_and_typecheck_unreachable) ... ok
+test_division_and_power_safe_folds (__main__.Folding.test_division_and_power_safe_folds) ... ok
+test_dump_keeps_typed_producers (__main__.Folding.test_dump_keeps_typed_producers) ... ok
+test_exact_review_example (__main__.Folding.test_exact_review_example) ... ok
+test_floats_and_large_wide_division_unchanged (__main__.Folding.test_floats_and_large_wide_division_unchanged) ... ok
+test_mixed_widths_and_signedness (__main__.Folding.test_mixed_widths_and_signedness) ... ok
+test_nested_oracle (__main__.Folding.test_nested_oracle) ... ok
+test_side_effect_barriers_and_shortcircuit (__main__.Folding.test_side_effect_barriers_and_shortcircuit) ... ok
+test_traps_stay_runtime_traps (__main__.Folding.test_traps_stay_runtime_traps) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.135s
+
+OK
+===== allocation =====
+test_all_four_regs_and_each_return (__main__.Allocation.test_all_four_regs_and_each_return) ... ok
+test_cross_target_encodings (__main__.Allocation.test_cross_target_encodings) ... ok
+test_live_slots_not_reused (__main__.Allocation.test_live_slots_not_reused) ... ok
+test_promoted_wide_high_lane_not_lost (__main__.Allocation.test_promoted_wide_high_lane_not_lost) ... ok
+test_random_loops_wrap_and_mutation (__main__.Allocation.test_random_loops_wrap_and_mutation) ... ok
+test_reuse_managed_wide_and_loop_cleanup (__main__.Allocation.test_reuse_managed_wide_and_loop_cleanup) ... ok
+test_sibling_scopes_frame_peak (__main__.Allocation.test_sibling_scopes_frame_peak) ... ok
+test_traps_still_identical (__main__.Allocation.test_traps_still_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.116s
+
+OK
+===== smoke =====
+BitJS 0.0.25-register-allocation (standalone backend)
+PASS: standalone Linux input/output, fixed/dynamic arrays, split, structs/enums, nested aggregates, classes, scaling and access/static OOP, inheritance and virtual dispatch, global bindings and defaults, interfaces and checked casts, generics and multi-file modules and optimized/reference array fastpaths forward declarations and typed IR, constant folding, local DCE, register allocation and slot reuse with empty compiler PATH
+===== Code image comparison =====
+benchmarks/count.bjs -O0 linux-x86_64 IDENTICAL
+benchmarks/count.bjs -O0 windows-x86_64 IDENTICAL
+benchmarks/count.bjs -O1 linux-x86_64 DIFFERENT
+benchmarks/count.bjs -O1 windows-x86_64 DIFFERENT
+benchmarks/fib.bjs -O0 linux-x86_64 IDENTICAL
+benchmarks/fib.bjs -O0 windows-x86_64 IDENTICAL
+benchmarks/fib.bjs -O1 linux-x86_64 DIFFERENT
+benchmarks/fib.bjs -O1 windows-x86_64 DIFFERENT
+benchmarks/mandelbrot.bjs -O0 linux-x86_64 IDENTICAL
+benchmarks/mandelbrot.bjs -O0 windows-x86_64 IDENTICAL
+benchmarks/mandelbrot.bjs -O1 linux-x86_64 DIFFERENT
+benchmarks/mandelbrot.bjs -O1 windows-x86_64 DIFFERENT
+benchmarks/matrix.bjs -O0 linux-x86_64 IDENTICAL
+benchmarks/matrix.bjs -O0 windows-x86_64 IDENTICAL
+benchmarks/matrix.bjs -O1 linux-x86_64 DIFFERENT
+benchmarks/matrix.bjs -O1 windows-x86_64 DIFFERENT
+benchmarks/sieve.bjs -O0 linux-x86_64 IDENTICAL
+benchmarks/sieve.bjs -O0 windows-x86_64 IDENTICAL
+benchmarks/sieve.bjs -O1 linux-x86_64 DIFFERENT
+benchmarks/sieve.bjs -O1 windows-x86_64 DIFFERENT
+benchmarks/sort.bjs -O0 linux-x86_64 IDENTICAL
+benchmarks/sort.bjs -O0 windows-x86_64 IDENTICAL
+benchmarks/sort.bjs -O1 linux-x86_64 DIFFERENT
+benchmarks/sort.bjs -O1 windows-x86_64 DIFFERENT
+benchmarks/sum.bjs -O0 linux-x86_64 IDENTICAL
+benchmarks/sum.bjs -O0 windows-x86_64 IDENTICAL
+benchmarks/sum.bjs -O1 linux-x86_64 DIFFERENT
+benchmarks/sum.bjs -O1 windows-x86_64 DIFFERENT
+examples/aggregates.bjs -O0 linux-x86_64 IDENTICAL
+examples/aggregates.bjs -O0 windows-x86_64 IDENTICAL
+examples/aggregates.bjs -O1 linux-x86_64 DIFFERENT
+examples/aggregates.bjs -O1 windows-x86_64 DIFFERENT
+examples/array-fastpath.bjs -O0 linux-x86_64 IDENTICAL
+examples/array-fastpath.bjs -O0 windows-x86_64 IDENTICAL
+examples/array-fastpath.bjs -O1 linux-x86_64 DIFFERENT
+examples/array-fastpath.bjs -O1 windows-x86_64 DIFFERENT
+examples/arrays.bjs -O0 linux-x86_64 IDENTICAL
+examples/arrays.bjs -O0 windows-x86_64 IDENTICAL
+examples/arrays.bjs -O1 linux-x86_64 DIFFERENT
+examples/arrays.bjs -O1 windows-x86_64 DIFFERENT
+examples/classes.bjs -O0 linux-x86_64 IDENTICAL
+examples/classes.bjs -O0 windows-x86_64 IDENTICAL
+examples/classes.bjs -O1 linux-x86_64 DIFFERENT
+examples/classes.bjs -O1 windows-x86_64 DIFFERENT
+examples/console.bjs -O0 linux-x86_64 IDENTICAL
+examples/console.bjs -O0 windows-x86_64 IDENTICAL
+examples/console.bjs -O1 linux-x86_64 IDENTICAL
+examples/console.bjs -O1 windows-x86_64 IDENTICAL
+examples/constant-folding.bjs -O0 linux-x86_64 IDENTICAL
+examples/constant-folding.bjs -O0 windows-x86_64 IDENTICAL
+examples/constant-folding.bjs -O1 linux-x86_64 IDENTICAL
+examples/constant-folding.bjs -O1 windows-x86_64 IDENTICAL
+examples/control.bjs -O0 linux-x86_64 IDENTICAL
+examples/control.bjs -O0 windows-x86_64 IDENTICAL
+examples/control.bjs -O1 linux-x86_64 DIFFERENT
+examples/control.bjs -O1 windows-x86_64 DIFFERENT
+examples/declarations.bjs -O0 linux-x86_64 IDENTICAL
+examples/declarations.bjs -O0 windows-x86_64 IDENTICAL
+examples/declarations.bjs -O1 linux-x86_64 IDENTICAL
+examples/declarations.bjs -O1 windows-x86_64 IDENTICAL
+examples/demo.bjs -O0 linux-x86_64 IDENTICAL
+examples/demo.bjs -O0 windows-x86_64 IDENTICAL
+examples/demo.bjs -O1 linux-x86_64 DIFFERENT
+examples/demo.bjs -O1 windows-x86_64 DIFFERENT
+examples/dynamic-arrays.bjs -O0 linux-x86_64 IDENTICAL
+examples/dynamic-arrays.bjs -O0 windows-x86_64 IDENTICAL
+examples/dynamic-arrays.bjs -O1 linux-x86_64 DIFFERENT
+examples/dynamic-arrays.bjs -O1 windows-x86_64 DIFFERENT
+examples/generics.bjs -O0 linux-x86_64 IDENTICAL
+examples/generics.bjs -O0 windows-x86_64 IDENTICAL
+examples/generics.bjs -O1 linux-x86_64 DIFFERENT
+examples/generics.bjs -O1 windows-x86_64 DIFFERENT
+examples/global-bindings.bjs -O0 linux-x86_64 IDENTICAL
+examples/global-bindings.bjs -O0 windows-x86_64 IDENTICAL
+examples/global-bindings.bjs -O1 linux-x86_64 DIFFERENT
+examples/global-bindings.bjs -O1 windows-x86_64 DIFFERENT
+examples/hello.bjs -O0 linux-x86_64 IDENTICAL
+examples/hello.bjs -O0 windows-x86_64 IDENTICAL
+examples/hello.bjs -O1 linux-x86_64 IDENTICAL
+examples/hello.bjs -O1 windows-x86_64 IDENTICAL
+examples/input-lines.bjs -O0 linux-x86_64 IDENTICAL
+examples/input-lines.bjs -O0 windows-x86_64 IDENTICAL
+examples/input-lines.bjs -O1 linux-x86_64 IDENTICAL
+examples/input-lines.bjs -O1 windows-x86_64 IDENTICAL
+examples/input.bjs -O0 linux-x86_64 IDENTICAL
+examples/input.bjs -O0 windows-x86_64 IDENTICAL
+examples/input.bjs -O1 linux-x86_64 IDENTICAL
+examples/input.bjs -O1 windows-x86_64 IDENTICAL
+examples/oop-access-static.bjs -O0 linux-x86_64 IDENTICAL
+examples/oop-access-static.bjs -O0 windows-x86_64 IDENTICAL
+examples/oop-access-static.bjs -O1 linux-x86_64 DIFFERENT
+examples/oop-access-static.bjs -O1 windows-x86_64 DIFFERENT
+examples/oop-inheritance.bjs -O0 linux-x86_64 IDENTICAL
+examples/oop-inheritance.bjs -O0 windows-x86_64 IDENTICAL
+examples/oop-inheritance.bjs -O1 linux-x86_64 DIFFERENT
+examples/oop-inheritance.bjs -O1 windows-x86_64 DIFFERENT
+examples/oop-interfaces.bjs -O0 linux-x86_64 IDENTICAL
+examples/oop-interfaces.bjs -O0 windows-x86_64 IDENTICAL
+examples/oop-interfaces.bjs -O1 linux-x86_64 DIFFERENT
+examples/oop-interfaces.bjs -O1 windows-x86_64 DIFFERENT
+examples/operators.bjs -O0 linux-x86_64 IDENTICAL
+examples/operators.bjs -O0 windows-x86_64 IDENTICAL
+examples/operators.bjs -O1 linux-x86_64 DIFFERENT
+examples/operators.bjs -O1 windows-x86_64 DIFFERENT
+examples/ownership.bjs -O0 linux-x86_64 IDENTICAL
+examples/ownership.bjs -O0 windows-x86_64 IDENTICAL
+examples/ownership.bjs -O1 linux-x86_64 DIFFERENT
+examples/ownership.bjs -O1 windows-x86_64 DIFFERENT
+examples/quality.bjs -O0 linux-x86_64 IDENTICAL
+examples/quality.bjs -O0 windows-x86_64 IDENTICAL
+examples/quality.bjs -O1 linux-x86_64 DIFFERENT
+examples/quality.bjs -O1 windows-x86_64 DIFFERENT
+examples/records.bjs -O0 linux-x86_64 IDENTICAL
+examples/records.bjs -O0 windows-x86_64 IDENTICAL
+examples/records.bjs -O1 linux-x86_64 DIFFERENT
+examples/records.bjs -O1 windows-x86_64 DIFFERENT
+examples/register-allocation.bjs -O0 linux-x86_64 IDENTICAL
+examples/register-allocation.bjs -O0 windows-x86_64 IDENTICAL
+examples/register-allocation.bjs -O1 linux-x86_64 DIFFERENT
+examples/register-allocation.bjs -O1 windows-x86_64 DIFFERENT
+examples/scaling.bjs -O0 linux-x86_64 IDENTICAL
+examples/scaling.bjs -O0 windows-x86_64 IDENTICAL
+examples/scaling.bjs -O1 linux-x86_64 DIFFERENT
+examples/scaling.bjs -O1 windows-x86_64 DIFFERENT
+examples/typed-ir.bjs -O0 linux-x86_64 IDENTICAL
+examples/typed-ir.bjs -O0 windows-x86_64 IDENTICAL
+examples/typed-ir.bjs -O1 linux-x86_64 IDENTICAL
+examples/typed-ir.bjs -O1 windows-x86_64 IDENTICAL
+examples/types.bjs -O0 linux-x86_64 IDENTICAL
+examples/types.bjs -O0 windows-x86_64 IDENTICAL
+examples/types.bjs -O1 linux-x86_64 IDENTICAL
+examples/types.bjs -O1 windows-x86_64 IDENTICAL
+examples/wide.bjs -O0 linux-x86_64 IDENTICAL
+examples/wide.bjs -O0 windows-x86_64 IDENTICAL
+examples/wide.bjs -O1 linux-x86_64 DIFFERENT
+examples/wide.bjs -O1 windows-x86_64 DIFFERENT
+examples/modules/main.bjs -O0 linux-x86_64 IDENTICAL
+examples/modules/main.bjs -O0 windows-x86_64 IDENTICAL
+examples/modules/main.bjs -O1 linux-x86_64 DIFFERENT
+examples/modules/main.bjs -O1 windows-x86_64 DIFFERENT
+86/140 byte-identical complete images
+O0 identity gate: 70/70
+===== All original benchmarks, initial run =====
+{"compiler": "BitJS 0.0.25-register-allocation (standalone backend)", "cc": "gcc (Debian 14.2.0-19) 14.2.0", "system": "Linux-6.18.64-x86_64-with-glibc2.41", "cpu": "AMD EPYC 9V74 80-Core Processor", "runs": 9, "baseline": "BitJS 0.0.24-constant-folding (standalone backend)", "second_baseline": "BitJS 0.0.19-modules (standalone backend)", "compare_o0": true, "max_regression_percent": 5.0, "affinity": [0], "inputs": {"fib": 36, "sieve": 5000000, "matrix": 256, "sort": 300000, "mandelbrot": 512, "count": 50000000, "sum": 50000000}, "warmups": 1, "timing": "wall time, process launch + stdin/stdout, no compile", "c_flags": "-std=c17 -ffp-contract=off -O0/-O2; checked: -O2 -DCHECK_BOUNDS"}
+fib          BitJS          152.317 ms     69906 bytes  14930352
+fib          C-O0            90.018 ms     16040 bytes  14930352
+fib          C-O2            23.834 ms     16040 bytes  14930352
+fib          BitJS-baseline   149.910 ms     69898 bytes  14930352
+fib          BitJS-second-baseline   186.040 ms     69945 bytes  14930352
+fib          BitJS-O0       194.195 ms     69936 bytes  14930352
+sieve        BitJS           31.799 ms     70361 bytes  348513
+sieve        C-O0            23.017 ms     16112 bytes  348513
+sieve        C-O2             9.921 ms     16112 bytes  348513
+sieve        BitJS-baseline    46.216 ms     70421 bytes  348513
+sieve        BitJS-second-baseline   204.194 ms     70510 bytes  348513
+sieve        BitJS-O0       218.826 ms     70501 bytes  348513
+sieve        C-O2-bounds     10.195 ms     16160 bytes  348513
+matrix       BitJS           78.130 ms     71329 bytes  1660880680
+matrix       C-O0            67.826 ms     16112 bytes  1660880680
+matrix       C-O2            41.111 ms     16112 bytes  1660880680
+matrix       BitJS-baseline    87.895 ms     71433 bytes  1660880680
+matrix       BitJS-second-baseline   345.216 ms     71672 bytes  1660880680
+matrix       BitJS-O0       355.639 ms     71604 bytes  1660880680
+matrix       C-O2-bounds     45.236 ms     16112 bytes  1660880680
+sort         BitJS           69.958 ms     71765 bytes  true;29970173369751640
+sort         C-O0            35.578 ms     16064 bytes  true;29970173369751640
+sort         C-O2            24.452 ms     16064 bytes  true;29970173369751640
+sort         BitJS-baseline    77.980 ms     71863 bytes  true;29970173369751640
+sort         BitJS-second-baseline   340.868 ms     72061 bytes  true;29970173369751640
+sort         BitJS-O0       351.730 ms     72031 bytes  true;29970173369751640
+sort         C-O2-bounds     22.522 ms     16184 bytes  true;29970173369751640
+mandelbrot   BitJS          177.729 ms     70848 bytes  14873709
+mandelbrot   C-O0           140.934 ms     16016 bytes  14873709
+mandelbrot   C-O2            56.879 ms     16016 bytes  14873709
+mandelbrot   BitJS-baseline   185.941 ms     70872 bytes  14873709
+mandelbrot   BitJS-second-baseline   179.688 ms     71057 bytes  14873709
+mandelbrot   BitJS-O0       187.867 ms     70977 bytes  14873709
+count        BitJS           39.157 ms     69795 bytes  50000000
+count        C-O0            39.898 ms     16008 bytes  50000000
+count        C-O2             2.301 ms     16008 bytes  50000000
+count        BitJS-baseline    51.784 ms     69801 bytes  50000000
+count        BitJS-second-baseline    58.484 ms     69811 bytes  50000000
+count        BitJS-O0        57.175 ms     69811 bytes  50000000
+sum          BitJS           55.982 ms     69859 bytes  1249999975000000
+sum          C-O0            58.039 ms     16008 bytes  1249999975000000
+sum          C-O2            17.317 ms     16008 bytes  1249999975000000
+sum          BitJS-baseline    83.087 ms     69865 bytes  1249999975000000
+sum          BitJS-second-baseline    99.872 ms     69885 bytes  1249999975000000
+sum          BitJS-O0       101.700 ms     69885 bytes  1249999975000000
+Primary five geometric mean BitJS/C-O0: 1.462x
+Primary five geometric mean BitJS/C-O2: 3.223x
+Primary five geometric mean current/baseline: 0.882x
+Primary five geometric mean current/BitJS-second-baseline: 0.358x
+Primary five geometric mean current/BitJS-O0: 0.342x
+Performance gate passed (maximum 5% regression per primary case).
+===== All original benchmarks, final run =====
+{"compiler": "BitJS 0.0.25-register-allocation (standalone backend)", "cc": "gcc (Debian 14.2.0-19) 14.2.0", "system": "Linux-6.18.64-x86_64-with-glibc2.41", "cpu": "AMD EPYC 9V74 80-Core Processor", "runs": 9, "baseline": "BitJS 0.0.24-constant-folding (standalone backend)", "second_baseline": "BitJS 0.0.19-modules (standalone backend)", "compare_o0": true, "max_regression_percent": 5.0, "affinity": [0], "inputs": {"fib": 36, "sieve": 5000000, "matrix": 256, "sort": 300000, "mandelbrot": 512, "count": 50000000, "sum": 50000000}, "warmups": 1, "timing": "wall time, process launch + stdin/stdout, no compile", "c_flags": "-std=c17 -ffp-contract=off -O0/-O2; checked: -O2 -DCHECK_BOUNDS"}
+fib          BitJS          149.427 ms     69906 bytes  14930352
+fib          C-O0            85.982 ms     16040 bytes  14930352
+fib          C-O2            23.508 ms     16040 bytes  14930352
+fib          BitJS-baseline   149.055 ms     69898 bytes  14930352
+fib          BitJS-second-baseline   188.812 ms     69945 bytes  14930352
+fib          BitJS-O0       186.516 ms     69936 bytes  14930352
+sieve        BitJS           34.719 ms     70361 bytes  348513
+sieve        C-O0            22.688 ms     16112 bytes  348513
+sieve        C-O2             9.389 ms     16112 bytes  348513
+sieve        BitJS-baseline    43.508 ms     70421 bytes  348513
+sieve        BitJS-second-baseline   205.178 ms     70510 bytes  348513
+sieve        BitJS-O0       217.618 ms     70501 bytes  348513
+sieve        C-O2-bounds      9.549 ms     16160 bytes  348513
+matrix       BitJS           73.130 ms     71329 bytes  1660880680
+matrix       C-O0            66.203 ms     16112 bytes  1660880680
+matrix       C-O2            41.991 ms     16112 bytes  1660880680
+matrix       BitJS-baseline    83.738 ms     71433 bytes  1660880680
+matrix       BitJS-second-baseline   353.690 ms     71672 bytes  1660880680
+matrix       BitJS-O0       355.323 ms     71604 bytes  1660880680
+matrix       C-O2-bounds     41.280 ms     16112 bytes  1660880680
+sort         BitJS           72.041 ms     71765 bytes  true;29970173369751640
+sort         C-O0            33.174 ms     16064 bytes  true;29970173369751640
+sort         C-O2            22.966 ms     16064 bytes  true;29970173369751640
+sort         BitJS-baseline    81.958 ms     71863 bytes  true;29970173369751640
+sort         BitJS-second-baseline   340.103 ms     72061 bytes  true;29970173369751640
+sort         BitJS-O0       340.466 ms     72031 bytes  true;29970173369751640
+sort         C-O2-bounds     23.353 ms     16184 bytes  true;29970173369751640
+mandelbrot   BitJS          194.336 ms     70848 bytes  14873709
+mandelbrot   C-O0           147.912 ms     16016 bytes  14873709
+mandelbrot   C-O2            56.132 ms     16016 bytes  14873709
+mandelbrot   BitJS-baseline   188.969 ms     70872 bytes  14873709
+mandelbrot   BitJS-second-baseline   194.221 ms     71057 bytes  14873709
+mandelbrot   BitJS-O0       184.516 ms     70977 bytes  14873709
+count        BitJS           39.311 ms     69795 bytes  50000000
+count        C-O0            38.349 ms     16008 bytes  50000000
+count        C-O2             2.161 ms     16008 bytes  50000000
+count        BitJS-baseline    50.046 ms     69801 bytes  50000000
+count        BitJS-second-baseline    59.167 ms     69811 bytes  50000000
+count        BitJS-O0        60.460 ms     69811 bytes  50000000
+sum          BitJS           57.198 ms     69859 bytes  1249999975000000
+sum          C-O0            57.618 ms     16008 bytes  1249999975000000
+sum          C-O2            17.295 ms     16008 bytes  1249999975000000
+sum          BitJS-baseline    83.803 ms     69865 bytes  1249999975000000
+sum          BitJS-second-baseline   101.791 ms     69885 bytes  1249999975000000
+sum          BitJS-O0       102.949 ms     69885 bytes  1249999975000000
+Primary five geometric mean BitJS/C-O0: 1.530x
+Primary five geometric mean BitJS/C-O2: 3.385x
+Primary five geometric mean current/baseline: 0.912x
+Primary five geometric mean current/BitJS-second-baseline: 0.358x
+Primary five geometric mean current/BitJS-O0: 0.358x
+Performance gate passed (maximum 5% regression per primary case).
+===== Compile scaling =====
+locals       500       5.971 ms       6.571 ms    0.91x
+locals      4500      42.013 ms      45.053 ms    0.93x
+locals      8500      84.973 ms      88.889 ms    0.96x
+locals     12500     111.942 ms     125.689 ms    0.89x
+locals     16000     153.543 ms     170.402 ms    0.90x
+functions    500      11.922 ms      13.255 ms    0.90x
+functions   1500      36.763 ms      39.973 ms    0.92x
+functions   3000      74.321 ms      74.296 ms    1.00x
+functions   5000     118.293 ms     126.141 ms    0.94x
+12 new fixed MOV encodings equal GNU as (verified independently)
+Windows PE host/target structurally checked and mocked; real 0.0.25 Windows not executed.
+
+===== Optional fixed encoding manifest maintenance check =====
+Initial previous-style fragment scraping failed on typed IR diagnostic text; replaced with verified explicit manifest.
+141 fixed instruction encodings verified against GNU as

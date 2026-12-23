@@ -1,0 +1,7 @@
+test_guard_detects_previous_bug (__main__.SmokeCmdLifecycle.test_guard_detects_previous_bug) ... ok
+test_native_script (__main__.SmokeCmdLifecycle.test_native_script) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

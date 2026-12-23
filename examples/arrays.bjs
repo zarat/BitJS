@@ -1,0 +1,33 @@
+// Fixed-length, statically typed arrays. Copies have value semantics.
+function total(values: i32[4]): i64 {
+    let result: i64 = 0;
+    for (let i = 0; i < values.length; i++) {
+        result += values[i];
+    }
+    return result;
+}
+function change(values: i32[4]): i32[4] {
+    values[0] = 100;
+    return values;
+}
+function main(): i32 {
+    let numbers: i32[4] = [10, 20, 30, 40];
+    let copy = change(numbers);
+    copy[1] = 99;
+    print(numbers[0]);
+    print(copy[0]);
+    print(copy[1]);
+    print(total(numbers));
+    print(numbers.length);
+    print(sizeof(i32[4]));
+    print(alignof(i32[4]));
+    let names = ["Anna", "Béla", "🌍"];
+    let other = names;
+    other[1] = names[0] + "!";
+    print(names[1]);
+    print(other[1]);
+    print(other[2].length);
+    let huge = [2u128 ** 100u128, 5u128];
+    print(huge[0]);
+    return 0;
+}

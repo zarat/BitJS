@@ -1,0 +1,21 @@
+{"compiler": "BitJS 0.0.19-modules (standalone backend)", "cc": "gcc (Debian 14.2.0-19) 14.2.0", "system": "Linux-6.18.64-x86_64-with-glibc2.41", "runs": 9, "affinity": [0], "inputs": {"fib": 36, "sieve": 5000000, "matrix": 256, "sort": 300000, "mandelbrot": 512}, "warmups": 1, "timing": "wall time, process launch + stdin/stdout, no compile", "c_flags": "-std=c17 -ffp-contract=off -O0/-O2; checked: -O2 -DCHECK_BOUNDS"}
+fib          BitJS          189.220 ms     69945 bytes  14930352
+fib          C-O0            86.817 ms     16040 bytes  14930352
+fib          C-O2            25.575 ms     16040 bytes  14930352
+sieve        BitJS          239.039 ms     70510 bytes  348513
+sieve        C-O0            23.902 ms     16112 bytes  348513
+sieve        C-O2            12.050 ms     16112 bytes  348513
+sieve        C-O2-bounds     12.257 ms     16160 bytes  348513
+matrix       BitJS          342.714 ms     71672 bytes  1660880680
+matrix       C-O0            69.580 ms     16112 bytes  1660880680
+matrix       C-O2            41.641 ms     16112 bytes  1660880680
+matrix       C-O2-bounds     41.806 ms     16112 bytes  1660880680
+sort         BitJS          368.805 ms     72061 bytes  true;29970173369751640
+sort         C-O0            33.517 ms     16064 bytes  true;29970173369751640
+sort         C-O2            22.882 ms     16064 bytes  true;29970173369751640
+sort         C-O2-bounds     23.491 ms     16184 bytes  true;29970173369751640
+mandelbrot   BitJS          177.631 ms     71057 bytes  14873709
+mandelbrot   C-O0           135.991 ms     16016 bytes  14873709
+mandelbrot   C-O2            53.261 ms     16016 bytes  14873709
+Primary five geometric mean BitJS/C-O0: 4.342x
+Primary five geometric mean BitJS/C-O2: 9.173x

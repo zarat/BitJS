@@ -1,0 +1,45 @@
+let a: i64[300000];
+function quick(lo: i64, hi: i64): void {
+    if (lo < hi) {
+        let pivot: i64 = a[hi];
+        let i: i64 = lo;
+        let j: i64 = lo;
+        while (j < hi) {
+            if (a[j] < pivot) {
+                let tmp: i64 = a[i];
+                a[i] = a[j];
+                a[j] = tmp;
+                i++;
+            }
+            j++;
+        }
+        let tmp: i64 = a[i];
+        a[i] = a[hi];
+        a[hi] = tmp;
+        quick(lo, i-1);
+        quick(i+1, hi);
+    }
+}
+function main(): void {
+    let n: i64 = readInt();
+    let s: i64 = 1;
+    let i: i64 = 0;
+    while (i < n) {
+        s = (s*48271) % 2147483647;
+        a[i] = s % 1000000;
+        i++;
+    }
+    quick(0, n-1);
+    let sum: i64 = 0;
+    let sorted: bool = true;
+    i = 0;
+    while (i < n) {
+        if (i > 0) {
+            if (a[i] < a[i-1]) { sorted = false; }
+        }
+        sum += (i+1)*a[i];
+        i++;
+    }
+    print(sorted);
+    print(sum);
+}
